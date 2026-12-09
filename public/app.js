@@ -27,13 +27,22 @@ function dashboardLocation(){
 function enterDashboard(){
  globalThis.history?.replaceState?.(null,'',dashboardLocation());
 }
+const dashboardPage=['/dashboard','/dashboard/'].includes(location.pathname);
+function dashboardDestination(){
+ const value=new URLSearchParams(location.search).get('next')||'/dashboard';
+ return /^\/(dashboard|profile|payouts|contact)(?:[/?#]|$)/.test(value)&&!value.includes('\\')?value:'/dashboard';
+}
+function signInDestination(){
+ return '/login?next='+encodeURIComponent((location.pathname||'/dashboard')+(location.search||'')+(location.hash||''));
+}
 async function authenticate(form){
  await api(authMode==='sign-up'?'register':'login',fields(form));
- form.reset();enterDashboard();await load();
+ form.reset();location.assign(dashboardDestination());
 }
 function showGuestPage(){
- const signup=location.hash==='#sign-up';authMode=signup?'sign-up':'sign-in';
- const showAuth=signup||location.hash==='#sign-in';
+ $('workspace').hidden=true;$('main-nav').hidden=true;$('logout').hidden=true;
+ const signup=location.pathname==='/signup'||location.hash==='#sign-up';authMode=signup?'sign-up':'sign-in';
+ const showAuth=signup||location.pathname==='/login'||location.hash==='#sign-in';
  $('landing').hidden=showAuth;$('auth').hidden=!showAuth;$('guest-nav').hidden=false;$('identity').hidden=true;
  $('signup-username-label').hidden=!signup;$('signup-referral-label').hidden=!signup;
  $('signup-username').disabled=!signup;$('signup-referral').disabled=!signup;
@@ -41,15 +50,15 @@ function showGuestPage(){
  $('auth-description').textContent=signup?'Create your free account and explore available tasks.':'Sign in to continue to your workspace.';
  $('auth-password').autocomplete=signup?'new-password':'current-password';
  $('register').hidden=!signup;$('sign-in-submit').hidden=signup;
- $('auth-switch').innerHTML=signup?'Already a member? <a href="#sign-in">Sign in</a>':'New to TaskHarbor? <a href="#sign-up">Create an account</a>';
+ $('auth-switch').innerHTML=signup?'Already a member? <a href="/login">Sign in</a>':'New to TaskHarbor? <a href="/signup">Create an account</a>';
  if(showAuth)$('auth-email').focus();
 }
-globalThis.addEventListener?.('hashchange',()=>{if(!state)showGuestPage();});
-showGuestPage();
+globalThis.addEventListener?.('hashchange',()=>{if(!dashboardPage)showGuestPage();});
+if(dashboardPage){$('landing').hidden=true;$('auth').hidden=true;$('workspace').hidden=true;$('guest-nav').hidden=true;$('notice').textContent='Loading your workspace…';}else showGuestPage();
 $('login').onsubmit=e=>{e.preventDefault();act(()=>authenticate(e.target));};
 $('signup-referral').value=new URLSearchParams(location.search).get('ref')||'';
 $('register').onclick=()=>act(async()=>{const form=$('login');if(!form.reportValidity())return;await authenticate(form);});
-$('logout').onclick=()=>act(async()=>{await api('logout',{});events?.close();globalThis.history?.replaceState?.(null,'','/');location.reload();});
+$('logout').onclick=()=>act(async()=>{await api('logout',{});events?.close();location.assign('/');});
 $('refresh').onclick=()=>act(load);
 $('quick-create').onsubmit=async e=>{
  e.preventDefault();const form=e.target;if(!form.reportValidity())return;
@@ -166,8 +175,17 @@ function render(){if(!state)return;const s=state,admin=s.user.role==='admin';
  globalThis.TaskHarborAdminFinances?.mount?.(s);
  setHTML('transactions',s.transactions.map(t=>`<div class="row">${esc(t.kind)} <strong>${money(t.amount)}</strong> <span class="muted">(${fmt(t.amount)} recorded)</span> · ${esc(t.created_at)} UTC<div class="id">${esc(t.id)}</div></div>`).join('')||'<p>No transactions yet.</p>');
 }
-async function load(){if(loading){reload=true;return;}loading=true;try{state=await api('state');render();startLive();const target=new URLSearchParams(location.search).get('task');if(target)document.getElementById('task-'+target)?.scrollIntoView?.({block:'center'});}catch(e){if(e.status===401||e.message==='Please log in'){events?.close();events=null;state=null;$('main-nav').hidden=true;showGuestPage();$('workspace').hidden=true;$('logout').hidden=true;$('notice').textContent='Your session could not be verified. Please sign in again; your account data is preserved.';}else throw e;}finally{loading=false;if(reload){reload=false;load().catch(e=>$('notice').textContent=e.message);}}}
-load().catch(e=>$('notice').textContent=e.message);
+async function load(){if(!dashboardPage)return;if(loading){reload=true;return;}loading=true;try{state=await api('state');$('notice').textContent='';render();startLive();const target=new URLSearchParams(location.search).get('task');if(target)document.getElementById('task-'+target)?.scrollIntoView?.({block:'center'});}catch(e){if(e.status===401||e.message==='Please log in'){events?.close();events=null;state=null;$('main-nav').hidden=true;$('workspace').hidden=true;$('logout').hidden=true;location.replace(signInDestination());}else throw e;}finally{loading=false;if(reload){reload=false;load().catch(e=>$('notice').textContent=e.message);}}}
+async function bootstrap(){
+ if(dashboardPage){await load();return;}
+ const session=await api('session');$('open-dashboard').hidden=true;$('logout').hidden=true;
+ if(session.user){
+  if(location.pathname==='/login'||location.pathname==='/signup'||['#sign-in','#sign-up'].includes(location.hash)){location.replace(dashboardDestination());return;}
+  $('open-dashboard').hidden=false;$('logout').hidden=false;
+ }
+}
+bootstrap().catch(e=>$('notice').textContent=e.message);
+globalThis.addEventListener?.('pageshow',event=>{if(event.persisted){if(dashboardPage)act(load);else act(bootstrap);}});
 
 // Referral copy controls are bundled into each page's main script.
 (()=>{
