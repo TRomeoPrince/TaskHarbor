@@ -1,3 +1,7 @@
+import {contactRoute,notificationTick} from './contact-notifications.js';
+import {catalogRoute,catalogState} from './task-catalog.js';
+import {qualificationsRoute,enrichQualifications} from './qualifications-postgres.js';
+import {adminFinanceSnapshot} from './admin-finances-postgres.js';
 import './config.js';
 import { hash, verify } from './auth.js';
 import { profileRoute } from './profile-postgres.js';
@@ -31,6 +35,8 @@ import {
 } from './exchange-postgres.js';
 
 const db = postgresDb;
+const notificationTimer = setInterval(()=>notificationTick(db),30000);
+notificationTimer.unref();
 
 await provisionProfiles(db);
 await restoreCurrencies(db);
@@ -211,8 +217,22 @@ const server = http.createServer(
       ) {
         const file = {
           '/': 'index.html',
+          '/dashboard': 'index.html',
+          '/dashboard/': 'index.html',
           '/app.js': 'app.js',
           '/style.css': 'style.css',
+          '/dashboard-v2.css': 'dashboard-v2.css',
+          '/marketplace.css': 'marketplace.css',
+          '/marketplace.js': 'marketplace.js',
+          '/theme.js': 'theme.js',
+          '/theme.css': 'theme.css',
+          '/workspaces.css': 'workspaces.css',
+          '/workspaces.js': 'workspaces.js',
+          '/admin-finances.js': 'admin-finances.js',
+          '/qualifications.js': 'qualifications.js',
+          '/qualifications.css': 'qualifications.css',
+          '/admin-finances.css': 'admin-finances.css',
+          '/contact-v3.css': 'contact-v3.css',
           '/payouts': 'payouts.html',
           '/payouts/': 'payouts.html',
           '/profile': 'profile.html',
@@ -220,7 +240,10 @@ const server = http.createServer(
           '/profile.js': 'profile.js',
           '/clipboard.js': 'clipboard.js',
           '/payouts.js': 'payouts.js',
-          '/preview.png': 'preview.png'
+          '/preview.png': 'preview.png',
+          '/contact':'contact.html',
+          '/contact.js':'contact.js',
+          '/notifications-sw.js':'notifications-sw.js'
         }[path];
 
         if (!file) {
@@ -248,12 +271,17 @@ const server = http.createServer(
         );
       }
 
-      const publicOrigin =
-        process.env.PUBLIC_ORIGIN
-          ? new URL(
-              process.env.PUBLIC_ORIGIN
-            ).origin
-          : null;
+      const publicOrigin = process.env.PUBLIC_ORIGIN ? new URL(process.env.PUBLIC_ORIGIN).origin : null;
+      // One cookie for the canonical site and its www hostname, without sending
+      // production cookies to Catalyst's preview hostname or unrelated domains.
+      const requestHost = (req.headers.host || '').split(':')[0].toLowerCase();
+      const sharedSite = requestHost === 'taskharbor.cc.cd' || requestHost === 'www.taskharbor.cc.cd';
+      // A host-only session cookie always survives navigation within the
+      // current hostname, even if a browser rejects a Domain attribute.
+      // Keep a separately named shared cookie for apex/www transitions.
+      const cookieSecure = sharedSite || publicOrigin?.startsWith('https:') ? '; Secure' : '';
+      const cookieOptions = '; HttpOnly; SameSite=Lax; Path=/' + cookieSecure;
+      const sharedCookieOptions = sharedSite ? cookieOptions + '; Domain=taskharbor.cc.cd' : null;
 
       const allowedOrigins = new Set([
         `http://${req.headers.host}`,
@@ -294,27 +322,25 @@ const server = http.createServer(
         );
       }
 
-      const token =
-        (req.headers.cookie || '')
-          .match(
-            /(?:^|;\s*)session=([^;]+)/
-          )?.[1];
-
-      const user = await db.get(
-        `
-        SELECT
-          u.id,
-          u.email,
-          u.role
-        FROM sessions s
-        JOIN users u
-          ON u.id=s.user_id
-        WHERE s.token=?
-          AND s.expires>?
-        `,
-        token || '',
-        Date.now()
-      );
+      // During the canonical-host transition browsers can present both an
+      // old host-only session cookie and the new shared-domain session.
+      // Accept the first *valid* token rather than assuming the first
+      // cookie is current. Limit candidates to bound database queries.
+      const cookieTokens = [...(req.headers.cookie || '')
+        .matchAll(/(?:^|;\s*)(?:session|session_shared)=([a-f0-9]{64})(?=;|$)/g)]
+        .slice(0, 5)
+        .map(m => m[1]);
+      let token = '';
+      let user = null;
+      for (const candidate of cookieTokens) {
+        const account = await db.get(
+          `SELECT u.id,u.email,u.role
+             FROM sessions s JOIN users u ON u.id=s.user_id
+            WHERE s.token=? AND s.expires>?`,
+          candidate, Date.now()
+        );
+        if (account) { token = candidate; user = account; break; }
+      }
 
       let result;
 
@@ -469,16 +495,15 @@ const server = http.createServer(
             86400000
         );
 
-        res.setHeader(
-          'Set-Cookie',
-          `session=${sessionToken}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400${
-            publicOrigin?.startsWith(
-              'https:'
-            )
-              ? '; Secure'
-              : ''
-          }`
-        );
+        const loginCookies = [
+          `session=${sessionToken}${cookieOptions}; Max-Age=86400`
+        ];
+        if (sharedCookieOptions) {
+          loginCookies.push(
+            `session_shared=${sessionToken}${sharedCookieOptions}; Max-Age=86400`
+          );
+        }
+        res.setHeader('Set-Cookie', loginCookies);
 
         result = { ok: true };
       } else {
@@ -593,6 +618,33 @@ const server = http.createServer(
           );
 
           return;
+        }
+
+        if (path === '/api/admin-finances') {
+          if (req.method !== 'GET') fail('Method not allowed', 405);
+          const params = Object.fromEntries(new URL(req.url, 'http://localhost').searchParams);
+          const financeData = await adminFinanceSnapshot(db, user, params);
+          res.setHeader('Content-Type','application/json');
+          return res.end(JSON.stringify(financeData));
+        }
+
+        const qualificationResult = await qualificationsRoute(db,user,path,body,req.method);
+        if(qualificationResult !== null){
+          if(req.method==='POST')broadcast();
+          res.setHeader('Content-Type','application/json');
+          return res.end(JSON.stringify(qualificationResult));
+        }
+        const catalogResult = await catalogRoute(db,user,path,body,req.method);
+        if(catalogResult !== null){
+          broadcast();
+          res.setHeader('Content-Type','application/json');
+          return res.end(JSON.stringify(catalogResult));
+        }
+        const contactResult = await contactRoute(db,user,path,req.method==='GET'?Object.fromEntries(new URL(req.url,'http://localhost').searchParams):body,req.method);
+        if(contactResult!==null){
+          if(req.method==='POST')broadcast();
+          res.setHeader('Content-Type','application/json');
+          return res.end(JSON.stringify(contactResult));
         }
 
         const featureResult =
@@ -719,18 +771,27 @@ const server = http.createServer(
           if (
             path === '/api/logout'
           ) {
-            await db.run(
-              `
-              DELETE FROM sessions
-              WHERE token=?
-              `,
-              token
-            );
+            // Clear every presented session belonging to this account, so
+            // old host-only cookies cannot silently sign the user back in.
+            for (const activeToken of cookieTokens) {
+              await db.run(
+                'DELETE FROM sessions WHERE token=? AND user_id=?',
+                activeToken, user.id
+              );
+            }
 
-            res.setHeader(
-              'Set-Cookie',
-              'session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0'
-            );
+            const logoutCookies = [
+              `session=${cookieOptions}; Max-Age=0`
+            ];
+            if (sharedCookieOptions) {
+              // Remove both new cookies and the legacy Domain=session
+              // cookie so old tokens cannot shadow subsequent logins.
+              logoutCookies.push(
+                `session=${sharedCookieOptions}; Max-Age=0`,
+                `session_shared=${sharedCookieOptions}; Max-Age=0`
+              );
+            }
+            res.setHeader('Set-Cookie', logoutCookies);
           } else if (
             path === '/api/claim'
           ) {
@@ -865,12 +926,7 @@ const server = http.createServer(
       if (
         path === '/api/state'
       ) {
-        result =
-          await enrich(
-            db,
-            user,
-            result
-          );
+        result = await enrichQualifications(db,user, await catalogState(db, await enrich(db,user,result)));
       }
 
       if (
