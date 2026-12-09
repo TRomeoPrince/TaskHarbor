@@ -2,7 +2,9 @@
   "command": "node server-postgres.js",
   "build_path": "./",
   "stack": "node24",
-  "env_variables": {},
+  "env_variables": {
+    "PUBLIC_ORIGIN": "https://taskharbor-10134728902.development.catalystappsail.com"
+  },
   "memory": 256,
   "scripts": {
     "preserve": "npm ci --omit=dev",
