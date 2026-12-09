@@ -46,7 +46,7 @@ test('Available tasks render as collapsible cards; claiming remains inside task 
    submissions:[],withdrawals:[],transactions:[]};
  const env=vm.createContext({
     document:{getElementById:get,querySelectorAll(){return []},createElement:el,addEventListener(){}},
-    localStorage:{getItem(){return 'USD'},setItem(){}},location:{search:'',origin:'http://localhost',hash:''},
+    localStorage:{getItem(){return 'USD'},setItem(){}},location:{pathname:'/dashboard',search:'',origin:'http://localhost',hash:''},
     URLSearchParams,Intl,Date,Number,String,Object,Array,Promise,setTimeout,
     fetch:async()=>({ok:true,json:async()=>state}),EventSource:class{addEventListener(){}close(){}},
     console

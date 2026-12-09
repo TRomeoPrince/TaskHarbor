@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let state,threadId,threadStatus;
-async function api(path,body){const r=await fetch('/api/'+path,body===undefined?{credentials:'same-origin',cache:'no-store'}:{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(!r.ok)throw Error(data.error||'Request failed');return data;}
+async function api(path,body){const r=await fetch('/api/'+path,body===undefined?{credentials:'same-origin',cache:'no-store'}:{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const data=await r.json();if(r.status===401){location.replace('/login?next='+encodeURIComponent(location.pathname+location.search));throw Error('Please sign in to continue.');}if(!r.ok)throw Error(data.error||'Request failed');return data;}
 async function act(fn){try{$('notice').textContent='';await fn();}catch(e){$('notice').textContent=e.message;}}
 const formData=f=>Object.fromEntries(new FormData(f));
 function empty(title,detail){return '<div class="empty-state"><strong>'+esc(title)+'</strong>'+esc(detail)+'</div>';}

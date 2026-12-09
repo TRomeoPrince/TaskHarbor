@@ -103,7 +103,7 @@ test('signed-in page normalizes stale sign-in hash to /dashboard without logging
   prepend(){},querySelector(){return element()},addEventListener(){},scrollIntoView(){},
   focus(){},setCustomValidity(){},reportValidity(){},toggleAttribute(){},setAttribute(){}};}
  const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id)};
- const location={pathname:'/',search:'',hash:'#sign-in',origin:'https://www.taskharbor.cc.cd'};
+ const location={pathname:'/',search:'',hash:'#sign-in',origin:'https://www.taskharbor.cc.cd',replace(path){replacements.push(path);this.pathname=path.split('?')[0];this.hash='';}};
  let replacements=[],getState=0,posts=0;
  const data={user:{id:'worker',email:'test@example.test',role:'worker'},currencies:{USD:2},rates:[{currency:'USD',rate:1000000,updated_at:Date.now()}],
   wallet:{available:0,pending:0,earned:0,withdrawn:0},tasks:[],submissions:[],withdrawals:[],transactions:[]};
@@ -117,10 +117,9 @@ test('signed-in page normalizes stale sign-in hash to /dashboard without logging
  });
  vm.runInContext(source('app.js'),ctx);
  for(let i=0;i<25;i++)await Promise.resolve();
- assert.equal(get('workspace').hidden,false);
- assert.ok(replacements.includes('/dashboard'));
+ assert.deepEqual(replacements,['/dashboard']);
  assert.equal(posts,0,'existing session must not need to log in again');
- assert.ok(getState>=1);
+ assert.equal(getState,0,'public home session check must not fetch private workspace state');
  assert.equal(location.pathname,'/dashboard');
  assert.equal(location.hash,'');
 });

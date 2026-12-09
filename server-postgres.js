@@ -219,6 +219,9 @@ const server = http.createServer(
           '/': 'index.html',
           '/dashboard': 'index.html',
           '/dashboard/': 'index.html',
+          '/login': 'index.html',
+          '/signup': 'index.html',
+          '/dashboard/': 'index.html',
           '/app.js': 'app.js',
           '/style.css': 'style.css',
           '/dashboard-v2.css': 'dashboard-v2.css',
@@ -340,6 +343,11 @@ const server = http.createServer(
           candidate, Date.now()
         );
         if (account) { token = candidate; user = account; break; }
+      }
+
+      if (path === '/api/session' && req.method === 'GET') {
+        res.setHeader('Content-Type', 'application/json');
+        return res.end(JSON.stringify({ user: user || null }));
       }
 
       let result;

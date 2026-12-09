@@ -14,7 +14,8 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  const {server,db}=await import('../server-postgres.js');
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const base='http://127.0.0.1:'+server.address().port;
- for(const page of ['/payouts','/payouts/','/profile','/profile/']){const response=await fetch(base+page);assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/text\/html/);}
+ for(const page of ['/','/dashboard','/dashboard/','/login','/signup','/payouts','/payouts/','/profile','/profile/','/contact']){const response=await fetch(base+page);assert.equal(response.status,200,page);assert.match(response.headers.get('content-type'),/text\/html/);assert.equal(response.headers.get('set-cookie'),null,'navigation must not replace session cookies');}
+ assert.deepEqual(await (await fetch(base+'/api/session')).json(),{user:null});
  let reader;
  try{
  async function post(path,data,cookie=''){const r=await fetch(base+'/api/'+path,{method:'POST',headers:{'Content-Type':'application/json',Cookie:cookie,Origin:base},body:JSON.stringify(data)});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};}
@@ -44,6 +45,10 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  assert.match(cookies,/session_shared=[a-f0-9]{64}; HttpOnly; SameSite=Lax; Path=\/; Secure; Domain=taskharbor\.cc\.cd; Max-Age=86400/);
  const sessionCookie=cookies.match(/^session=[a-f0-9]{64}/)[0];
  const sharedSessionCookie=cookies.match(/session_shared=[a-f0-9]{64}/)[0];
+ const sessionInfo=await hostnameRequest('www.taskharbor.cc.cd','/api/session',{cookie:sessionCookie});
+ assert.equal(sessionInfo.status,200);
+ assert.equal(JSON.parse(sessionInfo.body).user.email,'admin@local.test');
+ assert.equal(JSON.parse(sessionInfo.body).user.role,'admin');
  for(const [site,cookie] of [
   ['www.taskharbor.cc.cd',sessionCookie],
   ['www.taskharbor.cc.cd',sharedSessionCookie],
