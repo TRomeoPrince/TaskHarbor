@@ -9,7 +9,7 @@ test('dashboard still renders and connects live updates with an older server res
  const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};
  let connected=0;
  const oldState={user:{id:'worker',email:'worker@test',role:'worker'},currencies:{USD:2,UGX:0},rates:[{currency:'USD',rate:1000000,updated_at:Date.now()}],wallet:{available:500,pending:0,earned:500,withdrawn:0},tasks:[],submissions:[],withdrawals:[],transactions:[]};
- const context=vm.createContext({document:{getElementById:get,createElement:element,addEventListener(){}},localStorage:{getItem(){return 'USD';},setItem(){}},location:{search:'',origin:'http://localhost'},URLSearchParams,Intl,Date,Number,String,Object,Array,Promise,setTimeout,fetch:async()=>({ok:true,json:async()=>oldState}),EventSource:class {constructor(){connected++;}addEventListener(){}close(){}},console});
+ const context=vm.createContext({document:{getElementById:get,createElement:element,addEventListener(){}},localStorage:{getItem(){return 'USD';},setItem(){}},location:{pathname:'/dashboard',search:'',origin:'http://localhost'},URLSearchParams,Intl,Date,Number,String,Object,Array,Promise,setTimeout,fetch:async()=>({ok:true,json:async()=>oldState}),EventSource:class {constructor(){connected++;}addEventListener(){}close(){}},console});
  vm.runInContext(readFileSync(new URL('../public/app.js',import.meta.url),'utf8'),context);
  await new Promise(resolve=>setTimeout(resolve,10));
  assert.equal(get('notice').textContent,'');assert.match(get('balances').innerHTML,/5\.00/);assert.match(get('exchange-status').textContent,/Restart the app server/);assert.equal(connected,1);assert.equal(get('workspace').hidden,false);
@@ -32,7 +32,7 @@ test('guest welcome, separate auth modes and referral code survive navigation',a
  const elements=new Map();
  const get=id=>{if(!elements.has(id))elements.set(id,{innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},prepend(){},focus(){},querySelector(){return {}}});return elements.get(id);};
  let onHashChange;
- const context=vm.createContext({document:{getElementById:get,createElement(){return {querySelector(){return {}}};},addEventListener(){}},localStorage:{getItem(){return null;}},location:{search:'?ref=keep-this-code',hash:''},URLSearchParams,Intl,Date,Number,String,Object,Array,Promise,setTimeout,addEventListener(type,fn){if(type==='hashchange')onHashChange=fn;},fetch:async()=>({ok:false,json:async()=>({error:'Please log in'})}),console});
+ const context=vm.createContext({document:{getElementById:get,createElement(){return {querySelector(){return {}}};},addEventListener(){}},localStorage:{getItem(){return null;}},location:{pathname:'/',search:'?ref=keep-this-code',hash:''},URLSearchParams,Intl,Date,Number,String,Object,Array,Promise,setTimeout,addEventListener(type,fn){if(type==='hashchange')onHashChange=fn;},fetch:async()=>({ok:false,json:async()=>({error:'Please log in'})}),console});
  vm.runInContext(readFileSync(new URL('../public/app.js',import.meta.url),'utf8'),context);
  await new Promise(resolve=>setTimeout(resolve,0));
  assert.equal(get('landing').hidden,false);assert.equal(get('auth').hidden,true);assert.equal(get('workspace').hidden,true);
@@ -46,4 +46,38 @@ test('guest welcome, separate auth modes and referral code survive navigation',a
  assert.equal(get('signup-username').disabled,true);assert.equal(get('signup-referral').disabled,true);
  assert.equal(get('auth-password').autocomplete,'current-password');
  context.location.hash='';onHashChange();assert.equal(get('landing').hidden,false);assert.equal(get('auth').hidden,true);
+});
+
+
+test('public home remains public for signed-in users and private routes preserve safe destinations',async()=>{
+ async function start(pathname,session){
+  const elements=new Map(),calls=[],redirects=[];
+  const make=()=>({innerHTML:'',textContent:'',hidden:false,value:'',dataset:{},prepend(){},focus(){},addEventListener(){},querySelector(){return make();}});
+  const get=id=>{if(!elements.has(id))elements.set(id,make());return elements.get(id);};
+  const context=vm.createContext({
+   document:{getElementById:get,createElement:make,addEventListener(){}},
+   localStorage:{getItem(){return null;}},
+   location:{pathname,search:'',hash:'',replace:p=>redirects.push(p),assign:p=>redirects.push(p),origin:'http://localhost'},
+   URLSearchParams,Intl,Date,Number,String,Object,Array,Promise,setTimeout,
+   addEventListener(){},
+   fetch:async url=>{calls.push(url);return {ok:url==='/api/session',status:url==='/api/session'?200:401,json:async()=>url==='/api/session'?{user:session}:{error:'Please log in'}};},
+   EventSource:class{constructor(){throw Error('Public home must not connect workspace events');}},
+   console
+  });
+  vm.runInContext(readFileSync(new URL('../public/app.js',import.meta.url),'utf8'),context);
+  await new Promise(resolve=>setTimeout(resolve,10));
+  return {get,calls,redirects,context};
+ }
+ const home=await start('/',{id:'member',role:'worker'});
+ assert.equal(home.get('landing').hidden,false);
+ assert.equal(home.get('workspace').hidden,true);
+ assert.equal(home.get('open-dashboard').hidden,false);
+ assert.deepEqual(home.calls,['/api/session']);
+ assert.deepEqual(home.redirects,[]);
+ const login=await start('/login',{id:'member',role:'worker'});
+ assert.deepEqual(login.redirects,['/dashboard']);
+ login.context.location.search='?next=%2F%2Fevil.example';
+ assert.equal(vm.runInContext('dashboardDestination()',login.context),'/dashboard');
+ const privatePage=await start('/dashboard',null);
+ assert.deepEqual(privatePage.redirects,['/login?next=%2Fdashboard']);
 });
