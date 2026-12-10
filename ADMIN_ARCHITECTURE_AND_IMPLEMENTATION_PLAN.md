@@ -881,19 +881,23 @@ Before implementation, define one authoritative accounting model and map the cur
 - Use atomic transactions, unique idempotency constraints, state-transition guards, and concurrency tests. Establish one global lock-order policy based on actual workflows and verify it to avoid deadlocks.
 - Do not treat a campaign budget value as proof that the corresponding funds are held or available.
 
-### 18.7 Campaign funding and treasury policy — unresolved Owner decisions
+### 18.7 Campaign funding and treasury policy — Owner decisions confirmed
 
-This is a required design decision before real-money campaign publishing and payout guarantees can be finalized. The Owner must define:
+The Owner has confirmed the following target business rules:
 
-1. Who funds campaigns: platform treasury, advertisers/clients, partners, or a combination.
-2. Where campaign funds are held and how funding is verified.
-3. Whether a campaign budget is a planned allocation, a funded reserve, or a legally/operationally committed amount.
-4. Who can allocate, increase, reduce, release, or withdraw campaign funding, and which approvals apply.
-5. What happens when campaign funding is insufficient, a campaign is paused, or an appeal overturns a rejection after the campaign allocation is exhausted.
-6. How refunds, unused campaign funds, provider fees, operating costs, platform revenue, and member liabilities are accounted for.
-7. What treasury reserve and payout-liquidity policy must be met before accepting new obligations or dispatching withdrawals.
+1. **Hybrid funding:** Campaigns may be funded by TaskHarbor's own treasury, advertisers/clients, and partner companies.
+2. **Pre-funding by default:** Advertisers/clients and partners must pay before their campaign is published. TaskHarbor verifies receipt before activation. Credit/post-payment arrangements are excluded from the initial model and may be considered later for trusted clients by explicit policy.
+3. **Separate accounting categories:** Maintain distinct ledger/accounting treatment for:
+   - Client/partner campaign funds, restricted to their intended campaigns and purposes.
+   - TaskHarbor treasury funds, including funds allocated to TaskHarbor-owned campaigns.
+   - Member earnings liabilities.
+   - Operating funds for salaries, hosting, marketing, and other business expenses.
+4. **No commingling in the accounting model:** These categories must remain distinguishable in the financial records. This is an accounting/control requirement; it does not claim that separate bank accounts or legally constituted escrow accounts already exist. Phase 0 must verify the actual provider/bank arrangements and any applicable legal requirements.
+5. **Unused campaign funds:** At campaign close, the client/partner may choose either a refund of the unused amount or an account credit for a future campaign. Record the choice, amount, approval, and resulting refund/credit transaction.
 
-Do not invent an escrow arrangement or imply that TaskHarbor currently holds segregated campaign funds. Phase 0 must establish the actual funding flows and provider capabilities. The financial model must then distinguish accounting liabilities from cash actually available to pay them.
+The following details remain to be designed during Phase 0 before implementation: funding verification and settlement evidence; whether funds are held in separate external accounts or tracked through controlled sub-ledgers; allocation/release authority and approval limits; treatment of fees, chargebacks, cancellations, and disputes; insufficient-funding and exhausted-budget handling; reserve/liquidity policy; and applicable legal/accounting requirements.
+
+Do not describe campaign funds as escrow or as physically segregated unless the actual provider/bank arrangement and legal basis have been verified. Always distinguish accounting liabilities from cash actually available to pay them.
 
 ### 18.8 Background jobs and durability
 
@@ -949,7 +953,7 @@ No real-money payout execution should be enabled until the Owner-approved financ
 ## 19. Design decisions to settle before implementation
 
 The following are open decisions, not assumptions:
-1. The actual campaign funding and treasury model described in Section 18.7.
+1. The detailed implementation of the Owner-approved hybrid, pre-funded campaign model and separate accounting categories in Section 18.7 (including actual custody, funding verification, legal/accounting treatment, fees, chargebacks, and reserve policy).
 2. Whether existing TaskHarbor accounting can be safely extended or requires a staged accounting migration.
 3. Whether claim-time reservations are part of the existing member experience and what they reserve.
 4. Which provider idempotency, status-query, webhook-signature, cancellation, and settlement-report capabilities are actually supported.
