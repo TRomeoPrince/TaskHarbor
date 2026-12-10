@@ -973,6 +973,9 @@ Member earnings legitimately earned through completed and approved work take pri
 
 **Cancellation before any member completes a task:** If the client cancels before any member has legitimately completed a task, TaskHarbor deducts the fixed **UGX 5,000** cancellation fee from the campaign funds and refunds the entire remaining balance to the client. The UGX 5,000 fee is retained by TaskHarbor as its cancellation fee/revenue. No member task payments are due in this scenario. This rule applies even where the campaign was funded but no task was completed; record the fee deduction and refund as separate auditable transactions.
 
+**Cancellation window and exceptional cancellations — Owner decision confirmed:** A client may request cancellation within **7 calendar days after agreeing with TaskHarbor to host the campaign**. After that 7-day window, cancellation is not permitted as a matter of routine. TaskHarbor may consider cancellation only where the client presents strong, valid reasons; approval is discretionary and must be documented with the reason, evidence, decision-maker, and settlement calculation. If an exceptional cancellation is approved, the cancellation settlement rules above still apply: settle legitimate member earnings and other valid obligations first, retain the fixed UGX 5,000 cancellation fee from the remaining client funds, then refund the balance. Where no member has completed a task, deduct the UGX 5,000 fee and refund the rest. The campaign agreement must clearly state when the 7-day period begins, how a cancellation request is submitted, and that requests after the window require exceptional approval. Do not promise or imply that a client can cancel after the window merely by paying the fee.
+
+
 ## 19. Design decisions to settle before implementation
 
 The following are open decisions, not assumptions:
