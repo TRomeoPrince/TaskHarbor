@@ -746,3 +746,216 @@ First inspect the current TaskHarbor repository and database. Compare the existi
 Wait for approval before making application code changes or deploying.
 
 **The goal is to strengthen TaskHarbor's existing foundation—not replace working systems unnecessarily.**
+
+---
+
+## 18. Backend architecture and end-to-end workflow specification
+
+**Status:** Target architecture and design guidance; not evidence of existing implementation.  
+**Target hosting:** Zoho Catalyst AppSail and Neon PostgreSQL, subject to Phase 0 verification.  
+**Proposed admin address:** `https://admin.taskharbor.cc.cd`. This hostname is a design proposal, not a claim that DNS, hosting, or the application has been configured.
+
+### 18.1 Architecture decision
+
+Use a **modular monolith** initially. Keep the member-facing application and administration interface separate, while reusing the existing backend domain services and database wherever safe. Do not create parallel member, task, submission, wallet, ledger, or payment systems.
+
+The target component boundaries are:
+
+1. Member frontend: member authentication, task discovery, participation, evidence submission, balances, and withdrawal requests.
+2. Admin frontend: staff authentication, permission-aware navigation, department workspaces, queues, governance, and reporting.
+3. AppSail HTTP/API layer: thin route adapters, input validation, correlation IDs, rate limits, origin/CSRF checks, and standardized errors.
+4. Authentication and authorization: separate member and staff identity/session contexts; staff MFA and server-side permission evaluation on every protected admin request.
+5. Shared domain services: existing task, submission, wallet/ledger, withdrawal, payout, risk, governance, audit, and notification capabilities, extended rather than duplicated.
+6. Data-access layer: parameterized queries and explicit PostgreSQL transactions with documented lock ordering and constraints.
+7. Background workers: durable, idempotent jobs coordinated through PostgreSQL rather than process-local memory.
+8. Webhook boundary: provider-specific signature verification, replay protection, event deduplication, and state-transition validation.
+9. External integrations: payment providers, email/alerts, and object storage where already supported and required.
+
+The member interface must not call admin endpoints. The admin interface must not be trusted to enforce permissions itself. A shared backend does not mean shared authority: every request must be authorized for its actor, action, scope, and target record.
+
+### 18.2 Admin authentication and request pipeline
+
+The proposed admin API namespace is `/api/v1/admin/*`; member routes remain under `/api/v1/member/*`; provider callbacks are isolated under `/api/v1/webhooks/*`. These are proposed route conventions and must be reconciled with existing routes in Phase 0.
+
+For protected admin requests, apply these checks in a consistent order:
+
+1. Validate request origin and applicable CSRF protection; assign or validate a correlation/request ID and apply rate limits.
+2. Authenticate the server-side staff session; confirm the staff account is active, the session is not revoked or expired, and MFA requirements are satisfied.
+3. Confirm the session's permission version is current, or otherwise re-evaluate permissions against current server-side records.
+4. For sensitive operations, require recent step-up authentication.
+5. Evaluate permission, department/resource scope, delegation ceiling, monetary limits, and separation-of-duties rules.
+6. Execute the domain operation through a shared service and a database transaction where state changes must be atomic.
+7. Write the required audit record and return a standardized result.
+
+Use secure, HTTP-only, Secure, appropriately scoped SameSite cookies for staff sessions where compatible with the deployed domain topology. Host-only admin cookies are preferred. Domain separation, CORS, or hidden UI controls are not substitutes for authentication, CSRF protection, and server-side authorization. Complete the MFA challenge before treating a staff login as authenticated.
+
+### 18.3 Staff and permission lifecycle
+
+Retain the four authority tiers and department boundaries in Sections 3–5. Implement permission templates plus individual grants/denials, scopes, ceilings, expiry, and controlled delegation. Deny by default; define precedence explicitly, with explicit denials taking precedence over grants. A grantor must not delegate authority beyond their own tier, scope, limits, or delegation rights.
+
+Permission expiry and revocation must be enforced during each request. Scheduled cleanup is housekeeping only and must never be the security control. Suspension/offboarding must disable the account, invalidate active sessions and temporary grants, reassign open work, and preserve staff history and audit records.
+
+### 18.4 Core operational workflows
+
+The following are target state transitions. Phase 0 must map them to existing TaskHarbor behaviour before any schema or route is changed.
+
+**Campaign lifecycle**
+- Operations drafts and configures a campaign.
+- The system validates eligibility, reward rules, capacity, and an authorized funding allocation.
+- Required approvals are obtained before publication.
+- Publishing reserves or commits campaign capacity according to the verified funding and participation model.
+- Campaigns can be paused or closed without erasing historical submissions or financial records.
+
+**Member task participation**
+- A member claims or starts a task only when the campaign is active and eligibility rules pass.
+- If the product uses claim reservations, reserve capacity atomically and assign an expiry to the claim.
+- Submission changes the reservation into a submitted/pending-review state; a submitted task awaiting moderation must not be expired by the claim-expiry worker.
+- Duplicate active claims and duplicate submissions must be prevented according to the actual task rules.
+
+**Submission review and earnings**
+- A moderator reviews evidence against published task requirements and records a structured decision and reason.
+- Approval and the resulting earning/ledger posting must be one controlled, idempotent financial transition.
+- Rejection releases any applicable campaign reservation.
+- If QA is required before credit, keep the reward pending until the additional review is complete. If post-credit QA is later adopted, corrections must use an authorized compensating transaction and a fair member-notification/appeal process.
+- Reviewers must not review their own campaign or submissions where a verified conflict of interest exists. Do not treat shared IP/device/network signals alone as proof of a personal relationship or misconduct.
+
+**Withdrawal request**
+- A member requests a withdrawal through the existing member-facing flow.
+- In one database transaction, verify eligibility and available funds, place the amount into a locked/pending-withdrawal state, create the withdrawal record, and persist an idempotency key.
+- Snapshot the approved payout destination securely; subsequent destination changes must not silently alter an existing request.
+- Risk holds and payout pauses must prevent dispatch without incorrectly releasing locked funds.
+
+**Payout approval and dispatch**
+- Finance reviews eligible requests under its scoped permissions and configured per-transaction, cumulative, daily, and batch limits.
+- Maker-checker applies when policy requires a second approver; initiator and approver must be different people.
+- Create a durable payout-dispatch instruction in a transactional **outbox** in the same database transaction that authorizes dispatch.
+- A worker claims the outbox item, sends the provider request using a stable provider idempotency key/reference where supported, and records the response.
+- If the provider call times out or the process crashes, retain the funds as locked and reconcile provider status before retrying. Never assume that a timeout means failure.
+- A payout is settled only after reliable provider confirmation and internal reconciliation.
+
+**Webhook and reconciliation**
+- Verify provider signatures using the provider's documented method, validate timestamps/replay windows where supported, and deduplicate provider event IDs.
+- Apply events through the same idempotent state-transition service used by polling/reconciliation jobs.
+- Reject or safely quarantine invalid, duplicate, stale, or out-of-order events; never allow a late event to regress a terminal state.
+- Reconcile internal payout records against provider status/settlement reports and investigate variances.
+
+**Failures and refunds**
+- Refund/release locked funds only after a definitive provider failure or an authorized reconciliation decision.
+- Use a compensating ledger transaction linked to the original withdrawal; do not edit the original transaction.
+- Unknown/pending provider outcomes remain locked until resolved.
+
+**Appeals and escalations**
+- Members may appeal eligible moderation decisions within a defined window.
+- Appeals should be reviewed independently where practical.
+- If an appeal overturns a rejection, use a controlled earning-credit path. If the original campaign allocation is exhausted, route the case for an approved funding decision rather than silently creating an unfunded obligation.
+- Escalations must record severity, reason, evidence, owner, status, decisions, timestamps, and resolution.
+
+### 18.5 API groups (proposed)
+
+Keep APIs grouped by domain and enforce permissions at the service/resource level, not just at the route:
+
+- `/api/v1/admin/auth`: staff login, MFA, step-up, session inspection, logout.
+- `/api/v1/admin/staff` and `/departments`: staff lifecycle, team assignment, offboarding.
+- `/api/v1/admin/permissions`: permission catalogue, templates, overrides, delegation, maker-checker decisions.
+- `/api/v1/admin/tasks`: campaign drafting, review, publishing, pausing, performance.
+- `/api/v1/admin/submissions`: review queues, evidence, decisions, QA and appeals.
+- `/api/v1/admin/finance`: scoped wallet/ledger views, reconciliation, adjustment proposals.
+- `/api/v1/admin/withdrawals` and `/payout-batches`: withdrawal review, batch preparation, approval, dispatch.
+- `/api/v1/admin/risk` and `/escalations`: cases, holds, investigations, routing and resolution.
+- `/api/v1/admin/audit` and `/system`: audit search, system controls and approved continuity functions.
+- `/api/v1/member/*`: existing member capabilities, extended only where discovery proves necessary.
+- `/api/v1/webhooks/*`: isolated provider callback endpoints.
+
+The route names and permission keys are illustrative until existing API contracts are inspected. Validate request schemas, enforce idempotency for retryable mutations, use stable error codes, and scope returned data as well as visible UI.
+
+### 18.6 Financial accounting and invariants
+
+Before implementation, define one authoritative accounting model and map the current wallet/ledger to it. The target principles are:
+
+- Prefer a balanced double-entry journal: every posted financial transaction has debit and credit postings that balance per currency. The exact chart of accounts and migration approach must be designed from the verified existing model.
+- Store money in integer minor units with an explicit currency; do not use floating-point arithmetic for balances.
+- The ledger is the authoritative financial history. Wallet balances are cached/materialized summaries updated atomically with ledger postings and regularly reconciled.
+- Historical financial records are append-only through normal application paths. Corrections are new, linked compensating transactions.
+- Distinguish campaign allocations/commitments, campaign reservations, campaign spend, member liabilities, withdrawable balances, platform revenue/costs, payout state, and actual treasury cash/provider balances.
+- Define and test accounting invariants per currency. Do not assume that a wallet cache alone proves solvency.
+- Use atomic transactions, unique idempotency constraints, state-transition guards, and concurrency tests. Establish one global lock-order policy based on actual workflows and verify it to avoid deadlocks.
+- Do not treat a campaign budget value as proof that the corresponding funds are held or available.
+
+### 18.7 Campaign funding and treasury policy — unresolved Owner decisions
+
+This is a required design decision before real-money campaign publishing and payout guarantees can be finalized. The Owner must define:
+
+1. Who funds campaigns: platform treasury, advertisers/clients, partners, or a combination.
+2. Where campaign funds are held and how funding is verified.
+3. Whether a campaign budget is a planned allocation, a funded reserve, or a legally/operationally committed amount.
+4. Who can allocate, increase, reduce, release, or withdraw campaign funding, and which approvals apply.
+5. What happens when campaign funding is insufficient, a campaign is paused, or an appeal overturns a rejection after the campaign allocation is exhausted.
+6. How refunds, unused campaign funds, provider fees, operating costs, platform revenue, and member liabilities are accounted for.
+7. What treasury reserve and payout-liquidity policy must be met before accepting new obligations or dispatching withdrawals.
+
+Do not invent an escrow arrangement or imply that TaskHarbor currently holds segregated campaign funds. Phase 0 must establish the actual funding flows and provider capabilities. The financial model must then distinguish accounting liabilities from cash actually available to pay them.
+
+### 18.8 Background jobs and durability
+
+AppSail may run multiple instances or restart. Jobs must therefore coordinate through durable database state, leases, or suitable PostgreSQL locking—not process-local flags.
+
+Candidate jobs include:
+- Expire eligible unsubmitted task claims and release their reservations.
+- Poll uncertain/stale payout states and reconcile them before retrying.
+- Reconcile wallet summaries against ledger postings and campaign invariants.
+- Enforce session/permission expiry during requests and clean up expired records asynchronously.
+- Monitor escalation SLAs and moderation backlog.
+- Generate risk-review candidates from lawful, verified signals.
+- Produce Owner reporting only after metric definitions and data sources are approved.
+
+Every job needs idempotent state transitions, bounded batches, retry/backoff policy, observability, and crash recovery. The job scheduler itself must not be assumed to be single-instance.
+
+### 18.9 Emergency pause semantics
+
+Emergency controls must have independent scopes, such as:
+- Stop new withdrawal requests.
+- Stop queued, not-yet-dispatched payout instructions.
+- Stop new payout dispatches.
+- Stop new task claims/submissions or pause selected campaigns.
+- Pause selected platform functions or the whole service only when explicitly designed.
+
+A pause cannot reliably cancel a payment already accepted by an external provider. Preserve and reconcile already-dispatched payments. Require step-up authentication, explicit reason, clear impact preview, audit, and out-of-band alerts. Define who can activate and resume each scope.
+
+### 18.10 Failure handling and recovery
+
+- **Neon unavailable:** fail closed for protected mutations; do not perform financial state changes outside the database transaction. Pause new payout dispatches until database integrity and provider state can be checked.
+- **AppSail restart:** rely on committed database state and durable outbox/jobs; recover uncommitted work safely.
+- **Provider timeout/unknown response:** keep funds locked, query provider using the stable merchant reference, and do not retry blindly.
+- **Duplicate/out-of-order webhook:** deduplicate and enforce monotonic, validated state transitions.
+- **Worker crash:** lease expiry and idempotent reprocessing recover uncompleted work.
+- **Session revoked mid-operation:** already committed transactions remain auditable; new requests fail authorization. Define cancellation/approval semantics for queued actions.
+- **Incompatible migration/deployment:** use expand-and-contract/additive migrations, health/readiness checks, tested rollback, and explicit release approval.
+
+### 18.11 Required verification before sensitive release
+
+Before enabling real-money earning credits or payout execution, test at minimum:
+- Direct API access attempts by unauthorized members/staff and cross-department data access.
+- Permission revocation, suspension, MFA, CSRF/origin, and step-up controls.
+- Duplicate submissions, concurrent approvals, reservation expiry races, and campaign budget over-allocation.
+- Ledger balance invariants, wallet reconciliation, duplicate credits, withdrawal locking, and compensating refunds.
+- Maker-checker, SoD, single/cumulative/batch limits, and transaction-splitting attempts.
+- Outbox retries, provider timeouts, duplicate/out-of-order webhooks, polling, and reconciliation.
+- Emergency pause behavior for queued versus already-dispatched payments.
+- Appeals, post-credit correction policy if used, and exhausted campaign funding.
+- Backup/restore, migration rollback, audit completeness, and regression of existing member flows.
+
+No real-money payout execution should be enabled until the Owner-approved financial release gate in this plan has passed.
+
+## 19. Design decisions to settle before implementation
+
+The following are open decisions, not assumptions:
+1. The actual campaign funding and treasury model described in Section 18.7.
+2. Whether existing TaskHarbor accounting can be safely extended or requires a staged accounting migration.
+3. Whether claim-time reservations are part of the existing member experience and what they reserve.
+4. Which provider idempotency, status-query, webhook-signature, cancellation, and settlement-report capabilities are actually supported.
+5. Whether QA occurs before earning credit, after credit with a reversal path, or through a risk-based combination.
+6. The exact staff MFA method, session/cookie topology, admin hostname/DNS, and deployment arrangement.
+7. Which emergency pause scopes exist and who may activate/resume each.
+8. The approved financial thresholds, currencies, fees, reserve policy, and maker-checker matrix.
+
+Resolve these through Phase 0 evidence and explicit Owner decisions. Do not expand the implementation checklist with speculative schema/table names before current-state discovery. This section is the consolidated target design for the backend architecture and workflows discussed so far; it does not authorize code changes, migrations, merges, or deployment.
