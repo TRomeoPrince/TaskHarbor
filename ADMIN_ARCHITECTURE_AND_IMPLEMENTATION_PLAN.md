@@ -405,61 +405,249 @@ The technical proposal should identify which existing tables can be extended, wh
 
 ## 14. Recommended implementation phases
 
-### Phase 0 — Repository and data discovery
+Implementation must be incremental. Each phase starts with a review of the existing implementation, has explicit deliverables, and ends with tests and an approval checkpoint. A phase may be split into smaller pull requests. Do not skip a dependency simply to reach a visible UI feature sooner.
 
-- Inspect the current branch and working tree.
-- Map existing code and database structures.
-- Identify security and accounting risks.
-- Produce a gap analysis against this document.
-- Present a migration and implementation plan for approval.
+### Phase 0 — Repository, database, and workflow discovery
 
-**Exit condition:** We understand the existing architecture and have an agreed plan. No application code changes yet.
+**Purpose:** Establish what already works before changing anything.
 
-### Phase 1 — Authorization foundation
+**Work**
+1. Confirm the current state of `ai-development`, `main`, open pull requests, and the working tree.
+2. Trace authentication, sessions, admin routes, middleware, and current role checks.
+3. Map existing users, departments (if any), tasks, submissions, wallets, ledger entries, withdrawals, payment integrations, webhooks, and audit/activity records.
+4. Trace the real lifecycle of task approval, member earnings, withdrawal requests, payout execution, failures, and reversals.
+5. Identify existing UI/API contracts owned or being changed by the UI/UX collaborator.
+6. Review current tests, environment configuration, migrations, deployment process, and rollback options.
+7. Classify every target feature as **already present**, **partially present**, **missing**, or **unsafe/needs redesign**.
 
-- Implement permission definitions, templates, individual grants/denials, scopes, and delegation.
-- Enforce server-side checks across protected routes.
-- Add immediate session/permission revocation.
-- Add audit events for permission and staff changes.
+**Deliverables**
+- Current-state architecture and data-flow map.
+- Feature-by-feature gap analysis against this document and `Admin_UI.md`.
+- List of affected files, routes, tables, and integrations.
+- Risk register prioritizing authorization, financial integrity, and data-loss risks.
+- Proposed migration sequence and test plan.
 
-**Exit condition:** Automated tests prove unauthorized users cannot access protected operations, including by direct API requests.
+**Gate / exit criteria**
+- Owner reviews and approves the proposed technical plan.
+- No application code or database changes are made in this phase.
 
-### Phase 2 — Staff administration and operational workflows
+### Phase 1 — Security and authorization foundation
 
-- Implement staff directory, department assignment, and permission management.
-- Add department queues and escalation records.
-- Add staff offboarding.
-- Implement role-appropriate admin navigation and API data scoping.
+**Purpose:** Ensure every privileged action is protected before expanding staff functionality.
 
-**Exit condition:** Each staff tier can perform its permitted work and is denied actions outside its scope.
+**Work**
+1. Define a permission catalogue with stable keys and clear descriptions.
+2. Define tier ceilings and department scopes.
+3. Implement or extend permission templates, individual grants and denials, expiry, limits, and delegation rules.
+4. Define precedence when a template, individual grant, and individual denial overlap.
+5. Add server-side authorization middleware/helpers and apply them to every existing admin and sensitive endpoint.
+6. Ensure authorization is evaluated against current server-side records, not trusted from browser state or long-lived token claims.
+7. Make permission revocation and staff suspension invalidate or block active sessions promptly.
+8. Harden authentication/session protections identified in Phase 0, including CSRF/origin validation, login rate limiting, session expiry, and step-up authentication for sensitive actions.
+9. Add audit events for permission grants, denials, delegation, role/tier changes, and authentication/security events.
 
-### Phase 3 — Financial controls
+**Deliverables**
+- Permission catalogue and authority rules.
+- Permission data model and migration plan.
+- Central authorization service/middleware.
+- Security test suite for direct API access and privilege escalation.
+- Documented permission-administration workflow.
 
-- Map the current ledger and withdrawal lifecycle.
-- Add maker-checker where required.
-- Add configurable transaction and cumulative limits.
-- Add idempotency, reversal entries, payout reconciliation, and audit coverage.
-- Add campaign budget controls.
+**Gate / exit criteria**
+- Default access is denied.
+- Tests prove that changing URLs, request bodies, browser state, or client-side roles cannot grant privileges.
+- A revoked or suspended staff member loses protected access promptly.
+- No staff-management UI is treated as a substitute for backend enforcement.
 
-**Exit condition:** Tests cover duplicate requests, concurrent approvals, unauthorized adjustments, threshold bypass attempts, provider failures, and ledger consistency.
+### Phase 2 — Staff governance and administration
 
-### Phase 4 — Trust, risk, and quality assurance
+**Purpose:** Give the Owner safe control over people, departments, and delegated authority.
 
-- Add risk case handling and holds.
-- Add moderation appeals and quality sampling.
-- Add anomaly monitoring and staff activity alerts.
-- Validate data collection, privacy, and access restrictions.
+**Work**
+1. Implement the staff directory and staff status lifecycle.
+2. Add department membership and department-head assignments.
+3. Add Tier 0–3 authority ceilings without making job titles equivalent to unrestricted permissions.
+4. Build permission-template management for the Owner.
+5. Build individual permission grants/denials, scopes, caps, expiry, and delegation controls.
+6. Prevent delegation beyond the grantor's own authority, scope, or limits.
+7. Add a staff activity and permission-change history.
+8. Implement staff offboarding: disable account, revoke sessions/tokens and temporary grants, reassign open work, and preserve historical records.
+9. Coordinate UI/API contracts with the UI/UX collaborator before changing shared interfaces.
 
-**Exit condition:** Risk actions are explainable, auditable, and cannot directly bypass financial controls.
+**Deliverables**
+- Staff and department administration.
+- Permission-template and individual-access management.
+- Staff activity history.
+- Offboarding workflow and tests.
 
-### Phase 5 — Continuity, reporting, and operational hardening
+**Gate / exit criteria**
+- The Owner can appoint and remove staff and define authority ceilings.
+- Department heads can manage only the team and permissions explicitly delegated to them.
+- Offboarding removes access without deleting audit or financial history.
 
-- Add Acting Admin / Break-Glass if approved.
-- Add provider health monitoring and reliable operational metrics.
-- Add scheduled Owner reporting.
-- Conduct security, permission, accounting, and workflow testing.
+### Phase 3 — Department workspaces and operational workflows
 
-**Exit condition:** Continuity and monitoring features are tested, documented, and ready for controlled release.
+**Purpose:** Separate daily work by function while preserving cross-department coordination.
+
+**Work**
+1. Establish scoped work queues for Finance, Trust & Safety/Moderation, Support, and Task Operations.
+2. Implement task and submission review states, structured reasons, holds, appeals, and escalation ownership based on the existing workflow.
+3. Implement support ticket routing to the correct department.
+4. Implement campaign drafting, review, scheduling, publishing, editing, and pausing with scoped permissions.
+5. Add in-platform escalation records linked to the relevant task, submission, withdrawal, member, or incident.
+6. Add department-level queue assignment, priority, status, and service-level tracking.
+7. Ensure no department can perform another department's restricted actions merely because it can see a record.
+8. Build role-appropriate admin navigation and data-scoped APIs in coordination with the UI/UX collaborator.
+
+**Deliverables**
+- Department-specific workspaces and queues.
+- Task/submission review and appeal workflow.
+- Support routing and operational escalation workflow.
+- Task campaign operations workflow.
+- API/UI permission matrix.
+
+**Gate / exit criteria**
+- Staff can complete their assigned daily work without Owner intervention for routine cases.
+- Cross-department handoffs preserve context and an auditable history.
+- Server tests prove department boundaries and record-level data scoping.
+
+### Phase 4 — Financial controls and accounting integrity
+
+**Purpose:** Protect member funds, platform liabilities, and payout execution.
+
+**Work**
+1. Map the existing wallet, ledger, earnings, withdrawal, and provider transaction models; reuse them where safe.
+2. Document the authoritative lifecycle and state transitions for earnings and withdrawals.
+3. Separate task budgets, member liabilities, withdrawable balances, platform revenue/costs, and payout statuses in reporting and business logic.
+4. Add configurable per-transaction, cumulative, daily, batch, and department approval limits.
+5. Implement maker-checker requests so the initiator cannot approve their own sensitive action.
+6. Add manual ledger-adjustment requests with reason codes, notes, approval chains, and compensating entries.
+7. Add idempotency and concurrency protections against duplicate credits, duplicate payout execution, and simultaneous approval races.
+8. Add campaign budget reservation and solvency checks before publishing or increasing a task budget.
+9. Improve payout-provider status handling, webhook verification, failure handling, reconciliation, and retry safety.
+10. Add audit coverage for every financial state transition and approval.
+
+**Deliverables**
+- Financial lifecycle/state-transition specification.
+- Configurable approval policy and maker-checker workflow.
+- Budget reservation/solvency controls.
+- Reconciliation and exception-handling workflow.
+- Accounting invariants and automated tests.
+
+**Gate / exit criteria**
+- No historical ledger transaction is silently edited or deleted; corrections use linked compensating entries.
+- Duplicate and concurrent requests cannot create duplicate credits or payouts.
+- Splitting transactions cannot bypass cumulative limits.
+- A payout is not marked successful without reliable provider confirmation/reconciliation.
+- Tests verify ledger consistency, authorization, approval separation, and failure recovery.
+
+### Phase 5 — Trust, risk, appeals, and quality assurance
+
+**Purpose:** Detect coordinated abuse while ensuring fair and explainable moderation.
+
+**Work**
+1. Define risk-case types, evidence references, statuses, ownership, and resolution outcomes.
+2. Add a dedicated risk-review queue, initially within Trust & Safety if appropriate.
+3. Route suspicious withdrawals to a risk hold without allowing the risk flag itself to alter the ledger or execute a payout.
+4. Add pattern-based investigation across accounts, submissions, campaigns, and payout destinations using only data TaskHarbor actually collects and is authorized to use.
+5. Add structured member appeals and escalation to a different reviewer where practical.
+6. Implement configurable blind quality sampling for approved and rejected submissions.
+7. Add staff activity anomaly alerts for unusual review volumes, repeated adjustments, and unusual data exports.
+8. Define human review and false-positive handling before introducing automated restrictions.
+
+**Deliverables**
+- Risk-case workflow and queue.
+- Appeals and quality-sampling workflow.
+- Staff anomaly monitoring rules and alert routing.
+- Privacy and data-access review.
+
+**Gate / exit criteria**
+- Risk flags are explainable, reviewable, and appealable where appropriate.
+- Risk staff cannot bypass Finance controls or directly alter member balances.
+- Quality samples and staff alerts are auditable.
+- No device, IP, location, or other signal is assumed to exist unless verified in the current product and approved for use.
+
+### Phase 6 — Continuity and emergency controls
+
+**Purpose:** Keep essential operations safe when the Owner is unavailable or a platform incident occurs.
+
+**Work**
+1. Define which actions can be paused independently: task campaigns, withdrawals/payout execution, registrations, or the whole service.
+2. Define who can activate each pause and the conditions for resuming service.
+3. Design Acting Admin designation, activation, expiry, revocation, and emergency ceilings.
+4. Require strong authentication, reason capture, heightened alerts, and detailed audit for emergency activation and use.
+5. Permanently reserve Owner credentials, unrestricted administrator appointment, gateway ownership/credentials, and audit-history integrity from Acting Admin powers.
+6. Test expiry, revocation, Owner return, and recovery from partial system/provider outages.
+
+**Deliverables**
+- Emergency-control policy and permission matrix.
+- Acting Admin / Break-Glass workflow, if approved.
+- Incident and recovery runbooks.
+
+**Gate / exit criteria**
+- Emergency permissions are limited, time-bound, revocable, and automatically expire.
+- Emergency controls cannot silently grant permanent governance powers.
+- Pause and recovery procedures are tested before release.
+
+### Phase 7 — Monitoring, reporting, and operational readiness
+
+**Purpose:** Give each authority level accurate information without exposing unnecessary data.
+
+**Work**
+1. Define the source and calculation for every KPI before displaying it.
+2. Add payment webhook/provider health, delayed events, payout failures, and reconciliation monitoring.
+3. Add queue age, backlog, task budget consumption, member liability, appeals, and department service-level metrics.
+4. Build dashboards that expose only the data each permission scope allows.
+5. Add the weekly Owner digest only after its financial and operational metrics are validated.
+6. Add alert ownership, severity, acknowledgement, escalation, and resolution tracking.
+7. Document staff procedures, support runbooks, incident response, and financial exception handling.
+
+**Deliverables**
+- Metric definitions and data-source map.
+- Operational and executive dashboards.
+- Provider-health and queue alerts.
+- Runbooks and staff operating procedures.
+
+**Gate / exit criteria**
+- No mockup or placeholder values appear as live statistics.
+- Dashboard totals reconcile to authoritative records.
+- Staff see only the data needed for their responsibilities.
+- Alerts have clear owners and resolution paths.
+
+### Phase 8 — Full verification and controlled release
+
+**Purpose:** Prove that the combined system works safely before release.
+
+**Work**
+1. Run unit, integration, API authorization, workflow, and regression tests.
+2. Test each tier and department against both allowed and forbidden actions.
+3. Test maker-checker conflicts, threshold boundaries, transaction splitting, concurrency, retries, and provider failures.
+4. Test staff suspension, permission revocation, offboarding, emergency expiry, and audit completeness.
+5. Test data migrations against a copy of representative data and verify rollback procedures.
+6. Perform security review of admin endpoints, session handling, data scoping, and sensitive logs.
+7. Conduct user acceptance testing with the Owner and designated collaborators.
+8. Release in a controlled environment first; verify monitoring and rollback before any production release.
+
+**Deliverables**
+- Test report with pass/fail results and unresolved issues.
+- Security and accounting review checklist.
+- Migration and rollback evidence.
+- Release notes and operational handover.
+
+**Gate / exit criteria**
+- No unresolved critical authorization, data-loss, or financial-integrity defects.
+- Migration and rollback procedures are verified.
+- Owner explicitly approves the release.
+- Production deployment occurs only with explicit authorization.
+
+### Cross-phase working rules
+
+- Each phase should be broken into reviewable pull requests with a narrow scope.
+- Do not combine unrelated permission, finance, and UI changes into one large change.
+- Keep UI/UX work coordinated through agreed API contracts; do not let the interface become the security boundary.
+- Preserve existing working member flows unless a documented defect requires a change.
+- For every phase, report changed files, schema changes, tests run and results, remaining risks, and rollback instructions.
+- If discovery shows that a prerequisite is missing or a proposed feature conflicts with the current architecture, stop and present the options before proceeding.
 
 ## 15. Branch, collaboration, and release rules
 
