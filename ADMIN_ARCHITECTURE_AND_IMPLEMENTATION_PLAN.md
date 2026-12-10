@@ -950,6 +950,14 @@ Before enabling real-money earning credits or payout execution, test at minimum:
 
 No real-money payout execution should be enabled until the Owner-approved financial release gate in this plan has passed.
 
+### 18.12 Campaign revenue model — Owner decision confirmed
+
+TaskHarbor will use a **combined campaign revenue model**. Depending on the campaign and service provided, revenue may include:
+- A fixed campaign setup, publishing, or management fee; and
+- A percentage-based commission on the campaign budget or other explicitly defined campaign value.
+
+The two components may be charged together where both are justified and disclosed, or selectively where the commercial arrangement calls for only one. The applicable fee basis, calculation, timing, taxes, refunds, and any partner-specific terms must be stated before the client/partner funds or approves a campaign. Do not deduct fees silently from restricted campaign funds or member earnings; record fees as distinct, authorized transactions with clear accounting treatment. Exact rates, minimums, fee caps, and whether particular campaign categories use one or both components remain open for a later Owner decision. This decision defines the revenue model, not the prices.
+
 ## 19. Design decisions to settle before implementation
 
 The following are open decisions, not assumptions:
@@ -960,6 +968,6 @@ The following are open decisions, not assumptions:
 5. Whether QA occurs before earning credit, after credit with a reversal path, or through a risk-based combination.
 6. The exact staff MFA method, session/cookie topology, admin hostname/DNS, and deployment arrangement.
 7. Which emergency pause scopes exist and who may activate/resume each.
-8. The approved financial thresholds, currencies, fees, reserve policy, and maker-checker matrix.
+8. The approved financial thresholds, currencies, exact campaign fee rates/minimums/caps, reserve policy, and maker-checker matrix. The combined fixed-fee and percentage-commission model itself is confirmed in Section 18.12.
 
 Resolve these through Phase 0 evidence and explicit Owner decisions. Do not expand the implementation checklist with speculative schema/table names before current-state discovery. This section is the consolidated target design for the backend architecture and workflows discussed so far; it does not authorize code changes, migrations, merges, or deployment.
