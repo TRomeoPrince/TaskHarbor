@@ -994,6 +994,22 @@ Clients may request a temporary pause of a campaign, but the pause requires Task
 A standard temporary pause may last up to **14 calendar days**. Any extension beyond 14 days is exceptional and requires a separate TaskHarbor approval, a documented valid reason, a revised end date, confirmation that existing member obligations remain funded and protected, and clear communication to affected members. Repeated pauses or extensions must not be used to bypass the 7-day cancellation window or avoid existing obligations.
 
 
+### 18.15 Client campaign transparency access — Owner decision confirmed
+
+TaskHarbor will provide campaign clients with transparent access to campaign performance metrics through a **client-specific invitation link** associated with their campaign. This is a client-facing, read-only view and is separate from the member dashboard and staff admin platform.
+
+- The invitation link must grant access only to the specific client's authorized campaign(s), never to other clients' campaigns, member accounts, internal admin tools, or unrelated financial records.
+- Access must be securely generated, difficult to guess, revocable, and preferably time-limited or exchangeable for a secure client session. Do not rely on a permanent bearer URL alone for sensitive financial information.
+- TaskHarbor must be able to revoke or reissue access, record invitation creation and use, and apply appropriate authentication or verification before showing sensitive information.
+- The client view should show clear campaign metrics such as campaign status, tasks published/available, tasks completed, pending submissions/reviews, approved member rewards, budget funded, committed/paid amounts, and remaining campaign budget. Show dates and explain metric definitions so figures are not misleading.
+- Report only information necessary for campaign transparency. Avoid exposing member personal data, private evidence, internal moderation notes, fraud signals, staff details, or other clients' information. Where useful, use aggregate or anonymized member-level reporting.
+- Metrics must come from authoritative campaign and accounting records, distinguish pending from approved/paid amounts, and display a last-updated timestamp. Do not present reserved funds or member liabilities as freely available client balance.
+- Client access is read-only: clients cannot approve submissions, alter tasks, change budgets, pause/resume campaigns, or initiate refunds through this view. Those actions continue through the agreed request and TaskHarbor approval processes.
+- Record access and material client-facing report events for audit, and design privacy, retention, and access controls during Phase 0.
+
+This is a transparency feature, not a grant of administrative authority or unrestricted access to TaskHarbor's internal systems.
+
+
 ## 19. Design decisions to settle before implementation
 
 The following are open decisions, not assumptions:
