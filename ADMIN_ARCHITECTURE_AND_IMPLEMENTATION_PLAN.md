@@ -991,7 +991,7 @@ Clients may request a temporary pause of a campaign, but the pause requires Task
 - Resumption requires TaskHarbor approval, confirmation that funding and campaign conditions remain adequate, and clear notice to affected members. Any material changes on resumption must follow the campaign amendment policy in Section 18.13.
 - Record the pause request, reason, evidence where relevant, approval decision, duration, campaign state changes, funding assessment, member communications, and resumption decision in the audit trail.
 
-A client cannot use repeated or indefinite pauses to bypass the 7-day cancellation window or avoid existing obligations. Maximum pause duration, extension rules, and any exceptional handling remain to be defined in campaign terms before implementation.
+A standard temporary pause may last up to **14 calendar days**. Any extension beyond 14 days is exceptional and requires a separate TaskHarbor approval, a documented valid reason, a revised end date, confirmation that existing member obligations remain funded and protected, and clear communication to affected members. Repeated pauses or extensions must not be used to bypass the 7-day cancellation window or avoid existing obligations.
 
 
 ## 19. Design decisions to settle before implementation
