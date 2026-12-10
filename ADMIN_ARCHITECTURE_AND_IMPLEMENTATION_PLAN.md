@@ -979,6 +979,21 @@ Member earnings legitimately earned through completed and approved work take pri
 **Post-agreement campaign amendments — Owner decision confirmed:** Clients may request reasonable campaign changes after the 7-day cancellation window, but TaskHarbor must review and approve them before they take effect. Changes to task descriptions, schedules, or deadlines may be approved where they do not unfairly affect existing member commitments. Changes to rewards, budgets, eligibility, task requirements, or other material terms require explicit review and approval. **Any budget or reward change must preserve the full payment originally agreed for every task already legitimately completed by a member.** A client must provide sufficient additional funding where needed to meet those existing obligations; a budget reduction cannot retroactively reduce, cancel, or delay the agreed earnings of members who have already completed tasks. Any approved changes may apply only prospectively to work not yet completed, with clear notice to affected members and updated campaign terms. Record the requested change, approval, effective time, funding impact, and member notifications.
 
 
+### 18.14 Temporary campaign pauses — Owner decision confirmed
+
+Clients may request a temporary pause of a campaign, but the pause requires TaskHarbor's approval before it takes effect. A pause is not a cancellation and does not waive the client's funding or payment obligations.
+
+- TaskHarbor must assess the reason, requested duration, campaign status, member impact, and funding position before approving a pause.
+- Once approved, stop new task claims and new participation for the affected campaign. Clearly communicate the pause and its effective time to affected members.
+- Preserve all existing records and commitments. Members who have legitimately completed tasks remain entitled to the full rewards originally agreed, and valid submitted work must continue through fair review and payment.
+- Do not reduce, cancel, or delay already-earned member rewards because a campaign is paused. The client must maintain sufficient funding for existing obligations.
+- Define how active, unsubmitted task claims are handled and whether deadlines are extended; do not penalize members for a client-requested pause or system-enforced suspension.
+- Resumption requires TaskHarbor approval, confirmation that funding and campaign conditions remain adequate, and clear notice to affected members. Any material changes on resumption must follow the campaign amendment policy in Section 18.13.
+- Record the pause request, reason, evidence where relevant, approval decision, duration, campaign state changes, funding assessment, member communications, and resumption decision in the audit trail.
+
+A client cannot use repeated or indefinite pauses to bypass the 7-day cancellation window or avoid existing obligations. Maximum pause duration, extension rules, and any exceptional handling remain to be defined in campaign terms before implementation.
+
+
 ## 19. Design decisions to settle before implementation
 
 The following are open decisions, not assumptions:
