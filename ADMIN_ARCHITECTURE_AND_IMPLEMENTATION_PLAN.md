@@ -958,6 +958,18 @@ TaskHarbor will use a **combined campaign revenue model**. Depending on the camp
 
 The two components may be charged together where both are justified and disclosed, or selectively where the commercial arrangement calls for only one. The applicable fee basis, calculation, timing, taxes, refunds, and any partner-specific terms must be stated before the client/partner funds or approves a campaign. Do not deduct fees silently from restricted campaign funds or member earnings; record fees as distinct, authorized transactions with clear accounting treatment. Exact rates, minimums, fee caps, and whether particular campaign categories use one or both components remain open for a later Owner decision. This decision defines the revenue model, not the prices.
 
+### 18.13 Client-initiated campaign cancellation — Owner decision confirmed
+
+When a client cancels a campaign after members have begun performing tasks, apply this order:
+
+1. **Stop the campaign:** Prevent new participation and task claims, while preserving records and handling already-submitted work.
+2. **Settle completed work:** Review and pay members for all legitimately completed and approved tasks under the campaign's rules. Do not treat unperformed or unapproved work as payable, but preserve valid pending submissions for fair review.
+3. **Calculate the refundable balance:** After member payments and any other properly documented campaign obligations have been settled or reserved, calculate the remaining client-funded balance.
+4. **Refund the client:** Return the remaining refundable funds, less a small, disclosed cancellation/processing fee to cover charges already incurred by TaskHarbor. The fee must be reasonable, supported by actual or defined cost basis, and communicated in the campaign terms before funding/approval; its exact amount or calculation remains to be decided.
+5. **Record the settlement:** Keep an auditable breakdown of campaign funding received, member payments, outstanding obligations/reserves, the cancellation fee, and the final refund, with linked ledger transactions and refund evidence.
+
+Member earnings legitimately earned through completed and approved work take priority in the cancellation settlement. Do not silently deduct the cancellation fee from member earnings or charge the client for unperformed work beyond the disclosed fee and properly attributable costs. Do not issue a final refund while valid submitted work or other campaign obligations remain unresolved; reserve the amount needed until those obligations are decided. The detailed treatment of disputed submissions, chargebacks, taxes, provider fees, and refund timing must be specified in the campaign terms and Phase 0 financial design.
+
 ## 19. Design decisions to settle before implementation
 
 The following are open decisions, not assumptions:
