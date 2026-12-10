@@ -403,6 +403,52 @@ The following are conceptual areas to map to the existing schema, not instructio
 
 The technical proposal should identify which existing tables can be extended, which new tables are genuinely needed, the relationships and constraints, and a safe migration/backfill strategy.
 
+## 13A. Threat model and mandatory security controls
+
+The preliminary threat model identified the following **hypothetical architectural threats**. They are not verified vulnerabilities; Phase 0 must establish whether any corresponding weakness exists in the current system.
+
+### Priority threat scenarios
+
+| Threat | Required design control | Phase |
+|---|---|---|
+| Member or low-privilege staff accessing admin APIs | Deny-by-default server-side authorization on every protected route; derive actor identity from verified server-side authentication state | 1 |
+| Duplicate earnings or withdrawals through concurrent requests | Atomic database transactions, concurrency controls, unique idempotency constraints, and state-transition validation | 3 |
+| Forged or replayed payment webhooks | Verify provider signatures, deduplicate provider event IDs, validate transaction references and amounts, and reconcile provider status before final settlement | 3 |
+| Multi-account task abuse and duplicate evidence | Proportionate risk signals, duplicate-evidence detection where appropriate, velocity checks, human investigation, and appeal paths | 5 |
+| Moderator/member collusion | Separation of duties, controlled queue assignment, secondary QA sampling, conflict-of-interest checks where reliable signals exist, and staff anomaly monitoring | 1, 4, 5 |
+| Finance staff redirecting or splitting payouts | Lock destination details after request, maker-checker controls, cumulative and batch limits, immutable approval snapshots, and destination-change audit | 3 |
+| Department Head abusing delegation | Server-enforced authority ceilings, scopes, expiry, conflict rules, and alerts for sensitive permission changes | 1, 2 |
+| Compromised administrator or Acting Admin | Strong MFA, step-up authentication, prompt session revocation, tightly scoped emergency permissions, expiry, and alerts | 1, 6 |
+| Audit log tampering | Append-only application behavior, restrictive database privileges, protected backups or external log retention where feasible, and integrity verification | 1, 8 |
+| Database credential exposure or injection | Parameterized queries, secret management, least-privilege database roles, secure CORS/CSRF controls, sanitized errors, and secret scanning | 0, 1, 8 |
+
+### Non-negotiable security principles
+
+- A maker must never approve their own sensitive request.
+- Core separation-of-duties restrictions must be enforced by the server and must not be bypassable through ordinary permission grants. Any exceptional policy must be explicit, narrowly scoped, independently approved where possible, and audited.
+- A payout destination must not be silently changed after a withdrawal request is submitted. Any legitimate correction requires a controlled member-verification and re-approval workflow.
+- Transaction limits must account for cumulative activity and batching, not only individual transaction size.
+- Webhook signatures and event idempotency are primary controls. IP allowlisting may be used as supplementary defense only where the provider supports stable, documented source ranges; it must not replace cryptographic verification.
+- Device, IP, subnet, payout-destination, and duplicate-evidence signals are risk indicators, not proof. Use them only when the data is actually and lawfully available, restrict access, and provide human review for consequential decisions.
+- Do not mandate campaign-fund reservation at task claim by default. First establish the actual task lifecycle, cancellation/expiry rules, funding model, and when a payable obligation is created. Then choose a reservation point that prevents over-commitment without unnecessarily locking funds.
+- Do not assume a specific double-entry implementation, external escrow arrangement, or provider capability exists. Phase 0 must inspect the current accounting model and provider documentation before selecting implementation details.
+- Emergency pause controls should have independently configurable scopes, at minimum distinguishing payout execution from task submissions/campaign activity.
+
+### Financial release gate
+
+TaskHarbor must not enable real-money payout execution until the Owner-approved release checklist confirms, at minimum:
+
+1. Server-side authorization and staff session revocation are tested.
+2. Ledger mutations are atomic, traceable, and protected against duplicate or concurrent execution.
+3. Maker-checker and separation-of-duties rules are enforced server-side.
+4. Provider webhook authenticity, replay protection, idempotency, and settlement verification are tested.
+5. Payout destination changes are controlled and auditable.
+6. Cumulative and batch limits are enforced.
+7. Reconciliation and failure/reversal procedures are tested.
+8. Audit records are protected and recoverable.
+9. Emergency payout pause and incident response are tested.
+10. The Owner has reviewed and explicitly approved the release.
+
 ## 14. Recommended implementation phases
 
 Implementation must be incremental. Each phase starts with a review of the existing implementation, has explicit deliverables, and ends with tests and an approval checkpoint. A phase may be split into smaller pull requests. Do not skip a dependency simply to reach a visible UI feature sooner.
@@ -487,11 +533,11 @@ Implementation must be incremental. Each phase starts with a review of the exist
 
 ### Phase 3 — Department workspaces and operational workflows
 
-**Purpose:** Separate daily work by function while preserving cross-department coordination.
+**Purpose:** Prepare department workspaces and safe operational workflows while preserving cross-department coordination. Sensitive financial and submission-to-earnings actions must remain disabled or safely gated until Phase 4 controls have passed their tests.
 
 **Work**
-1. Establish scoped work queues for Finance, Trust & Safety/Moderation, Support, and Task Operations.
-2. Implement task and submission review states, structured reasons, holds, appeals, and escalation ownership based on the existing workflow.
+1. Establish scoped work queues and workspace foundations for Finance, Trust & Safety/Moderation, Support, and Task Operations. Initially expose only read-only or non-financial actions whose safety is already established.
+2. Design and implement task and submission review states, structured reasons, holds, appeals, and escalation ownership based on the existing workflow. Do not activate approval actions that create member earnings until the Phase 4 financial transition controls are complete.
 3. Implement support ticket routing to the correct department.
 4. Implement campaign drafting, review, scheduling, publishing, editing, and pausing with scoped permissions.
 5. Add in-platform escalation records linked to the relevant task, submission, withdrawal, member, or incident.
@@ -507,24 +553,26 @@ Implementation must be incremental. Each phase starts with a review of the exist
 - API/UI permission matrix.
 
 **Gate / exit criteria**
+- Department workspace foundations and safe non-financial workflows are tested.
+- Sensitive moderation-to-credit and payout actions remain disabled until Phase 4 is complete and explicitly enabled.
 - Staff can complete their assigned daily work without Owner intervention for routine cases.
 - Cross-department handoffs preserve context and an auditable history.
 - Server tests prove department boundaries and record-level data scoping.
 
 ### Phase 4 — Financial controls and accounting integrity
 
-**Purpose:** Protect member funds, platform liabilities, and payout execution.
+**Purpose:** Establish and verify the financial backend controls before enabling sensitive financial or submission-to-earnings actions in department workspaces.
 
 **Work**
 1. Map the existing wallet, ledger, earnings, withdrawal, and provider transaction models; reuse them where safe.
-2. Document the authoritative lifecycle and state transitions for earnings and withdrawals.
+2. Document the authoritative lifecycle and state transitions for earnings and withdrawals, including allowed transitions, failure states, reversals, and actor permissions.
 3. Separate task budgets, member liabilities, withdrawable balances, platform revenue/costs, and payout statuses in reporting and business logic.
 4. Add configurable per-transaction, cumulative, daily, batch, and department approval limits.
 5. Implement maker-checker requests so the initiator cannot approve their own sensitive action.
 6. Add manual ledger-adjustment requests with reason codes, notes, approval chains, and compensating entries.
-7. Add idempotency and concurrency protections against duplicate credits, duplicate payout execution, and simultaneous approval races.
+7. Add idempotency and concurrency protections against duplicate credits, duplicate payout execution, and simultaneous approval races. Use database-enforced uniqueness and atomic state transitions appropriate to the verified schema.
 8. Add campaign budget reservation and solvency checks before publishing or increasing a task budget.
-9. Improve payout-provider status handling, webhook verification, failure handling, reconciliation, and retry safety.
+9. Improve payout-provider status handling, cryptographic webhook verification, event replay/deduplication, failure handling, reconciliation, and retry safety. Confirm provider capabilities before relying on features such as idempotency keys or IP allowlists.
 10. Add audit coverage for every financial state transition and approval.
 
 **Deliverables**
@@ -539,7 +587,9 @@ Implementation must be incremental. Each phase starts with a review of the exist
 - Duplicate and concurrent requests cannot create duplicate credits or payouts.
 - Splitting transactions cannot bypass cumulative limits.
 - A payout is not marked successful without reliable provider confirmation/reconciliation.
-- Tests verify ledger consistency, authorization, approval separation, and failure recovery.
+- Campaign reservation timing is justified by the verified task lifecycle and funding model; funds are not reserved at claim time by default without that justification.
+- Tests verify ledger consistency, authorization, approval separation, concurrency, and failure recovery.
+- Only after this gate passes may the relevant Phase 3 workspace actions be enabled.
 
 ### Phase 5 — Trust, risk, appeals, and quality assurance
 
