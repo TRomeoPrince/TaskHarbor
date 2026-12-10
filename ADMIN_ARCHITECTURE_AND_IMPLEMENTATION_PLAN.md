@@ -1010,6 +1010,21 @@ TaskHarbor will provide campaign clients with transparent access to campaign per
 This is a transparency feature, not a grant of administrative authority or unrestricted access to TaskHarbor's internal systems.
 
 
+### 18.16 Client-selected transparency and report frequency — Owner decision confirmed
+
+The campaign hosting agreement must let each client choose the transparency and reporting services they want. These are client preferences, not mandatory features that every client must receive.
+
+- **Transparency link:** The client may choose whether they want a client-specific, read-only campaign transparency link as described in Section 18.15.
+- **Email reports:** Separately, the client may choose whether they want periodic campaign performance reports sent by email. Choosing a transparency link must not automatically subscribe the client to email reports, and declining email reports must not remove any link access they requested.
+- **Frequency selection:** Where email reports are requested, the agreement must capture the client's preferred reporting frequency. Supported choices should include practical intervals such as daily, every two days, weekly, bi-weekly, and monthly, with an appropriate custom option if operationally supported.
+- **Campaign-aware scheduling:** The available schedule and report cadence should make sense for the campaign's agreed duration and activity. For example, a short campaign lasting about one week may call for daily or every-two-day updates, while a longer campaign may suit weekly, bi-weekly, or monthly reports. Do not force a weekly report on a client whose campaign duration or needs make it unsuitable.
+- **Agreement record:** Store the client's choices, selected frequency, report recipient address(es), applicable campaign, agreement version, and the date/time of consent. Explain what each report contains and that metrics reflect the latest available authoritative records at the stated reporting cut-off.
+- **Changes:** Provide a process for a client to request changes to link access or report frequency after agreement. Apply changes only after the appropriate TaskHarbor verification/approval, record who requested and approved them, and retain an auditable history of the preference changes.
+- **Delivery controls:** Generate reports only for clients who opted in. Protect campaign-specific scope and client/member privacy, avoid duplicate sends, record delivery outcomes, and handle failed email delivery without silently treating a report as delivered. A client may opt out of email reports without cancelling the campaign or losing separately agreed services.
+
+The agreement form must present these choices clearly before the client confirms campaign hosting. The exact report template, delivery time/time zone, custom scheduling rules, and operational retry policy remain implementation details for Phase 0/design; they must not be assumed to exist already.
+
+
 ## 19. Design decisions to settle before implementation
 
 The following are open decisions, not assumptions:
