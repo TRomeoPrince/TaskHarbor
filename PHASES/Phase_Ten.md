@@ -46,3 +46,50 @@ A fresh developer can clone and run the project locally. Architecture satisfies 
 
 ## Development instruction
 Do not deploy. Do not reset or migrate live databases. Present architecture and any destructive proposal for Owner approval before executing it.
+
+
+## Execution record — 11 December 2026
+
+**Status: IN PROGRESS — technical discovery, target architecture and CI foundation documented; local verification and cross-phase/Owner gates remain.**
+
+### Claim and authorization
+- Phase Ten was unclaimed at the time of inspection and was claimed before implementation.
+- The Owner has explicitly authorized parallel phase execution in the current TaskHarbor workstream. Phase Six, Eight and Nine remain actively owned; their work was not modified or taken over.
+- Claim commit: 96cc5990f5939630778ea895bc1c7872746d70e3.
+
+### Work completed
+- Read the full Phase Ten brief, universal execution prompt, repository instructions, cloud handoff, root README, policy, admin architecture, master TODO, project blueprint and relevant product, member, staff, finance, client, Trust & Safety and security specifications.
+- Inspected the current GitHub source tree and representative runtime, auth, persistence, task, workflow, profile, currency, provider and test files.
+- Confirmed current application is a Node.js 24 ESM, built-in HTTP/SQLite, plain HTML/CSS/JS local MVP at repository root, with no external runtime dependencies.
+- Documented source inventory, reuse/replace/unknown capability matrix, technical risks, modular-monolith ADRs, PostgreSQL/object-storage/outbox direction, hosting shortlist, domain/API/event blueprint and record-category migration/retention plan.
+- Created PHASES/DELIVERABLES/TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md.
+- Added .github/workflows/ci.yml for Node 24 syntax checks and npm test.
+- Corrected README setup commands to run from repository root and advertise the test suite/CI.
+
+### Files changed
+- PHASES/Phase_Ten.md — claim marker and execution/handover record.
+- PHASES/DELIVERABLES/TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md — new marked deliverable.
+- .github/workflows/ci.yml — new marked CI workflow.
+- README.md — root-level setup and CI instructions.
+- TODO.md — Phase Ten in-progress status and decision log.
+- UPDATES.md — Phase Ten technical discovery update.
+
+### Verification limits and blockers
+- A GitHub tree/source inspection was completed through the repository connector. The current tracked app is at repository root; the README previously pointed to a non-existent microtasks/ directory. The handoff explains the historical move from local microtasks/ to repository root.
+- The GitHub connector does not expose the Owner's actual local checkout, local branches, uncommitted changes, ignored files, private .env or live database. A direct git clone from the execution container failed because github.com DNS resolution was unavailable.
+- No local test, lint, build, migration, browser, accessibility, restore or security test was run. The new CI workflow must run and its result be recorded before the test baseline can be accepted.
+- SOURCE_MANIFEST.json has historical source labeling and byte-count differences against current repository metadata; it must be regenerated from the actual authoritative local checkout.
+- Phase Six, Eight and Nine remain active. Their financial, case/evidence, permission, audit, retention and incident interfaces have been mapped but not signed off by their owners.
+- Owner approval of hosting/database/object storage, budget, RPO/RTO, migration scope and secret-safe bootstrap remains open. Ugandan legal/privacy and accountant review remain release gates.
+- No application runtime code, database schema, credentials, live data, payment/provider integration, paid resource, hosting, domain, DNS or production deployment was changed.
+
+### Remaining acceptance gates
+1. Inspect the actual Owner local checkout and reconcile source-of-truth revision and manifest.
+2. Verify a fresh clone/run using Node.js 24 and run npm test in a clean environment.
+3. Confirm the GitHub Actions workflow completes successfully and retain exact run evidence.
+4. Reconcile the architecture and migration interfaces with active Phase Six, Eight and Nine owners.
+5. Obtain Owner approval for target hosting, database, storage, monthly budget, recovery objectives and exact migration scope.
+6. Keep destructive data actions and deployment deferred to separately approved Phase Eleven work.
+
+### Next phase
+Phase Eleven — Integration, Full QA, Hosting/Rehosting, Migration and Consolidated Release. It is not ready for production deployment or data cutover until the Phase Ten gates above are resolved and the Owner explicitly approves the exact release artifact, host, domain, database, migration and cutover plan.
