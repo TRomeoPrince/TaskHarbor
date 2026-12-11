@@ -2,14 +2,15 @@
 
 See [UPDATES.md](UPDATES.md) for the October 18 feature update, restart instructions, automatic currency estimates, images, copy fields, follow-up steps, and live updates. Rewards and new payments stay in USD; workers select their preferred estimated display currency. That document supersedes the original workflow details below where they differ.
 
-Run with Node.js 24 or newer:
+Run from the repository root with Node.js 24 or newer (no npm dependency installation is currently required):
 
 ```powershell
-cd microtasks
+cd TaskHarbor
+npm test
 npm start
 ```
 
-Open http://127.0.0.1:3000. On first start the terminal prints the generated admin password for `admin@local.test`. Optionally set ADMIN_EMAIL and ADMIN_PASSWORD before the first start. Register a worker through the app. Use separate browser profiles for worker and administrator. Run `npm test` for accounting and assignment checks. Data persists in `data/app.sqlite`.
+Open http://127.0.0.1:3000. On first start the terminal prints the generated admin password for `admin@local.test`. Optionally set ADMIN_EMAIL and ADMIN_PASSWORD before the first start. Register a worker through the app. Use separate browser profiles for worker and administrator. Run `npm test` for the isolated test suite. GitHub Actions runs the same suite on pushes and pull requests. Data persists in `data/app.sqlite`.
 
 ## Stack and structure
 
