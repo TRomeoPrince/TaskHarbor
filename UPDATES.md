@@ -134,3 +134,12 @@ Public hosting still needs the deployment protections listed in README.md. Payme
 - Preserved member standing at 100, accepted-work/reward protections, Operations-owned claim controls, Finance-owned ledger/payout authority and aggregate-only client visibility.
 - No invasive fingerprinting or covert surveillance is specified. Legal, PDPO, data-retention and cross-phase implementation reviews remain pending.
 - Documentation-only work; no application code, database, payments, provider integrations, production services or deployment changed. Phase Eight remains active pending Owner and dependency reviews.
+
+
+## 11 December 2026 — Phase Nine security architecture specification
+
+Phase Nine is claimed and in progress under the Owner's explicit parallel-execution authorization. The logical security and resilience specification is committed at [SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md](PHASES/DELIVERABLES/SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md).
+
+It defines identity and trust boundaries; deny-by-default server-side authorization; staff separation of duties; data classification and privacy controls; append-only security audit events; independent emergency pause controls; backup/restore and incident response; idempotent background jobs and webhook handling; payment-unknown safeguards; secure development requirements; and 35 proposed security acceptance scenarios.
+
+**Status is specification-only, not implemented security.** No application code, database, credentials, live records, provider integration, paid service, hosting, domain or production deployment was changed. No application/security/restore tests were run. Phase Five–Eight coordination, Owner decisions, Ugandan legal/privacy review, and Phase Ten technology mapping remain open.
