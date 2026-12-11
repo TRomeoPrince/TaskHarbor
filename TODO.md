@@ -35,7 +35,7 @@ This File is under use
 - [ ] Phase Six — Treasury, funding, earnings, withdrawals and accounting (**in progress**; [financial model and treasury specification](PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md)).
 - [x] Phase Seven — Client portal, reporting, billing visibility and support. Deliverable: [Client Portal, Reporting, Billing Visibility and Support](PHASES/DELIVERABLES/CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md); financial/legal implementation dependencies remain open.
 - [ ] Phase Eight — Trust, safety, fraud prevention, investigations and appeals (framework prepared; Owner/legal/cross-phase review pending).
-- [ ] Phase Nine — Security architecture, audit logs, emergency controls and reliability.
+- [ ] Phase Nine — Security architecture, audit logs, emergency controls and reliability (**in progress**; [security architecture and resilience specification](PHASES/DELIVERABLES/SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md); cross-phase, Owner, legal/privacy and Phase Ten implementation mapping remain pending).
 - [ ] Phase Ten — Technical discovery, architecture selection and rebuild foundation. **Technical discovery is intentionally deferred until this phase.**
 - [ ] Phase Eleven — Integration, full QA, hosting/rehosting, migration and consolidated release.
 
@@ -91,3 +91,6 @@ This File is under use
 
 
 | 2026-12-11 | Phase Eight specification prepared | Threat taxonomy, prevention and detection controls, case lifecycle, human decision matrix, appeals, privacy/retention requirements, governance metrics and red-team scenarios committed in `PHASES/DELIVERABLES/TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md`; Phase Eight remains active pending Owner, legal/privacy, Phases Five–Seven and Phase Nine review. |
+
+
+| 2026-12-11 | Phase Nine security architecture drafted | Trust boundaries, identity/session, server-side RBAC/ABAC, data classification, audit event architecture, scoped emergency controls, backup/restore, idempotent jobs/webhooks, incident response, secure development and 35 proposed security tests committed in PHASES/DELIVERABLES/SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md. Phase Nine remains active pending Phase Five–Eight review, Owner/legal/privacy decisions, Phase Ten technology mapping and implementation-level security verification. No code, live data or deployment changed. |
