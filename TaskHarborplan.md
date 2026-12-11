@@ -470,3 +470,10 @@ Where this specification differs from historical implementation notes below, fol
 ## Phase Six financial design — 2026-12-11
 
 The Phase Six working specification is maintained in [Financial Model and Treasury Specification](PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md). It defines funding flows, campaign solvency, member liabilities, withdrawals, refunds, reconciliation, financial permissions and test requirements. It is a design deliverable only: accounting approval, Ugandan legal review, actual custody verification and Owner decisions remain pending. No payment integration, live balance changes or production deployment is authorized by this document.
+
+
+## Phase Seven client portal specification — 11 December 2026
+
+The canonical client-facing organization workspace, client roles, campaign dashboard metric dictionary, billing/financial visibility, reporting/export snapshots, notification preferences, support workflow, privacy/threat model and acceptance tests are maintained in [Client Portal, Reporting, Billing Visibility and Support](PHASES/DELIVERABLES/CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md).
+
+This is a requirements specification, not proof that a client portal or billing workflow is implemented. Client access must remain organization/campaign scoped and must never expose member identities, individual earnings, payout destinations, private evidence, staff notes or risk signals. Finance-owned values must be consumed from the Phase Six source of truth; do not calculate a parallel ledger or claim a receipt is verified funding. Phase Two legal/contract decisions and qualified Ugandan advocate review remain mandatory before publishing terms or handling client funds in production. Phase Eight/Nine privacy and security requirements must be reconciled before broad access.
