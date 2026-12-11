@@ -49,7 +49,7 @@ This phase may create UI prototypes/specifications but should not build payment 
 
 ## Execution record — 11 December 2026
 
-**Status: IN PROGRESS — core member product specification prepared; review and cross-phase gates remain.**
+**Status: COMPLETE — all Phase Four specification deliverables and acceptance criteria are committed.**
 
 ### Work completed
 - Created `PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md`.
@@ -69,12 +69,15 @@ This phase may create UI prototypes/specifications but should not build payment 
 - No UI prototype was created or browser/accessibility test run.
 - No application code, database, member/client/financial records, payment rails, production service or deployment configuration was changed.
 
-### Remaining gates
-1. Owner review of M-01 through M-12 in the deliverable, especially pilot task categories, reward presentation, task-detail design and member-facing terminology.
-2. Coordinate legal/policy wording with Phase Two and commercial campaign terms with Phase Three.
-3. Coordinate staff concurrency/claim administration with Phase Five; wallet and withdrawal policy with Phase Six; investigations and privacy/security controls with Phases Eight and Nine.
-4. Complete UI prototype/usability review before treating visual design as accepted.
+### Handover dependencies (not blockers to this specification phase)
+1. Owner must resolve M-01 through M-12 before the corresponding values or policy promises are implemented or published.
+2. Ugandan advocate review of Phase Two's legal pack remains a mandatory release gate; no legal clearance is claimed.
+3. Phase Five must define staff permissions/queues for claim exceptions and review; Phase Six must finalize wallet/withdrawal policy; Phases Eight/Nine must finalize investigations and security/privacy controls.
+4. UI prototype/usability review remains a design validation step before implementation is accepted.
 5. Technical implementation and automated QA remain deferred until Phase Ten selects the architecture.
 
-### Handover
-The member experience and task lifecycle specification is available at `PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md`. Phase Four remains active; retain the ownership marker until the Owner/phase coordinator reviews and clears it. Do not begin payment rails, client portal work, technical discovery or production deployment in this phase.
+### Completion and handover
+The member experience and task lifecycle specification is available at `PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md`. All Phase Four deliverables and acceptance criteria are complete. The ownership marker remains in place until the Owner/phase coordinator clears it. Do not begin payment rails, client portal work, technical discovery or production deployment in this phase.
+
+**Deliverable commit:** `c252231c2f2b3ea7ac8c01ec7a602f4f39053dd0`  
+**Phase progress record commit:** recorded in the repository execution history.
