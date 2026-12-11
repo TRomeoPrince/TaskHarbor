@@ -106,3 +106,14 @@ The older integer `reward` API field remains compatible for existing provider ad
 `node --test test/*.test.js` covers currency precision, private field/image access, ordered steps, review gating, duplicate credit prevention, rate snapshots, quote replay prevention, import rollback, authentication, origin protection, and live HTTP change notifications. Tests use isolated in-memory databases and do not modify app data.
 
 Public hosting still needs the deployment protections listed in README.md. Payments remain manual; background browser tabs and sleeping phones may delay delivery until they reconnect. No operating-system push notifications are sent when the site is closed.
+
+
+## 2026-12-11 — Phase Two policy consolidation and legal review pack
+
+- Added the working policy/legal pack at `PHASES/DELIVERABLES/POLICY_CONSOLIDATION_AND_LEGAL_REVIEW_PACK.md`.
+- Reconciled the Phase One product model, canonical policy, Admin Architecture and legacy planning conflicts into a clause inventory and member/client/partner protection analysis.
+- Prepared drafts for Member Terms, Client Master Services/Campaign Hosting Agreement, Campaign Order Form, Partner/Provider Agreement, Privacy Notice, DPA, funding/installment/cancellation/refund schedule, Prohibited Campaign Policy, Complaints/Appeals Procedure and Staff Confidentiality Acknowledgement.
+- Researched Ugandan data protection, electronic transactions, contracts/penalties, payment systems, employment (including the 2026 amendment), companies, income tax, VAT (2026 threshold update), competition, copyright (2026 amendment) and trademarks sources.
+- Updated TASKHARBOR_POLICIES.md with the current legal research register and clarified installment/cancellation rules.
+- Updated TODO.md and Phase Two execution record. Legal counsel, entity/PDPO/tax status and payment-services classification remain pending. Drafts are not approved for signature or publication.
+- Documentation-only phase: no app code, database, production environment, payments, provider integrations or deployment changed.
