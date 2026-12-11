@@ -457,3 +457,11 @@ This deliverable is part of the current local-first rebuild sequence. It superse
 The current phase-queue deliverable for client acquisition, campaign segmentation, campaign lifecycle, pricing, funding/capacity guardrails, client service, provider accountability and commercial KPIs is [Client Acquisition, Campaign Lifecycle and Commercial Model](PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md).
 
 This document supersedes older commercial assumptions where they conflict with the current phase queue and Phase Two policy reconciliation. Exact fees, deposit/instalment terms, cancellation/late-payment clauses, funding custody, tax treatment, service levels and provider capabilities remain unresolved until the designated Owner, Finance and qualified-adviser decisions are recorded. This specification does not authorize client contracts, funding collection, provider activation, publication or production deployment.
+
+---
+
+## Phase Four member experience specification — 11 December 2026
+
+The current member-facing product requirements are consolidated in [Member Experience and Task Lifecycle](PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md). That phase deliverable governs the member journey, marketplace disclosure, task-type workspaces, claim/reservation rules, submission/review/correction/appeal lifecycle, wallet visibility, privacy, accessibility and QA scenarios. This is a requirements specification, not proof that the corresponding UI or workflows are implemented.
+
+Where this specification differs from historical implementation notes below, follow the current phase queue and approved Phase One/Two/Three decisions. In particular, old single-active-task and 30-minute expiry behavior is not a universal future policy; claim limits and expiry are configured by Operations per task/campaign, and submitted work is protected from unsubmitted-claim expiry. Technical implementation and schema migration remain deferred to Phase Ten.
