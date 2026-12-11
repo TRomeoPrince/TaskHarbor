@@ -117,3 +117,11 @@ Public hosting still needs the deployment protections listed in README.md. Payme
 - Updated TASKHARBOR_POLICIES.md with the current legal research register and clarified installment/cancellation rules.
 - Updated TODO.md and Phase Two execution record. Legal counsel, entity/PDPO/tax status and payment-services classification remain pending. Drafts are not approved for signature or publication.
 - Documentation-only phase: no app code, database, production environment, payments, provider integrations or deployment changed.
+
+
+## Phase Six financial design — 11 December 2026
+
+- Claimed Phase Six — Treasury, Funding, Earnings, Withdrawals and Accounting under the Owner's explicit parallel-execution authorization.
+- Added `PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md` covering money movement, account groups and journal examples, campaign free-capacity formula, installment policy, member earning/withdrawal lifecycle, refunds/cancellation, reconciliation, dashboard metrics, financial segregation of duties, future test catalogue and owner/accountant/legal decisions.
+- Updated `TODO.md` and `TaskHarborplan.md` to link the deliverable and record Phase Six as in progress.
+- Documentation/design only. No application code, database, member balance, payout, external provider or production deployment was changed. Legal/accounting review remains pending.
