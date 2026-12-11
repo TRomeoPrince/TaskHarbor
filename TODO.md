@@ -34,7 +34,7 @@ This File is under use
 - [x] Phase Five — Staff organization, admin workspace and department operations. Deliverable: [Staff Organization and Department Operations](PHASES/DELIVERABLES/STAFF_ORGANIZATION_AND_OPERATIONS.md); completion and Owner decisions recorded in PHASES/Phase_Five.md.
 - [ ] Phase Six — Treasury, funding, earnings, withdrawals and accounting (**in progress**; [financial model and treasury specification](PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md)).
 - [x] Phase Seven — Client portal, reporting, billing visibility and support. Deliverable: [Client Portal, Reporting, Billing Visibility and Support](PHASES/DELIVERABLES/CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md); financial/legal implementation dependencies remain open.
-- [ ] Phase Eight — Trust, safety, fraud prevention, investigations and appeals.
+- [ ] Phase Eight — Trust, safety, fraud prevention, investigations and appeals (framework prepared; Owner/legal/cross-phase review pending).
 - [ ] Phase Nine — Security architecture, audit logs, emergency controls and reliability.
 - [ ] Phase Ten — Technical discovery, architecture selection and rebuild foundation. **Technical discovery is intentionally deferred until this phase.**
 - [ ] Phase Eleven — Integration, full QA, hosting/rehosting, migration and consolidated release.
@@ -88,3 +88,6 @@ This File is under use
 
 
 | 2026-12-11 | Phase Seven completed (client portal specification scope) | Organization identity/invitations, client roles, portal journeys, campaign metric dictionary, billing/financial visibility, report/export snapshots, notifications, support, privacy/threat controls and acceptance tests committed in `PHASES/DELIVERABLES/CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md`; see `PHASES/Phase_Seven.md`. Phase Six financial formulas, Phase Two legal/contract approvals, and Phase Eight/Nine privacy/security controls remain dependencies for implementation. No code, live data or deployment changed. |
+
+
+| 2026-12-11 | Phase Eight specification prepared | Threat taxonomy, prevention and detection controls, case lifecycle, human decision matrix, appeals, privacy/retention requirements, governance metrics and red-team scenarios committed in `PHASES/DELIVERABLES/TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md`; Phase Eight remains active pending Owner, legal/privacy, Phases Five–Seven and Phase Nine review. |
