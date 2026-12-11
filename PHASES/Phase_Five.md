@@ -53,3 +53,42 @@ Every sensitive operation has an authorized role, scope, limit, audit requiremen
 
 ## Development instruction
 Do not implement the RBAC system yet; this phase defines the operating requirements. Coordinate with Phase Nine security design and Phase Six financial approvals.
+
+
+## Execution record — 11 December 2026
+
+**Status:** Completed — specification and operating-requirements scope only.
+
+### Milestone outcomes
+1. **Organization and staffing model:** Defined Owner, Platform Admin, Department Head and Specialist tiers; six departments; Risk & Anti-Fraud as a restricted Trust & Safety function initially; role competencies, training, leave/acting coverage, conflicts and offboarding. No people or headcount were invented.
+2. **Permission catalogue:** Added a granular permission-key catalogue with intended role, resource scope, limits, expiry, delegation, step-up, approval and audit requirements. All keys remain proposed until implementation/security review.
+3. **Separation of duties:** Defined maker-checker and incompatible combinations for moderation, appeals, withdrawals, payouts, funding verification, refunds, ledger corrections, campaign publication, staff permissions, exports and emergency actions.
+4. **Department procedures:** Specified 11 SOPs, each covering intake, evidence, decision authority, service-target handling, escalation, audit and closure.
+5. **Admin information architecture:** Defined Owner, Platform Admin, Finance, Trust & Safety, Support, Task Operations, Client Success and Engineering/Security workspaces, navigation and low-fidelity queue/approval/staff wireframes.
+6. **Operational queues and workload:** Defined priority, assignment, reassignment, due-time policy, escalation, aging, duplicate handling, bulk-action safeguards, quality sampling and workload balancing.
+7. **Staff performance and accountability:** Defined KPI formulas, ownership and guardrails for queue, review, appeals, finance, publication, access, audit and incident performance without fabricating baselines or targets.
+
+### Deliverables and evidence
+- Created `PHASES/DELIVERABLES/STAFF_ORGANIZATION_AND_OPERATIONS.md`.
+- Updated `TODO.md` to record Phase Five completion and link the deliverable.
+- Reviewed `ADMIN_ARCHITECTURE_AND_IMPLEMENTATION_PLAN.md`, `Admin_UI.md`, `TASKHARBOR_POLICIES.md`, `TaskHarborplan.md`, `IMPLEMENTATION_ROADMAP_AND_CHAT_PROMPTS.md`, `CODEX_CLOUD_HANDOFF.md`, `AGENTS.md`, and the Phase One Product Vision and Operating Model.
+- Reconciled role boundaries and staff RACI with Phase One; kept finance-specific thresholds with Phase Six, risk workflows with Phase Eight, and technical authorization/audit enforcement with Phase Nine.
+- Verified the deliverable is a specification, not an implementation claim. No application code, database, member/client/financial records, secrets, deployment settings or production services were changed.
+
+### Verification
+- All seven milestones and listed deliverables are addressed in the specification.
+- Acceptance checklist is included in the deliverable.
+- Documentation-only validation performed by checking the committed file contents and cross-referencing the source planning documents.
+- No application tests, build, browser tests or security tests were run because this phase explicitly prohibits RBAC implementation and is specification-only.
+
+### Outstanding Owner decisions and dependencies
+- Approve final department names/reporting lines, staffing and appointments.
+- Set numerical approval thresholds, batch/daily limits, maker-checker coverage and delegation ceilings with Phase Six.
+- Approve support hours, service targets and quality-sampling policy after a real operating baseline exists.
+- Confirm staff agreements, screening and employment arrangements with a qualified Ugandan advocate.
+- Finalize appeal/correction windows and privacy/retention terms through Phase Two.
+- Phase Nine must define enforceable RBAC, session security, audit and emergency controls; Phase Ten owns technical discovery and architecture selection.
+- This completion does not mean a staff permission system, admin workspaces, queues or SOP automation are implemented or operational.
+
+### Handover
+Phase Five's operating requirements are ready for Owner review and downstream use by Phases Six, Eight, Nine and Ten. The phase ownership marker remains in place for coordinator review; do not remove it automatically.
