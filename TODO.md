@@ -32,7 +32,7 @@ This File is under use
 - [x] Phase Three — Client acquisition, campaign lifecycle and marketplace business model. Deliverable: [Client Acquisition, Campaign Lifecycle and Commercial Model](PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md); execution and handover recorded in PHASES/Phase_Three.md. Owner/legal/Finance values remain unresolved as documented.
 - [ ] Phase Four — Member experience, task engine and work lifecycle. **IN PROGRESS:** specification at `PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md`; Owner and Phase Two/Three coordination gates remain.
 - [ ] Phase Five — Staff organization, admin workspace and department operations.
-- [ ] Phase Six — Treasury, funding, earnings, withdrawals and accounting.
+- [ ] Phase Six — Treasury, funding, earnings, withdrawals and accounting (**in progress**; [financial model and treasury specification](PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md)).
 - [ ] Phase Seven — Client portal, reporting, billing visibility and support.
 - [ ] Phase Eight — Trust, safety, fraud prevention, investigations and appeals.
 - [ ] Phase Nine — Security architecture, audit logs, emergency controls and reliability.
@@ -72,6 +72,7 @@ This File is under use
 | 2026-12-11 | Technical discovery deferred to Phase Ten | Recorded in Phase_Ten.md |
 | 2026-12-11 | Legal verification made mandatory release reminder | Phase_Two.md and this TODO |
 | 2026-12-11 | Universal phase claim/marker workflow established | UNIVERSAL_PHASE_EXECUTION_PROMPT.md |
+| 2026-12-11 | Phase Six started in parallel under explicit Owner authorization | Claim committed; financial model/treasury specification drafted. Owner, accountant and Ugandan advocate decisions remain open; no live funds or code changed. |
 | 2026-12-11 | Phase One completed | Product vision, personas, surfaces, operating lifecycle, RACI, scope, KPI dictionary, decisions and handover committed in PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md; see PHASES/Phase_One.md |
 
 
