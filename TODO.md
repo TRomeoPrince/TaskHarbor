@@ -27,7 +27,7 @@ This File is under use
 
 ## Phase queue
 
-- [ ] Phase One — Product vision, operating model and governance.
+- [x] Phase One — Product vision, operating model and governance. Deliverable: [Product Vision and Operating Model](PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md); completion recorded in PHASES/Phase_One.md.
 - [ ] Phase Two — Policy consolidation, legal verification and agreements.
 - [ ] Phase Three — Client acquisition, campaign lifecycle and marketplace business model.
 - [ ] Phase Four — Member experience, task engine and work lifecycle.
@@ -72,3 +72,5 @@ This File is under use
 | 2026-12-11 | Technical discovery deferred to Phase Ten | Recorded in Phase_Ten.md |
 | 2026-12-11 | Legal verification made mandatory release reminder | Phase_Two.md and this TODO |
 | 2026-12-11 | Universal phase claim/marker workflow established | UNIVERSAL_PHASE_EXECUTION_PROMPT.md |
+
+| 2026-12-11 | Phase One completed | Product vision, personas, surfaces, operating lifecycle, RACI, scope, KPI dictionary, decisions and handover committed in PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md; see PHASES/Phase_One.md |
