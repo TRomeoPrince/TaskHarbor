@@ -1,0 +1,73 @@
+# TaskHarbor — Master To-Do List
+
+**Status:** Active rebuild and transformation plan  
+**Working assumption:** Local development is the baseline. The old hosted app is not assumed to be deployed or retained. A complete redesign, rearchitecture, rehosting or clean rebuild is permitted after the relevant phase reviews.  
+**Authoritative work queue:** `PHASES/`  
+**Last updated:** 11 December 2026
+
+## Critical reminders
+
+- [ ] **LEGAL VERIFICATION — MUST NOT BE FORGOTTEN:** Before public launch, client campaign contracting/funding, or activation of regulated payment/data-processing features, obtain review by a qualified Ugandan advocate. Review the current Data Protection and Privacy Act and Regulations, PDPO registration/roles, Electronic Transactions Act, Contracts Act, National Payment Systems Act and regulations, Employment Act/worker classification, tax, consumer, IP and cross-border processing obligations.
+- [ ] Confirm TaskHarbor's legal contracting entity, registration and tax details.
+- [ ] Confirm PDPO registration status and any DPO/processor obligations.
+- [ ] Obtain legal review/sign-off of Member Terms, Client Campaign Agreement, Partner Agreement, Privacy Notice, Data Processing terms, fees, cancellation/refund terms and installment/late-payment provisions.
+- [ ] Confirm the actual funds custody and payment-provider model with a Ugandan financial-regulatory adviser before representing TaskHarbor as holding, safeguarding, transmitting or escrowing funds.
+- [ ] Do not reset, delete or overwrite real member/client/financial records without explicit scoped Owner approval, legal retention review, verified backup and reconciliation plan.
+- [ ] Do not deploy production, switch domains, activate paid services or initiate real payments without explicit Owner approval.
+
+## Execution rules
+
+- [ ] Use `PHASES/README.md` and `PHASES/UNIVERSAL_PHASE_EXECUTION_PROMPT.md` as the authoritative phase workflow.
+- [ ] Each new chat must claim the earliest eligible untouched `Phase_*.md` by adding `This File is under use` as its first line and committing the claim before work.
+- [ ] Each phase must be completed in full, with deliverables, tests/evidence, documentation, commit and handover.
+- [ ] Every newly created text/source file during phase work must have the exact marker phrase on line 1 using valid comment syntax; strict formats that cannot contain comments must be recorded in `PHASES/FILE_MARKERS.md`.
+- [ ] Do not claim phase completion while a milestone, required test, approval or acceptance criterion is incomplete.
+- [ ] If blocked, record the exact blocker and report it honestly; never invent success.
+
+## Phase queue
+
+- [ ] Phase One — Product vision, operating model and governance.
+- [ ] Phase Two — Policy consolidation, legal verification and agreements.
+- [ ] Phase Three — Client acquisition, campaign lifecycle and marketplace business model.
+- [ ] Phase Four — Member experience, task engine and work lifecycle.
+- [ ] Phase Five — Staff organization, admin workspace and department operations.
+- [ ] Phase Six — Treasury, funding, earnings, withdrawals and accounting.
+- [ ] Phase Seven — Client portal, reporting, billing visibility and support.
+- [ ] Phase Eight — Trust, safety, fraud prevention, investigations and appeals.
+- [ ] Phase Nine — Security architecture, audit logs, emergency controls and reliability.
+- [ ] Phase Ten — Technical discovery, architecture selection and rebuild foundation. **Technical discovery is intentionally deferred until this phase.**
+- [ ] Phase Eleven — Integration, full QA, hosting/rehosting, migration and consolidated release.
+
+## Confirmed product/policy decisions to preserve
+
+- [ ] Member standing displays 100; no deduction/recovery scoring algorithm or automatic score-band restrictions.
+- [ ] Monthly honors may recognize verified strong member performance using transparent criteria.
+- [ ] Claim restrictions are configured by Task Operations.
+- [ ] Claim expiry is configured per task/campaign.
+- [ ] Task eligibility is based on client/campaign needs and disclosed task requirements, not a rigid global hard-coded list.
+- [ ] Member appeals and moderation decisions are handled by the responsible staff team.
+- [ ] Finance, withdrawals and payout approvals are handled by the designated Finance team under authorization and audit controls.
+- [ ] Client dashboards and reporting must be developed as a separate, scoped client experience.
+- [ ] Client dashboards show aggregate participant spend, not member identities or individual payout details.
+- [ ] Staff permissions, audit logs, emergency controls and security are required before broad staff operation.
+- [ ] Client/member earned obligations remain protected during campaign changes, disputes and funding problems.
+
+## Release readiness
+
+- [ ] Legal verification completed and documented; required advocate sign-offs received.
+- [ ] Privacy and payment-custody requirements resolved.
+- [ ] All phase acceptance criteria complete.
+- [ ] Security, privacy, accessibility, financial and end-to-end tests pass.
+- [ ] Backup, restore, migration and rollback rehearsals verified.
+- [ ] Owner approves exact release commit, hosting provider, domain, database and cutover plan.
+- [ ] One consolidated production deployment completed and independently smoke-tested.
+- [ ] Public claims and product pages updated only to match verified functionality.
+
+## Decision and completion log
+
+| Date | Item | Status / evidence |
+|---|---|---|
+| 2026-12-11 | Rebuild-first strategy adopted; local environment is assumed working baseline | Recorded in PHASES/README.md |
+| 2026-12-11 | Technical discovery deferred to Phase Ten | Recorded in Phase_Ten.md |
+| 2026-12-11 | Legal verification made mandatory release reminder | Phase_Two.md and this TODO |
+| 2026-12-11 | Universal phase claim/marker workflow established | UNIVERSAL_PHASE_EXECUTION_PROMPT.md |
