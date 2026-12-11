@@ -46,3 +46,35 @@ A member can understand the task, reward, eligibility, expiry and acceptance cri
 
 ## Development instruction
 This phase may create UI prototypes/specifications but should not build payment rails or client portal. Record any proposed change to business policies for Phase Two/Three review.
+
+## Execution record — 11 December 2026
+
+**Status: IN PROGRESS — core member product specification prepared; review and cross-phase gates remain.**
+
+### Work completed
+- Created `PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md`.
+- Defined member personas, access boundaries, navigation and dashboard information architecture.
+- Specified discovery/search/filter, truthful task cards and pre-claim disclosure.
+- Defined a versioned task/workspace contract and behaviors for quick tasks, surveys/offerwalls, AI evaluation, transcription, annotation, testing/research and skilled projects.
+- Specified atomic claims, Operations-managed concurrency/expiry, capacity checks, reassignment access revocation and protection of submitted work.
+- Defined submission, review, correction, resubmission, rejection, appeal and reward-state lifecycle.
+- Defined pending/held/available/withdrawn/lifetime-earned wallet labels and safe withdrawal visibility.
+- Added support, notification, privacy, account recovery, mobile, accessibility and low-bandwidth requirements.
+- Added journey diagrams, 30 acceptance scenarios and a dependency/decision register.
+- Inspected the current repository's member UI, task logic, schema and existing regression tests as reference evidence. No implementation was changed.
+
+### Verification and limitations
+- Cross-checked the specification against the Phase Four milestones, Phase One product vision and confirmed standing/claim/expiry/member-protection policies.
+- Existing repository tests were inspected but not run: this phase work is specification-only and the available GitHub connector does not provide a safe local checkout/test runtime. No test pass is claimed.
+- No UI prototype was created or browser/accessibility test run.
+- No application code, database, member/client/financial records, payment rails, production service or deployment configuration was changed.
+
+### Remaining gates
+1. Owner review of M-01 through M-12 in the deliverable, especially pilot task categories, reward presentation, task-detail design and member-facing terminology.
+2. Coordinate legal/policy wording with Phase Two and commercial campaign terms with Phase Three.
+3. Coordinate staff concurrency/claim administration with Phase Five; wallet and withdrawal policy with Phase Six; investigations and privacy/security controls with Phases Eight and Nine.
+4. Complete UI prototype/usability review before treating visual design as accepted.
+5. Technical implementation and automated QA remain deferred until Phase Ten selects the architecture.
+
+### Handover
+The member experience and task lifecycle specification is available at `PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md`. Phase Four remains active; retain the ownership marker until the Owner/phase coordinator reviews and clears it. Do not begin payment rails, client portal work, technical discovery or production deployment in this phase.
