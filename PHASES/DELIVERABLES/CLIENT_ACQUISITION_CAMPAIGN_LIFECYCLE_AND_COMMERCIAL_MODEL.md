@@ -605,3 +605,115 @@ Phase Three uses the current policy draft only as a working input. Phase Two mus
 | Date | Change | Evidence |
 |---|---|---|
 | 2026-12-11 | Initial Phase Three commercial specification: segments, catalogue, client pipeline, campaign state machine, pricing model, funding guardrails, handbook, KPI dictionary, decision register and Phase Two coordination | Phase Three execution; source reconciliation against current phase queue, Phase One deliverable, TaskHarbor policies, admin architecture, project blueprint and handoff |
+
+### 14.5 Reusable campaign brief / order-form template
+
+This is an internal drafting template. It becomes a client-facing order form only after Phase Two policy/legal review and Owner approval. Blank or unresolved fields must be completed or explicitly marked not applicable before signature.
+
+**A. Parties and authority**
+- TaskHarbor contracting entity and registration/tax identity: [Owner/legal confirmation required]
+- Client legal/business name and jurisdiction: [complete]
+- Authorized client representative, role and authority evidence: [complete]
+- Billing and contractual notice contacts: [complete]
+- Campaign owner on each side: [complete]
+
+**B. Purpose and permitted use**
+- Campaign name/reference: [assign]
+- Purpose and intended outcome: [complete]
+- Permitted use of outputs: [complete]
+- Countries/regions and eligible participants: [complete]
+- Client warranties on data/content/material rights and permissions: [attach/confirm]
+- Prohibited-use and safeguarding review: [decision/evidence]
+- Sensitive/personal data involved and approved handling: [complete]
+
+**C. Scope and deliverables**
+- Campaign family and task type: [select]
+- Deliverable(s): [specific, measurable description]
+- Work-unit definition: [one unit means…]
+- Expected quantity/range and maximum authorized units: [complete]
+- Required output format/schema: [attach/version]
+- Dependencies/client-supplied materials: [list]
+- Out-of-scope work: [list]
+- Acceptance rubric and examples: [attach/version]
+- Evidence required for each unit: [list]
+- Duplicate, invalid, correction and rejection rules: [complete]
+- Reviewer/acceptance owner: [identify role]
+
+**D. Member-facing task terms**
+- Eligible countries/regions and task-specific prerequisites: [complete]
+- Member reward per accepted unit and currency: [complete]
+- Maximum member reward allocation: [complete]
+- Claim concurrency, funded slot/unit limit and expiry: [approved settings]
+- Work deadline and time zone: [complete]
+- Submission/correction window: [complete]
+- Review/hold/payment conditions: [complete]
+- Privacy and client-confidentiality notice: [complete]
+- Member support and appeal route: [complete]
+
+**E. Commercial quote**
+- Reward allocation: [amount/currency]
+- Fixed setup/publishing/management fee: [amount/currency or not applicable]
+- Commission calculation base: [defined amount]
+- Commission rate: [Owner-approved rate or not applicable]
+- Minimum/cap/discount: [approved or not applicable]
+- Pass-through provider costs: [itemized and client-approved]
+- Tax treatment and invoice identity: [accountant/legal confirmation]
+- Total client commitment: [amount/currency]
+- Quote validity and expiry: [approved duration]
+- Exclusions and assumptions: [list]
+
+**F. Funding schedule**
+- Funding source and verification method: [Finance-approved]
+- Required pre-funding/deposit: [amount/percentage and approved basis]
+- Installment schedule, if approved: [amount, due date, time zone]
+- Verified payment reference(s): [Finance record]
+- Capacity/reservation approval: [Finance evidence]
+- Refund/credit/cancellation treatment: [approved clause/version]
+- No work before required agreement and funding gates: [acknowledged]
+
+**G. Schedule and service**
+- Planned kickoff/start/end: [dates/time zone]
+- Client clarification/acceptance response window: [approved]
+- Reporting option: [dashboard link yes/no]
+- Email report option: [yes/no; separate from link]
+- Email cadence and recipients: [if selected]
+- Support channel and campaign contact: [complete]
+- No unapproved service-level guarantee: [acknowledged]
+
+**H. Data, IP and confidentiality**
+- Data categories and purpose: [complete]
+- Access/storage/transfer location and approved processors: [legal/security review]
+- Retention, deletion/return and incident contacts: [approved]
+- Client deliverable ownership/licence and transfer trigger: [counsel-approved]
+- Member attribution/confidentiality rules: [approved]
+- Attach data-processing/confidentiality/IP schedules: [where required]
+
+**I. Change, pause, dispute and closeout**
+- Change request process and approval authority: [complete]
+- Pause conditions, maximum duration and active-claim treatment: [approved clause]
+- Cancellation request window and settlement: [counsel-approved clause]
+- Dispute route and case contacts: [complete]
+- Closeout criteria and final report: [complete]
+- Outstanding work/member obligation reserve process: [Finance-approved]
+- Agreement and policy version/date: [complete]
+
+**J. Acceptance and approvals**
+- Client acceptance/signature and timestamp: [record]
+- TaskHarbor authorized approver: [record]
+- Task Operations readiness: [record]
+- Trust & Safety/risk review: [record]
+- Finance funding/capacity confirmation: [record]
+- Required Owner/legal approvals: [record]
+- Approved campaign version/reference: [record]
+
+### 14.6 Quote review checklist
+
+Before a proposal is sent, verify that:
+- The reward budget is not represented as TaskHarbor revenue.
+- Fixed and percentage fees are itemized separately and the commission base is unambiguous.
+- Currency, rounding, tax, pass-through costs, quote validity and payment schedule are explicit.
+- No rate, discount, minimum, cap or installment term is invented.
+- The proposed reward and unit count are operationally reviewable and funded.
+- Any provider-dependent cost or capability is evidenced by current written terms.
+- The proposal does not promise unsupported task volume, acceptance, delivery time or payout timing.
+- The client can compare the proposal against the scope, acceptance rubric and exclusions without relying on verbal assumptions.
