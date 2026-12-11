@@ -465,3 +465,8 @@ This document supersedes older commercial assumptions where they conflict with t
 The current member-facing product requirements are consolidated in [Member Experience and Task Lifecycle](PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md). That phase deliverable governs the member journey, marketplace disclosure, task-type workspaces, claim/reservation rules, submission/review/correction/appeal lifecycle, wallet visibility, privacy, accessibility and QA scenarios. This is a requirements specification, not proof that the corresponding UI or workflows are implemented.
 
 Where this specification differs from historical implementation notes below, follow the current phase queue and approved Phase One/Two/Three decisions. In particular, old single-active-task and 30-minute expiry behavior is not a universal future policy; claim limits and expiry are configured by Operations per task/campaign, and submitted work is protected from unsubmitted-claim expiry. Technical implementation and schema migration remain deferred to Phase Ten.
+
+
+## Phase Six financial design — 2026-12-11
+
+The Phase Six working specification is maintained in [Financial Model and Treasury Specification](PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md). It defines funding flows, campaign solvency, member liabilities, withdrawals, refunds, reconciliation, financial permissions and test requirements. It is a design deliverable only: accounting approval, Ugandan legal review, actual custody verification and Owner decisions remain pending. No payment integration, live balance changes or production deployment is authorized by this document.
