@@ -53,3 +53,28 @@ No campaign can create unfunded obligations; no client can see member individual
 
 ## Development instruction
 This phase is financial design, not permission to initiate real payments, connect paid services or alter real balances.
+
+
+## Execution record — 11 December 2026
+
+**Status: IN PROGRESS — design deliverable drafted; approvals and final handover outstanding.**
+
+### Claim and parallel authorization
+- Claimed Phase Six after checking the phase queue. Phase Two, Three, Four and Five were already marked in use by other TaskHarbor execution sessions and were not modified or taken over.
+- The Owner explicitly authorized parallel phase execution. Phase Six is proceeding from the completed Phase One product/operating model and records cross-phase dependencies for reconciliation with Phases Two, Three, Five, Seven, Eight and Nine.
+
+### Work completed so far
+- Read the repository queue and instructions, Phase Six brief, Phase One product definition, current policy draft, admin architecture/implementation plan, master TODO, TaskHarbor product blueprint, handoff and relevant legacy SQLite financial code/schema.
+- Created `PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md` with the funding flow, accounting account groups and illustrative journals, campaign solvency/free-capacity formula, installment rules, member earning and withdrawal state machine, refunds/cancellation/chargebacks, reconciliation, dashboard metrics, financial separation-of-duties matrix, future test catalogue, current implementation audit and Owner/accountant/legal decision register.
+- Updated `TODO.md`, `TaskHarborplan.md` and `UPDATES.md` with the Phase Six status and canonical deliverable link.
+- Preserved the confirmed flat USD 0.01 referral reward per qualifying approved email task at all times, historical referral records, 72-hour hold/final approval, immutable financial history, and the distinction between ledger display currency and USD settlement in the inspected legacy code.
+
+### Safety and verification
+- Documentation/design only. No application code, database, live member/client/financial record, balance, withdrawal, provider integration, paid service or production deployment was changed.
+- No automated application tests were run because Phase Six currently produces financial design requirements and explicitly does not authorize payment implementation.
+- The specification distinguishes observed legacy SQLite behavior from unverified hosted Catalyst/Neon behavior. It does not claim the current implementation has a campaign-funding subledger, full double-entry general ledger, maker-checker, provider payout integration or reconciled custody model.
+- Ugandan advocate review of the actual funds flow and payment-service regulatory status, qualified accountant approval of accounting treatment, and Owner approval of all fees/thresholds remain mandatory open gates.
+
+### Remaining work
+- Reconcile policy and commercial decisions with active Phases Two and Three; reconcile role/approval procedures with Phase Five.
+- Complete owner/accountant/legal decision review, update any resulting conflicts, complete acceptance/handover review, and record final evidence before marking this phase complete.
