@@ -28,7 +28,7 @@ This File is under use
 ## Phase queue
 
 - [x] Phase One — Product vision, operating model and governance. Deliverable: [Product Vision and Operating Model](PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md); completion recorded in PHASES/Phase_One.md.
-- [ ] Phase Two — Policy consolidation, legal verification and agreements.
+- [x] Phase Two — Policy consolidation, Ugandan legal-source review, member/client/partner protection analysis, draft agreement pack and advocate handover completed. **Advocate sign-off, entity/PDPO/tax verification and payment-services classification remain pending release gates.**
 - [x] Phase Three — Client acquisition, campaign lifecycle and marketplace business model. Deliverable: [Client Acquisition, Campaign Lifecycle and Commercial Model](PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md); execution and handover recorded in PHASES/Phase_Three.md. Owner/legal/Finance values remain unresolved as documented.
 - [ ] Phase Four — Member experience, task engine and work lifecycle.
 - [ ] Phase Five — Staff organization, admin workspace and department operations.
@@ -76,3 +76,6 @@ This File is under use
 
 
 | 2026-12-11 | Phase Three completed | Client segments, campaign catalogue, client acquisition/due diligence, lifecycle/state transitions, pricing model, funding/capacity guardrails, service handbook, provider accountability, KPI dictionary, reusable campaign brief/order form, quote checklist and Phase Two coordination recorded in `PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md`; see `PHASES/Phase_Three.md`. Legal, Owner and Finance decisions remain pending. |
+
+
+| 2026-12-11 | Phase Two completed (documentation and legal issue-spotting scope) | Policy reconciliation, current Ugandan legal-source register, member/client/partner protection analysis, nine draft agreement/policy templates, 20 Owner decisions and advocate handover committed in PHASES/DELIVERABLES/POLICY_CONSOLIDATION_AND_LEGAL_REVIEW_PACK.md; canonical policy legal addendum in TASKHARBOR_POLICIES.md. Advocate review and actual regulatory/entity status remain pending; drafts are not for signature/publication. See PHASES/Phase_Two.md. |
