@@ -97,3 +97,45 @@ No contradictory policy wording remains in the canonical documents; every charge
 
 ## Development instruction
 Do not implement policy enforcement code until the relevant clauses are approved. This phase creates policies and legal-review materials.
+
+
+## Execution record — 11 December 2026
+
+**Status: COMPLETE — policy consolidation, agreement drafting and advocate handover deliverables committed. Legal verification remains pending as an external release gate.** The ownership marker is intentionally retained.
+
+### Work completed
+- Reconciled the Phase Two brief with TASKHARBOR_POLICIES.md, the Phase One Product Vision and Operating Model, Admin Architecture, TaskHarborplan, implementation roadmap, repository handoff and master TODO.
+- Produced a clause inventory covering platform hierarchy, standing, eligibility/expiry, rewards, reviews/appeals, funding, installments, fees, cancellation, pauses, amendments, refunds, client transparency, partners, privacy, IP, staff authority, worker classification, entity and tax.
+- Prepared balanced member, client and partner protection reviews.
+- Researched Ugandan primary/consolidated legal materials and regulator/government guidance available on 11 December 2026, including the Data Protection and Privacy Act and Regulations, Electronic Transactions Act, Contracts Act, National Payment Systems Act and Regulations, Employment Act as amended in 2026, Companies Act, Income Tax Act, URA's VAT threshold effective 1 July 2026, Competition Act 2024, Copyright and Neighbouring Rights Act as amended in 2026, and Trademarks Act.
+- Created nine practical draft templates/schedules: Member Terms and Task Work Agreement; Client Master Services/Campaign Hosting Agreement; Campaign Order Form; Partner/Provider Agreement; Privacy Notice; Data Processing Addendum; funding/installment/cancellation/refund schedule; Prohibited Campaign Policy; Complaints/Appeals Procedure; and Staff Confidentiality/Acceptable Use Acknowledgement.
+- Created a 20-item Owner decision register and structured advocate handover checklist.
+- Updated the canonical policy with a legal research addendum and clarified that the 2% surcharge and third-default pause are not approved automatic terms; legacy 2.5%/3% escalation language is not to be revived.
+- Updated TODO and UPDATES.
+
+### Files changed
+- PHASES/Phase_Two.md — claim marker retained; execution record added.
+- PHASES/DELIVERABLES/POLICY_CONSOLIDATION_AND_LEGAL_REVIEW_PACK.md — new working deliverable; begins with required marker.
+- TASKHARBOR_POLICIES.md — legal research addendum, installment/cancellation clarification and agreement-pack precedence.
+- TODO.md — Phase Two marked complete with explicit pending legal gates.
+- UPDATES.md — Phase Two change log.
+
+### Legal and Owner decisions still pending
+- Qualified Ugandan advocate review and written approval of final agreement/policy wording.
+- Contracting entity, URSB records, TIN, tax/VAT status and authorized signatories.
+- PDPO registration, processing purposes/categories, DPO requirements, data locations, retention and cross-border transfer basis.
+- Actual payment/funds flow classification, provider permissions, custody, settlement and refund mechanics.
+- Final setup/management fee, commission, deposit, installment and late-payment terms.
+- UGX 5,000 cancellation-fee enforceability and insufficient-funds treatment.
+- Member/worker classification, task age/country eligibility, IP defaults, service levels and final dispute clauses.
+
+### Verification and limitations
+- Verified the Phase Two claim commit and remote ownership marker before implementation.
+- Verified the new deliverable and updated canonical policy/TODO/changelog/phase records on GitHub after commits.
+- Reviewed linked source texts and current regulator/government guidance. This is a desk review, not a legal opinion or a statement that all laws have been exhaustively researched.
+- No application tests were run because the phase explicitly prohibits policy-enforcement code; no application code or test files were changed.
+- No live personal/client/financial data were accessed or changed. No provider connection, payment, migration, production environment, domain or deployment was changed.
+- No agreement was published, accepted or represented as signed. No legal clearance or PDPO/payment licence status is claimed.
+
+### Next phase
+**Phase Three — Client acquisition, campaign lifecycle and marketplace business model** is recorded complete in the current TODO. The next untouched phase in the sequence is **Phase Four — Member experience, task engine and work lifecycle**, subject to the phase queue's ownership/dependency checks and the active-phase coordination rule.
