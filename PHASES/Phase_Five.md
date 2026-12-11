@@ -92,3 +92,9 @@ Do not implement the RBAC system yet; this phase defines the operating requireme
 
 ### Handover
 Phase Five's operating requirements are ready for Owner review and downstream use by Phases Six, Eight, Nine and Ten. The phase ownership marker remains in place for coordinator review; do not remove it automatically.
+
+### Git commit references
+- Phase claim lock: `1a3883a6980db4a10e1fc34c6e3551389103d755`.
+- Staff operating specification: `18b60348922e5d15e6f7727e7b26e19662bebadc`.
+- Master TODO completion entry: `a8fecbf78bb7ea2438616a8e3607aca2449c034d`.
+- Initial phase completion/handover record: `54cdc7356f68f7230c94b38ef2eba63cd752158f`.
