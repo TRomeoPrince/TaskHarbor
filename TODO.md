@@ -29,7 +29,7 @@ This File is under use
 
 - [x] Phase One — Product vision, operating model and governance. Deliverable: [Product Vision and Operating Model](PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md); completion recorded in PHASES/Phase_One.md.
 - [ ] Phase Two — Policy consolidation, legal verification and agreements.
-- [ ] Phase Three — Client acquisition, campaign lifecycle and marketplace business model.
+- [x] Phase Three — Client acquisition, campaign lifecycle and marketplace business model. Deliverable: [Client Acquisition, Campaign Lifecycle and Commercial Model](PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md); execution and handover recorded in PHASES/Phase_Three.md. Owner/legal/Finance values remain unresolved as documented.
 - [ ] Phase Four — Member experience, task engine and work lifecycle.
 - [ ] Phase Five — Staff organization, admin workspace and department operations.
 - [ ] Phase Six — Treasury, funding, earnings, withdrawals and accounting.
@@ -73,3 +73,6 @@ This File is under use
 | 2026-12-11 | Legal verification made mandatory release reminder | Phase_Two.md and this TODO |
 | 2026-12-11 | Universal phase claim/marker workflow established | UNIVERSAL_PHASE_EXECUTION_PROMPT.md |
 | 2026-12-11 | Phase One completed | Product vision, personas, surfaces, operating lifecycle, RACI, scope, KPI dictionary, decisions and handover committed in PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md; see PHASES/Phase_One.md |
+
+
+| 2026-12-11 | Phase Three completed | Client segments, campaign catalogue, client acquisition/due diligence, lifecycle/state transitions, pricing model, funding/capacity guardrails, service handbook, provider accountability, KPI dictionary, reusable campaign brief/order form, quote checklist and Phase Two coordination recorded in `PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md`; see `PHASES/Phase_Three.md`. Legal, Owner and Finance decisions remain pending. |
