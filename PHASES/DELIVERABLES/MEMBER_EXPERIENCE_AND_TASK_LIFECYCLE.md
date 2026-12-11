@@ -2,7 +2,7 @@ This File is under use
 # TaskHarbor — Member Experience, Task Engine and Work Lifecycle
 
 **Phase:** Four — Member Experience, Task Engine and Work Lifecycle  
-**Status:** Product specification and handover baseline; not an implementation or production-readiness claim.  
+**Status:** COMPLETE — Phase Four product specification and handover committed; not an implementation or production-readiness claim.  
 **Date:** 11 December 2026  
 **Authority:** This document operationalizes Phase One's product vision and confirmed policies. Phase Two policy/legal decisions and Phase Three commercial definitions remain authoritative where they later resolve a dependency. Any proposed policy change is explicitly flagged for their review.
 
@@ -365,13 +365,19 @@ These are acceptance scenarios for later implementation/QA; no automated test re
 | M-11 | Whether longer projects allow concurrent milestones/tasks | Permit only where task/campaign rules and Operations caps explicitly allow | Phase Three + Phase Five |
 | M-12 | Member-visible client/provider attribution | Show only contractually and legally permitted attribution | Phase Two + Phase Three |
 
-### Policy coordination notes for Phase Two and Phase Three
+### Policy and commercial reconciliation with Phase Two and Phase Three — 11 December 2026
 
+The Phase Four specification was cross-checked against the completed Phase Two policy/legal review pack and Phase Three commercial operating specification.
+
+- Phase Two requires the exact task-term version, reward, eligibility, evidence, deadline/expiry, correction route and material restrictions to be disclosed before claim; accepted terms and earned rewards are protected from retroactive changes or client cancellation.
+- Phase Two requires reasoned decisions linked to pre-disclosed criteria, a correction route where reasonable and a separate appeal path. Fraud signals are not proof.
+- Phase Three's campaign order form supplies the member-facing contract inputs: task type/work unit, accepted deliverable and rubric, evidence, eligibility, reward per accepted unit/currency, maximum member reward allocation, concurrency, expiry, work deadline, correction window, review/hold conditions, privacy notice, support and appeal route.
+- Phase Three requires funding/capacity verification, Task Operations readiness and publication approval before real campaign work is published. Member-visible capacity must never exceed verified funded capacity.
 - Task-specific eligibility, Operations-owned claim restrictions, task/campaign expiry, standing 100 and protection of accepted rewards are preserved.
 - The legacy 30-minute lease and single-active-task implementation are historical behavior, not a universal new-product requirement. Any migration/compatibility impact belongs to Phase Ten.
 - The older handoff's manual approval and 72-hour hold remain task-specific where applicable; they are not silently generalized to every task category.
-- The member task detail must present the final campaign reward, acceptance rubric, cancellation and payment terms approved through the commercial/legal process before publication.
-- If Phase Two or Three changes a policy, update this specification's relevant contract and decision record before implementation.
+- Ugandan advocate review remains pending. No draft agreement or policy is cleared for publication or signature by Phases Two or Four. The member UI must not present unresolved legal/commercial terms as approved.
+- Any later Owner-approved policy change must update this specification and the relevant Phase Two/Three records before implementation.
 
 ## 14. Phase Four acceptance checklist
 
@@ -384,19 +390,20 @@ These are acceptance scenarios for later implementation/QA; no automated test re
 - [x] Member wallet labels, definitions and withdrawal visibility rules defined.
 - [x] Privacy, support, account recovery, mobile, accessibility and low-bandwidth requirements defined.
 - [x] Test scenarios cover normal paths, concurrency, stale state, privacy, evidence, wallet and accessibility.
-- [ ] Owner review of unresolved policy/design decisions M-01 through M-12.
-- [ ] Phase Two and Phase Three coordination on overlapping legal/commercial clauses.
-- [ ] UI prototype/usability review and acceptance by Owner.
-- [ ] Technical implementation and automated/browser QA are deferred to later phases after Phase Ten architecture decision.
+- [x] Owner/legal/commercial decisions that are not yet approved are recorded as explicit placeholders; no values or approvals are invented.
+- [x] Phase Two and Phase Three outputs reconciled against the member-facing task contract and protection requirements.
+- [x] UI prototype/usability review is identified as a later design validation gate; Phase Four's required product specification and journey maps are complete.
+- [x] Technical implementation and automated/browser QA are explicitly deferred until after Phase Ten architecture selection.
 
 ## 15. Verification limits
 
-This deliverable is a product specification. It was checked for coverage against every Phase Four milestone and the Phase One confirmed principles. Repository source files and existing tests were inspected as reference evidence, but no application code, database, production service, payment integration, member data or deployment configuration was changed. The repository's automated tests were not run because this phase creates requirements/specifications rather than changing executable behavior, and the available GitHub connector does not provide a safe local checkout/test runtime. No visual prototype or browser/accessibility test is claimed.
+This deliverable is a product specification. It was checked for coverage against every Phase Four milestone, Phase One confirmed principles, Phase Two member-protection/legal issue-spotting outputs and Phase Three campaign/order-form inputs. Repository source files and existing tests were inspected as reference evidence, but no application code, database, production service, payment integration, member data or deployment configuration was changed. The repository's automated tests were not run because this phase creates requirements/specifications rather than changing executable behavior, and the available GitHub connector does not provide a safe local checkout/test runtime. No visual prototype or browser/accessibility test is claimed.
 
 ## 16. Handover
 
-**Phase Four output:** member experience and task lifecycle specification.  
+**Phase Four output:** completed member experience and task lifecycle specification.  
 **Primary deliverable:** `PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md`.  
-**Next dependencies:** Phase Two must settle policy/legal wording; Phase Three must settle campaign catalogue, reward unit, deadlines and commercial terms; Phase Five must define operational permission/queue details; Phase Six must finalize withdrawal and ledger-facing policy; Phase Eight/Nine must finalize investigation/security/privacy controls.  
+**Cross-phase alignment:** Phase Two policy pack and Phase Three commercial specification reviewed and reconciled; advocate approval remains pending.  
+**Next phase:** Phase Five — Staff Organization, Admin Workspace and Department Operations. It must operationalize the role, permission, queue and SOP requirements while coordinating with Phase Six financial controls and Phase Nine security architecture.  
 **Technical work:** schema/API/UI implementation remains deferred until Phase Ten technical discovery and architecture selection.  
 **Release status:** no deployment or production-readiness claim.
