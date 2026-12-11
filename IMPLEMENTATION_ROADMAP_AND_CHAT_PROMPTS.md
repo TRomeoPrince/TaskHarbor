@@ -1,3 +1,5 @@
+> **SUPERSEDED EXECUTION ROADMAP:** This file is retained as historical planning context. The current authoritative phase queue and reusable chat workflow are in `PHASES/README.md` and `PHASES/UNIVERSAL_PHASE_EXECUTION_PROMPT.md`. Do not follow this document's earlier assumption that the existing Catalyst/Neon implementation or hosted deployment is the required baseline. Technical discovery is deferred to Phase Ten; work starts from the local development environment and may include a complete rebuild or rehosting. Follow `TODO.md` and the individual phase files instead.
+
 # TaskHarbor Implementation Roadmap and Phase Chat Prompts
 **Status:** Working delivery roadmap; implementation not yet authorized by this document  
 **Baseline:** `catalyst-neon-staging` (not `main`)  
