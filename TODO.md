@@ -36,7 +36,7 @@ This File is under use
 - [x] Phase Seven — Client portal, reporting, billing visibility and support. Deliverable: [Client Portal, Reporting, Billing Visibility and Support](PHASES/DELIVERABLES/CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md); financial/legal implementation dependencies remain open.
 - [ ] Phase Eight — Trust, safety, fraud prevention, investigations and appeals (framework prepared; Owner/legal/cross-phase review pending).
 - [ ] Phase Nine — Security architecture, audit logs, emergency controls and reliability (**in progress**; [security architecture and resilience specification](PHASES/DELIVERABLES/SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md); cross-phase, Owner, legal/privacy and Phase Ten implementation mapping remain pending).
-- [ ] Phase Ten — Technical discovery, architecture selection and rebuild foundation. **Technical discovery is intentionally deferred until this phase.**
+- [ ] Phase Ten — Technical discovery, architecture selection and rebuild foundation (**in progress**; [technical discovery, architecture decisions and rebuild foundation](PHASES/DELIVERABLES/TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md)). Local checkout/manifest verification, CI result, cross-phase sign-off and Owner approvals remain open.
 - [ ] Phase Eleven — Integration, full QA, hosting/rehosting, migration and consolidated release.
 
 ## Confirmed product/policy decisions to preserve
@@ -94,3 +94,6 @@ This File is under use
 
 
 | 2026-12-11 | Phase Nine security architecture drafted | Trust boundaries, identity/session, server-side RBAC/ABAC, data classification, audit event architecture, scoped emergency controls, backup/restore, idempotent jobs/webhooks, incident response, secure development and 35 proposed security tests committed in PHASES/DELIVERABLES/SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md. Phase Nine remains active pending Phase Five–Eight review, Owner/legal/privacy decisions, Phase Ten technology mapping and implementation-level security verification. No code, live data or deployment changed. |
+
+
+| 2026-12-11 | Phase Ten technical discovery started | Claimed Phase Ten and inspected the accessible GitHub tree/source/docs. Added the technical discovery, reuse/replace matrix, architecture ADRs, hosting shortlist, rebuild blueprint, data retention/migration plan, local setup and acceptance gates in PHASES/DELIVERABLES/TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md. Added Node 24 GitHub Actions syntax/test workflow and corrected README root setup instructions. Local checkout was not accessible; git clone failed DNS resolution, so tests were not run here. Phase remains in progress pending CI evidence, local source manifest verification, active Phase Six/Eight/Nine interface reviews and Owner approvals.
