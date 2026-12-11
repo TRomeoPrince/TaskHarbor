@@ -1,3 +1,5 @@
+> **REBUILD STRATEGY UPDATE — 11 December 2026:** The Owner has changed the execution assumption. Treat the local development environment as the working baseline; do not assume the legacy hosted product is deployed or must be preserved. A full redesign, architecture replacement, rehosting or clean rebuild may be considered. Technical discovery is deliberately deferred to **PHASES/Phase_Ten.md**, after product, policy, commercial, member, staff, financial, client and security requirements are defined. The authoritative phase queue is now the `PHASES/` directory. The older incremental checklist below is historical context and is superseded where it conflicts with `PHASES/README.md`, `TODO.md` or the approved phase documents. No real data may be destroyed without specific Owner approval and a retention/recovery review.
+
 # TaskHarborplan.md — Product Blueprint, Audit and Build Checklist
 
 **Status:** Blueprint locked for phased implementation; NOT complete or production-verified.  
