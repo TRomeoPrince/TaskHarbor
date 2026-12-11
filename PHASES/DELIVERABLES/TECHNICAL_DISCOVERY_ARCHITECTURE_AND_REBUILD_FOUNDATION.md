@@ -303,7 +303,7 @@ A GitHub Actions workflow is added in this phase for pushes and pull requests us
 
 Existing tests cover currency precision, private field/image access, ordered steps, review gating, duplicate credit prevention, rate snapshots, quote replay prevention, import rollback, authentication, origin protection, live notifications, profiles, referral policy and workflow invariants.
 
-**Execution status:** no tests were executed in this phase environment. A git clone attempt failed because the container could not resolve github.com. The repository connector can read/write GitHub files but does not provide the local checkout or Owner's local environment. CI is the reproducible remote verification path; its actual run must be checked before declaring the baseline green.
+**Execution status:** local tests were not run because a git clone attempt failed when the container could not resolve github.com. The remote GitHub Actions run completed successfully: run 48725054879, commit b18b5e0c38f6dd915db3008fba539cbc4ddcd8fe; Node 24 setup, JavaScript syntax check and npm test all succeeded. This validates the tracked GitHub snapshot in CI, not the Owner's uncommitted local checkout or live data.
 
 Further release tests: PostgreSQL migrations/constraints, tenant isolation and authorization, campaign solvency and ledger reconciliation, outbox retries/webhook replay, object-storage ACLs, accessibility/browser, concurrency, restore and synthetic end-to-end business journeys.
 
@@ -352,7 +352,7 @@ Select RPO/RTO only after modeling vendor capabilities, costs, object storage re
 - [x] Rebuild blueprint, domain boundaries, API examples and job/event model documented.
 - [x] Current root-level developer setup documented; README setup path corrected.
 - [x] CI workflow created for Node 24 syntax and tests.
-- [ ] CI workflow completed successfully.
+- [x] CI workflow completed successfully (Node 24 syntax check and npm test; run 48725054879, job 149780425562).
 - [ ] Phase Six and Phase Eight/Nine owners sign off interface reconciliation.
 - [ ] Owner approves host/database/storage, budget, RPO/RTO and source-of-truth checkout.
 - [ ] Source manifest regenerated and validated against local checkout.
@@ -375,3 +375,18 @@ Select RPO/RTO only after modeling vendor capabilities, costs, object storage re
 Phase Ten next actions: inspect the actual local checkout and regenerate SOURCE_MANIFEST.json; run the CI workflow and record results; reconcile with active Phase Six/Eight/Nine owners; have the Owner approve or revise ADRs, vendor shortlist, budget and recovery objectives; verify a fresh clone/run on Node 24.
 
 **Next phase:** Phase Eleven — Integration, Full QA, Hosting/Rehosting, Migration and Consolidated Release. It is not ready to deploy or migrate until the blocked Phase Ten acceptance items are resolved and the Owner explicitly approves the exact release artifact, host, domain, database, migration and cutover plan.
+
+
+## 13. External provider references reviewed
+
+Provider capability and pricing statements above were checked against the following official documentation on 11 December 2026. They are procurement research only and do not constitute a vendor selection, contract review or data-residency determination.
+
+- Railway deployment regions: https://docs.railway.com/deployments/regions
+- Railway volume backups and limitations: https://docs.railway.com/volumes/backups
+- Railway private networking: https://docs.railway.com/networking/private-networking
+- Railway plans and resource pricing: https://docs.railway.com/pricing/plans and https://railway.com/pricing
+- Zoho Catalyst managed Node.js runtimes: https://docs.catalyst.zoho.com/en/serverless/help/appsail/catalyst-managed-runtimes/key-concepts/
+- Zoho Catalyst pricing: https://catalyst.zoho.com/pricing.html
+- Render pricing: https://render.com/pricing
+- Render persistent disks: https://render.com/docs/disks
+- Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/
