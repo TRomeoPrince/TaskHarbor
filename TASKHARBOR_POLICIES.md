@@ -149,7 +149,7 @@ This is an initial issue-spotting review, not a legal clearance. Counsel must re
 
 | Legal area | Initial relevance to TaskHarbor | Required action before public terms |
 |---|---|---|
-| Data Protection and Privacy Act 2019 (Cap. 97) and regulations | Personal data, purpose limitation, transparency, data subject rights, security, processor contracts, cross-border processing and breach handling. | Map all data flows; confirm controller/processor roles; assess PDPO registration/DPO requirements; publish privacy notice/retention schedule; review hosting and processors; create breach/rights workflows. |
+| Data Protection and Privacy Act 2019 (Cap. 97) and Data Protection and Privacy Regulations 2021 | Personal data, purpose limitation, transparency, data subject rights, security, processor contracts, cross-border processing, breach handling and registration. Regulation 15(1) states that data collectors, controllers and processors are to register with the PDPO, subject to Gazette exemptions. PDPO guidance currently says exemptions have not been gazetted. | Map all data flows; confirm controller/processor roles and registration categories/purposes; confirm TaskHarbor's own PDPO registration and annual renewal; assess DPO requirements; publish privacy notice/retention schedule; review hosting and processors; create breach/rights workflows. |
 | Electronic Transactions Act 2011 (Cap. 99) | Electronic contracting, online supplier disclosures, records, consumer protections and electronic communications. | Ensure website/client offer includes legal identity/status, physical/contact details, price/fees, terms, delivery/service time, transaction records, refunds and privacy/security information as applicable. |
 | Contracts Act 2010 (Cap. 284) | Formation, misrepresentation, breach compensation and stipulated penalties. Sections 60–61 are relevant to damages and penalty clauses. | Counsel to review cancellation fees, installment surcharges, unilateral discretion, refund deductions, limitation clauses and agreement formation. A named fee is not automatically enforceable merely because it is in the contract. |
 | Employment Act 2006 (Cap. 226), as amended | Whether any person is actually an employee depends on the real relationship, not simply a “member/contractor” label. | Review staff contracts and member engagement model; avoid assuming all platform contributors are independent contractors; assess control, integration, economic reality and current case law. |
@@ -183,10 +183,13 @@ Before implementation or publication, settle:
 ## 23. Source register
 Primary/official or specialist sources for counsel's review:
 - Uganda Data Protection and Privacy Act 2019, consolidated text: https://ulii.org/en/akn/ug/act/2019/9/eng%402023-12-31
+- Data Protection and Privacy Regulations 2021, PDPO publication: https://pdpo.go.ug/media/2022/03/Data_Protection_and_Privacy_Regulations-2021.pdf
+- PDPO registration guidance: https://pdpo.go.ug/media/2022/01/20102021105143-Registration_Classification_and_Guidance_Notes.pdf
 - Uganda Contracts Act 2010, consolidated text: https://ulii.org/en/akn/ug/act/2010/7/eng%402023-12-31
 - Uganda Electronic Transactions Act 2011, consolidated text: https://ulii.org/en/akn/ug/act/2011/8/eng%402023-12-31
 - NITA-U publication of the Electronic Transactions Act: https://www.nita.go.ug/sites/default/files/2026-02/Electronic%20Transactions%20Act%202011%20%28Act%20No.%208%20of%202011%29.pdf
 - Uganda Employment Act, consolidated source: https://ulii.org/en/akn/ug/act/2006/6/eng%402026-06-05
+- Uganda National Payment Systems Act 2020, consolidated source: https://ulii.org/en/akn/ug/act/2020/15/eng%402023-12-31
 - ILO, Platform Work in Uganda report: https://www.ilo.org/sites/default/files/2024-11/24014-ILO-Digital-Labour-Uganda-report-v4-2-E.pdf
 
 **Review note:** Confirm all legislation against the latest official Gazette/consolidated versions and check amendments/regulations in force on the date the agreements are issued. This register is an issue list, not a representation that every potentially relevant law has been exhaustively identified.
