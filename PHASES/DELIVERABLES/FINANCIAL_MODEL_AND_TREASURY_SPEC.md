@@ -63,6 +63,35 @@ The system must never treat a campaign's headline budget, an unpaid installment,
 
 Stop new claims first. Identify active claims, submitted work, pending review, approved unpaid rewards, withdrawals already in progress, provider/chargeback exposures, taxes/fees and other contractual obligations. Settle valid member obligations and preserve reserves for unresolved work before calculating any client refund or credit. Refund or credit unused campaign funds according to the client's documented choice and agreement. Record cancellation charges as separate entries only after legal/Owner approval; never deduct them from member rewards.
 
+
+### 2.5 Money movement overview
+
+```mermaid
+flowchart TD
+  A[Client / partner / approved treasury source] --> B[Receipt and authority verification]
+  B -->|Cleared and allocated| C[Campaign funding subledger]
+  B -->|Pending / disputed| X[Unmatched or at-risk suspense]
+  C --> D[Capacity and reservation check]
+  D -->|Sufficient| E[Task claim / work unit]
+  D -->|Insufficient| H[Stop new claims and open funding case]
+  E --> F[Submission and human review]
+  F -->|Correction / pending| R[Retain obligation reserve]
+  F -->|Denied| G[Release reserve after terminal review]
+  F -->|Approved with hold| I[Held member obligation]
+  I -->|Final approval| J[Post member earning once]
+  J --> K[Member available balance]
+  K --> L[Withdrawal quote and atomic reserve]
+  L --> M[Finance review and authorized dispatch]
+  M -->|Verified settlement| N[Paid and reconciled]
+  M -->|Failed / returned| O[Release reserve by linked reversal]
+  C --> P[Closeout: member obligations, refunds / credits, fees]
+  N --> P
+  X --> Q[Reconcile receipt / chargeback / dispute]
+  Q --> C
+```
+
+The diagram is a control-flow summary, not a representation of an existing payment integration or a legal custody structure.
+
 ## 3. Accounting model and chart of accounts
 
 ### 3.1 Recommended accounting basis
