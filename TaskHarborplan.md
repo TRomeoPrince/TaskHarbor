@@ -450,3 +450,10 @@ The exact phrase **“Harbor complete 🟢”** may be used only after **all** c
 The canonical product vision, user/persona model, product surface map, core journeys, campaign-to-member-payment operating model, governance/RACI, product scope register, KPI dictionary, open decisions and Phase Two–Eleven handover are maintained in [PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md](PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md).
 
 This deliverable is part of the current local-first rebuild sequence. It supersedes older product assumptions where they conflict with the 11 December 2026 phase queue and confirmed Owner decisions. The older incremental build checklist and historical technical references in this file remain context only; technical discovery and architecture selection are reserved for Phase Ten. Legal, commercial, funding-custody and release decisions marked unresolved remain unresolved until the designated Owner/qualified-adviser approvals are recorded.
+
+
+## 18. Phase Three commercial operating specification — 2026-12-11
+
+The current phase-queue deliverable for client acquisition, campaign segmentation, campaign lifecycle, pricing, funding/capacity guardrails, client service, provider accountability and commercial KPIs is [Client Acquisition, Campaign Lifecycle and Commercial Model](PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md).
+
+This document supersedes older commercial assumptions where they conflict with the current phase queue and Phase Two policy reconciliation. Exact fees, deposit/instalment terms, cancellation/late-payment clauses, funding custody, tax treatment, service levels and provider capabilities remain unresolved until the designated Owner, Finance and qualified-adviser decisions are recorded. This specification does not authorize client contracts, funding collection, provider activation, publication or production deployment.
