@@ -125,3 +125,12 @@ Public hosting still needs the deployment protections listed in README.md. Payme
 - Added `PHASES/DELIVERABLES/FINANCIAL_MODEL_AND_TREASURY_SPEC.md` covering money movement, account groups and journal examples, campaign free-capacity formula, installment policy, member earning/withdrawal lifecycle, refunds/cancellation, reconciliation, dashboard metrics, financial segregation of duties, future test catalogue and owner/accountant/legal decisions.
 - Updated `TODO.md` and `TaskHarborplan.md` to link the deliverable and record Phase Six as in progress.
 - Documentation/design only. No application code, database, member balance, payout, external provider or production deployment was changed. Legal/accounting review remains pending.
+
+
+## 11 December 2026 — Phase Eight trust and safety framework
+
+- Claimed Phase Eight under the Owner's explicit parallel-execution authorization.
+- Added `PHASES/DELIVERABLES/TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md` covering abuse taxonomy, prevention, privacy-conscious detection signals, false-positive controls, case management, evidence handling, human review, proportionate actions, appeals, correction, data access/retention, governance metrics and red-team acceptance scenarios.
+- Preserved member standing at 100, accepted-work/reward protections, Operations-owned claim controls, Finance-owned ledger/payout authority and aggregate-only client visibility.
+- No invasive fingerprinting or covert surveillance is specified. Legal, PDPO, data-retention and cross-phase implementation reviews remain pending.
+- Documentation-only work; no application code, database, payments, provider integrations, production services or deployment changed. Phase Eight remains active pending Owner and dependency reviews.
