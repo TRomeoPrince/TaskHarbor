@@ -43,3 +43,40 @@ Every risk action has evidence, authority, reason, proportionality and review ro
 
 ## Development instruction
 Do not implement invasive fingerprinting or automatic punitive scoring. Align data processing with Phase Two legal review and Phase Nine security controls.
+
+
+## Execution record — 11 December 2026
+
+**Status: IN PROGRESS — trust and safety operating specification prepared; Owner, legal/privacy and cross-phase reviews remain.**
+
+### Work completed
+- Reviewed the phase queue and confirmed Phases One through Three are recorded complete; Phases Four through Seven were already claimed by parallel execution sessions. The Owner explicitly authorized parallel execution before Phase Eight was claimed.
+- Claimed Phase Eight before implementation. Claim commit: `bb16e891c0f636ddfa22de341c506253f6f25e89`.
+- Read the Phase Eight brief, repository instructions and handoff, Phase One product model, Phase Two policy/legal review pack and canonical policies, Phase Three commercial model, Phase Four member lifecycle specification, master TODO and admin architecture.
+- Created `PHASES/DELIVERABLES/TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md` with threat taxonomy, prevention controls, detection signal catalogue and false-positive cautions, case record/lifecycle, evidence handling, human decision/action matrix, appeal and correction process, privacy/access/retention requirements, role boundaries, governance metrics, 30 red-team scenarios, dependencies and Owner decisions.
+- Preserved the member standing value of 100, prohibited automatic score deductions and permanent bans, member reward protections, Operations-owned task restrictions, Finance-owned payout/ledger controls and client aggregate-only visibility.
+- Explicitly prohibited invasive fingerprinting, covert surveillance and unsupported personal-data collection. Marked legal basis, PDPO, cross-border processing, retention and breach requirements pending qualified Ugandan advocate/PDPO review.
+
+### Files changed
+- `PHASES/Phase_Eight.md` — claim marker retained; execution record and handover added.
+- `PHASES/DELIVERABLES/TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md` — new marked Phase Eight deliverable.
+- `TODO.md` — Phase Eight in-progress status and execution log added.
+- `UPDATES.md` — Phase Eight specification update recorded.
+
+### Verification and limitations
+- Claim was committed before implementation and the deliverable was created on `main`.
+- Documentation/specification work only. No application code, database, live member/client/financial data, provider integration, paid service, production environment, domain or deployment was changed.
+- No application tests, automated fraud simulations or browser tests were run; this phase deliverable defines future acceptance scenarios and does not implement executable controls.
+- Phase Five, Six and Seven are actively owned by other sessions; their final deliverables were not yet available during this review. Their interfaces remain explicit dependencies.
+- Phase Nine security/audit implementation alignment and qualified legal/privacy review remain mandatory before operational enforcement.
+- This work is not legal advice, legal clearance, PDPO registration or a claim that TaskHarbor has implemented fraud detection.
+
+### Remaining gates
+1. Owner approves delegated restriction authority, severity levels, review deadlines, appeal windows and privacy owner.
+2. Coordinate role matrix and case queues with Phase Five, finance holds/reconciliation with Phase Six, and client reporting/support isolation with Phase Seven.
+3. Align audit events, access enforcement, incident response, evidence integrity and retention implementation with Phase Nine.
+4. Obtain qualified Ugandan advocate/PDPO review of lawful bases, data transfers, retention, data subject workflows and breach response.
+5. Technical implementation and automated/red-team QA remain deferred to the later technical/security phases.
+
+### Next phase
+Phase Nine — Security Architecture, Audit Logs, Emergency Controls and Reliability — is the next unclaimed phase in sequence, but it must coordinate with the active Phase Five through Phase Eight work and satisfy its own dependency checks. Phase Eight remains active pending review; retain its ownership marker until the Owner/phase coordinator clears it.
