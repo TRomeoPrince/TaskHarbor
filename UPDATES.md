@@ -1,3 +1,12 @@
+## 11 December 2026 — Phase Ten technical discovery and rebuild foundation
+
+- Claimed Phase Ten and inspected the accessible GitHub source tree and project specifications.
+- Added PHASES/DELIVERABLES/TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md with source inventory, capability disposition, architecture decisions, hosting shortlist, rebuild blueprint, data retention/migration plan, local setup and acceptance gates.
+- Added .github/workflows/ci.yml for Node.js 24 syntax checks and the existing npm test suite.
+- Corrected README setup instructions to run from the repository root rather than the historical microtasks/ path.
+- The application remains a local Node.js/SQLite MVP; PostgreSQL, object storage, durable jobs, tenant/client/staff domains and production hosting are target design items, not implemented features.
+- Local test execution was blocked because the execution container could not resolve github.com and did not have the Owner's local checkout. CI results, source manifest regeneration, Phase Six/Eight/Nine interface reviews and Owner approvals remain pending. No live data, payments, paid services, hosting or deployment were changed.
+
 ## 18 October 2026 — public welcome page
 
 Visitors now see a responsive welcome page with a brief introduction, illustrated workflow, and three-step explanation. Header Sign in and Sign up links open separate form modes; returning members enter their dashboard automatically. Referral codes from invitation links are retained in signup. Logout returns to the welcome page. The design uses local HTML/CSS/SVG without external assets or new application dependencies. Canva was unavailable, so the design was implemented directly. Existing accounts, task logic and financial policy are unchanged.
