@@ -390,3 +390,15 @@ Provider capability and pricing statements above were checked against the follow
 - Render pricing: https://render.com/pricing
 - Render persistent disks: https://render.com/docs/disks
 - Cloudflare R2 pricing: https://developers.cloudflare.com/r2/pricing/
+
+## Owner decision alignment — 17 December 2026 (O-12)
+
+The connected Neon project identified for TaskHarbor is PostgreSQL 18 in Frankfurt (aws-eu-central-1), Free plan. This is a provisional infrastructure fact only. It does not prove the live/local application connects to that project, that Frankfurt is the only data location, or that the provider is approved as permanent/production hosting.
+
+Required verification before architecture or release sign-off:
+1. Secret-safe inspection of actual local/deployed DATABASE_URL target; never print credentials. Confirm project/branch identity and connection metadata with read-only checks only; do not mutate data or switch connections.
+2. Inventory every data location: application host, primary DB, replicas/PITR/backups, object/file storage, email, analytics, logs, monitoring, support systems, processors and onward transfers. Record region/country, data class, processor, DPA/contract and retention.
+3. Record the Frankfurt cross-border processing basis and any onward transfer for Ugandan advocate/PDPO review. Owner selection of infrastructure is not blanket data-subject consent or proof of adequate protection.
+4. Keep storage, backups, retention, budget, RPO/RTO and processor choices unresolved until evidence and Owner/legal/security approval exist.
+
+No deployment, paid-resource activation, migration, data reset or destructive action is authorized by this addendum.
