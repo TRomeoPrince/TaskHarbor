@@ -260,3 +260,32 @@ The additions are dated overlays. They do not erase historic execution records o
 - Check for stale contradictory text elsewhere in each deliverable, not merely presence of the new overlay; identify any conflict that cannot be safely resolved without an Owner decision or legal advice.
 - Confirm all phase ownership markers and prior execution records are unchanged.
 - Record file-level results, remaining conflicts and release blockers. Do not mark the cross-document audit complete until this review is performed.
+
+## 10. Cross-document audit — 17 December 2026
+
+**Result: decision overlays are present and aligned across all seven updated phase briefs and all seven primary deliverables.** This is a documentation consistency audit against the Owner decisions in Section 2 and the consolidated rules in Sections 3–5. It is not legal approval, implementation verification or phase completion.
+
+| Phase / documents checked | Register decisions | Audit result |
+|---|---|---|
+| Four — Phase_Four.md + MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md | O-13, O-14, O-15, member-facing O-19 | Age 18+, conditional international eligibility, Gmail credential safety, no default personal social-account use, two review modes, pseudonymous client access, member IP default and pre-acceptance client assignment are aligned. |
+| Five — Phase_Five.md + STAFF_ORGANIZATION_AND_OPERATIONS.md | O-16, staff-facing O-19 | Least privilege, scoped roles, maker-checker, separation of duties, bounded emergency controls and evidence-led reward complaint routing are aligned. Numerical ceilings remain open. |
+| Six — Phase_Six.md + FINANCIAL_MODEL_AND_TREASURY_SPEC.md | O-03–O-09, O-18 | Dedicated interim personal account caveats, verified campaign-specific funding, USD/UGX and FX invoice treatment, hybrid fees/commission, risk-based deposits, 2%/2.5%/3% sequence, 72-hour approved extension, 14-day third-default pause, cancellation uncertainty, refund target and tax interfaces are aligned. Exact commercial values and legal/bank/accounting gates remain open. |
+| Seven — Phase_Seven.md + CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md | O-10–O-12, O-20 | Seven-day best-effort support without SLA, unlimited seats, seven-day revocable invitations, scoped customizable permissions, optional 2FA, persistent history, exports, pseudonymous data, provisional Frankfurt database, retention caveats and mailbox verification gate are aligned. |
+| Eight — Phase_Eight.md + TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md | O-14, O-15, O-19 | Category restrictions, separate client-review mode, evidence/reason/appeal/inactivity workflow, privacy, member IP default and reward protection are aligned. Category list and legal/privacy review remain open. |
+| Nine — Phase_Nine.md + SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md | O-11, O-12, O-16, O-20 | Tenant isolation, scoped invites, optional client 2FA, pseudonymous evidence access, data-location/retention mapping, staff maker-checker, audit/emergency controls and mailbox audit are aligned. Implementation and PDPO/legal review remain open. |
+| Ten — Phase_Ten.md + TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md | O-12 | Neon Frankfurt is correctly represented as provisional; live app connection and all other data locations remain unverified; secret-safe read-only verification and cross-border review are specified. |
+
+### Contradictions found and corrected
+- Phase Six brief's old instruction to preserve an unresolved 2% surcharge/24-48-72 stage proposal was replaced with a reference to the 17 December Owner overlay.
+- Financial specification's stale “2% only / do not revive 2.5%/3%” language was marked superseded and replaced with the current selected schedule; the third-default and extension wording was aligned.
+- Security specification's former aggregate-only rule that prohibited showing any evidence was refined: ordinary financial/reporting views remain aggregate and private, while client-reviewed campaigns may expose only the pseudonymous evidence required for the disclosed rubric.
+- Technical discovery's “Neon is a candidate, not yet approved” database description was replaced with the provisional current-project fact, while retaining the unverified connection and production-approval caveats.
+
+### Scope and residual exceptions
+- O-01 and O-02 remain open because verified legal-entity and PDPO details have not been supplied/confirmed; no phase document invents them.
+- O-04/O-05/O-08/O-09/O-12 remain partial where exact prices, formula inputs, fee enforceability, provider terms, retention periods or data locations are not established.
+- Legal, tax, bank/payment-services, PDPO/cross-border, mailbox, security implementation, test, migration and release gates remain open as recorded in Section 5.
+- Phase ownership markers and historical execution records were preserved. The supplements do not mark Phases Four–Ten complete.
+- Documentation-only. No application code, database, live member/client/financial records, payment integration, money movement, paid-service activation, DNS or deployment changed. No application tests were run.
+
+**Audit disposition:** cross-document policy alignment for O-01–O-20 is recorded as complete at the specification-overlay level. External/legal/technical facts and implementation acceptance remain separate blockers; do not treat this audit as authorization to launch or move money.
