@@ -4,7 +4,7 @@ This File is under use
 **Status:** Active rebuild and transformation plan  
 **Working assumption:** Local development is the baseline. The old hosted app is not assumed to be deployed or retained. A complete redesign, rearchitecture, rehosting or clean rebuild is permitted after the relevant phase reviews.  
 **Authoritative work queue:** `PHASES/`  
-**Last updated:** 11 December 2026
+**Last updated:** 17 December 2026
 
 ## Critical reminders
 
@@ -29,6 +29,7 @@ This File is under use
 
 - [x] Phase One — Product vision, operating model and governance. Deliverable: [Product Vision and Operating Model](PHASES/DELIVERABLES/PRODUCT_VISION_AND_OPERATING_MODEL.md); completion recorded in PHASES/Phase_One.md.
 - [x] Phase Two — Policy consolidation, Ugandan legal-source review, member/client/partner protection analysis, draft agreement pack and advocate handover completed. **Advocate sign-off, entity/PDPO/tax verification and payment-services classification remain pending release gates.**
+- [ ] Owner decision consolidation — [Owner Decision Register and Cross-Phase Policy Consolidation](PHASES/DELIVERABLES/OWNER_DECISION_REGISTER_AND_CROSS_PHASE_CONSOLIDATION.md) records O-01–O-20 and conflicts found on 17 December 2026. Active Phase Six–Ten specifications must incorporate the relevant decisions; legal, commercial, privacy, data-location and implementation gates remain open.
 - [x] Phase Three — Client acquisition, campaign lifecycle and marketplace business model. Deliverable: [Client Acquisition, Campaign Lifecycle and Commercial Model](PHASES/DELIVERABLES/CLIENT_ACQUISITION_CAMPAIGN_LIFECYCLE_AND_COMMERCIAL_MODEL.md); execution and handover recorded in PHASES/Phase_Three.md. Owner/legal/Finance values remain unresolved as documented.
 - [x] Phase Four — Member experience, task engine and work lifecycle. Deliverable: [Member Experience and Task Lifecycle](PHASES/DELIVERABLES/MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md); specification complete and Phase Two/Three outputs reconciled. Implementation, Owner policy decisions, advocate review and UI usability validation remain later gates.
 - [x] Phase Five — Staff organization, admin workspace and department operations. Deliverable: [Staff Organization and Department Operations](PHASES/DELIVERABLES/STAFF_ORGANIZATION_AND_OPERATIONS.md); completion and Owner decisions recorded in PHASES/Phase_Five.md.
@@ -99,3 +100,6 @@ This File is under use
 | 2026-12-11 | Phase Ten technical discovery started | Claimed Phase Ten and inspected the accessible GitHub tree/source/docs. Added the technical discovery, reuse/replace matrix, architecture ADRs, hosting shortlist, rebuild blueprint, data retention/migration plan, local setup and acceptance gates in PHASES/DELIVERABLES/TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md. Added Node 24 GitHub Actions syntax/test workflow and corrected README root setup instructions. Local checkout was not accessible; git clone failed DNS resolution, so tests were not run here. Phase remains in progress pending CI evidence, local source manifest verification, active Phase Six/Eight/Nine interface reviews and Owner approvals.
 
 | 2026-12-11 | Phase Ten CI baseline verified | GitHub Actions run 48725054879 (job 149780425562) completed successfully on commit b18b5e0c38f6dd915db3008fba539cbc4ddcd8fe. Node 24 setup, JavaScript syntax checks and npm test passed. This validates the tracked remote snapshot only; Owner local checkout/manifest verification and cross-phase/Owner approvals remain open. |
+
+
+| 2026-12-17 | Owner decisions O-01–O-20 consolidated | Added the Owner Decision Register and Cross-Phase Policy Consolidation, updated the canonical policy addendum, and linked the outstanding work in this TODO. The addendum distinguishes resolved Owner direction from unresolved legal/commercial facts. No application code, database, live records, payment integrations or deployment changed. See `PHASES/DELIVERABLES/OWNER_DECISION_REGISTER_AND_CROSS_PHASE_CONSOLIDATION.md`. |
