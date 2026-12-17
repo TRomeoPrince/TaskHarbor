@@ -212,7 +212,7 @@ This is issue-spotting, not a legal opinion. The repository's earlier 11 Decembe
 
 ## 7. Implementation and ownership handoff
 
-This consolidation is documentation-only. The following active phase owners should incorporate the relevant decisions into their own deliverables without overwriting their claim markers or unrelated work:
+This consolidation is documentation-only. The coordinator has added dated decision overlays to the seven claimed Phase Four–Ten specifications and their primary deliverables on a separate branch. Existing claim markers and unrelated execution history were preserved. These are coordinator-authored supplements, not evidence that the original phase owners personally authored or reviewed them. Their review and acknowledgement remain requested:
 
 - **Phase Six (claimed):** O-03–O-09 and O-18 financial/tax interfaces: verified-funding-only client campaigns; exact surcharge/default sequence; commission on approved completed member work; risk-based deposits; refund target; interim account legal constraints; tax ledger.
 - **Phase Seven (claimed):** O-10–O-12 and O-20 client support, portal access, invitation, seats, role grants, exports, client data/report rights, mailbox publication gate.
@@ -241,11 +241,11 @@ This consolidation is documentation-only. The following active phase owners shou
 
 ## 9. Phase-owner decision incorporation — 17 December 2026
 
-**Incorporation status: documentation updates committed on branch docs/phase-owner-decision-incorporation-20261217; final cross-document verification is pending.** The phase ownership markers and existing execution histories were preserved. The updates are coordinator-directed supplements, not claims that the original phase owners authored or reviewed them.
+**Incorporation status: coordinator-authored documentation updates committed on branch docs/phase-owner-decision-incorporation-20261217; specification-level cross-document audit recorded in Section 10.** The phase ownership markers and existing execution histories were preserved. The updates are coordinator-directed supplements, not claims that the original phase owners authored or reviewed them.
 
 | Phase | Decisions incorporated | Phase brief | Primary deliverable | Status |
 |---|---|---|---|---|
-| Four | O-13–O-15 and O-19 member-facing interfaces | Phase_Four.md | MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md | Updated; verify |
+| Four | O-13–O-15 and O-19 member-facing interfaces | Phase_Four.md | MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md | Updated and cross-checked |
 | Five | O-16 and O-19 staff investigation/financial separation | Phase_Five.md | STAFF_ORGANIZATION_AND_OPERATIONS.md | Updated; verify |
 | Six | O-03–O-09 and O-18 | Phase_Six.md | FINANCIAL_MODEL_AND_TREASURY_SPEC.md | Updated; verify |
 | Seven | O-10–O-12 and O-20 | Phase_Seven.md | CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md | Updated; verify |
@@ -255,11 +255,10 @@ This consolidation is documentation-only. The following active phase owners shou
 
 The additions are dated overlays. They do not erase historic execution records or convert in-progress phases to complete. The exact unresolved values and legal/financial/PDPO gates remain open. Phase Eleven remains downstream and must not be claimed or started for integration until upstream specifications, Owner approvals and implementation evidence are ready.
 
-### Required final audit
-- Compare every phase brief and primary deliverable above against O-01–O-20 in Sections 2–5 and the canonical TASKHARBOR_POLICIES.md addendum.
-- Check for stale contradictory text elsewhere in each deliverable, not merely presence of the new overlay; identify any conflict that cannot be safely resolved without an Owner decision or legal advice.
-- Confirm all phase ownership markers and prior execution records are unchanged.
-- Record file-level results, remaining conflicts and release blockers. Do not mark the cross-document audit complete until this review is performed.
+### Remaining owner review
+- The specification-level audit is recorded in Section 10, including contradictions found during the follow-up review of the client portal and Trust & Safety evidence boundaries.
+- The original phase owners should review and acknowledge the coordinator-authored supplements before their phase handovers are accepted. This is not a claim that those owners authored or approved the updates.
+- Phase completion, legal advice, technical implementation and acceptance testing remain separate gates.
 
 ## 10. Cross-document audit — 17 December 2026
 
@@ -280,6 +279,7 @@ The additions are dated overlays. They do not erase historic execution records o
 - Financial specification's stale “2% only / do not revive 2.5%/3%” language was marked superseded and replaced with the current selected schedule; the third-default and extension wording was aligned.
 - Security specification's former aggregate-only rule that prohibited showing any evidence was refined: ordinary financial/reporting views remain aggregate and private, while client-reviewed campaigns may expose only the pseudonymous evidence required for the disclosed rubric.
 - Technical discovery's “Neon is a candidate, not yet approved” database description was replaced with the provisional current-project fact, while retaining the unverified connection and production-approval caveats.
+- Follow-up review found blanket client-portal prohibitions on submission review and private evidence, plus a Trust & Safety prohibition on client evidence access. These were reconciled to the Owner's client-reviewed mode: a separately granted, campaign-scoped reviewer may see only pseudonymous submission material and minimum rubric evidence; direct identifiers, unrelated/private evidence, internal notes, risk data and bulk evidence exports remain prohibited.
 
 ### Scope and residual exceptions
 - O-01 and O-02 remain open because verified legal-entity and PDPO details have not been supplied/confirmed; no phase document invents them.
