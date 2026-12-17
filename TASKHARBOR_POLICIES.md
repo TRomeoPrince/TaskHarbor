@@ -1,6 +1,6 @@
 # TaskHarbor Platform Policies
 **Status:** Consolidated working draft for Owner review and Ugandan legal review  
-**Last consolidated:** 11 December 2026  
+**Last consolidated:** 17 December 2026  
 **Applies to:** TaskHarbor, its members, clients/advertisers, partners, and authorized staff  
 **Important:** This is a business and product policy draft, not a legal opinion or a substitute for advice from a Ugandan advocate. No policy below should be represented as legally validated until local counsel reviews the final agreements, fees, payment flows, data practices, and operating entity.
 
