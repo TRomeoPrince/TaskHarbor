@@ -72,7 +72,7 @@ Use deny-by-default RBAC with resource attributes (ABAC) and explicit scope. Eac
 | Moderation / Trust & Safety | submission.review, appeal.review, risk.case.read, risk.case.assign, risk.hold.recommend | Assigned cases; sensitive signals purpose-bound; no payout execution |
 | Finance & Treasury | withdrawal.review, payout.prepare, payout.approve, payout.dispatch, ledger.adjust.propose, reconciliation.close | Amount ceilings, dual control, no task-evidence approval; initiator cannot approve own action |
 | Support | ticket.read, ticket.reply, account.recovery.initiate | Case-linked, minimum necessary context; no balance or moderation mutation |
-| Client Success | client.read, campaign.brief.manage, client.support | Organization/campaign scope; aggregate-only reporting |
+| Client Success | client.read, campaign.brief.manage, client.support | Organization/campaign scope; pseudonymous submission/evidence for client-reviewed campaigns, with no direct identifiers or payout/contact details |
 | Engineering / Security | deployment.prepare, secret.rotate, audit.security.read, incident.contain | Environment scope, change approval, no routine earnings or payout authority |
 | Owner governance | permission.template.manage, emergency.control.activate, policy.approve | High-assurance authentication and immutable attribution |
 
