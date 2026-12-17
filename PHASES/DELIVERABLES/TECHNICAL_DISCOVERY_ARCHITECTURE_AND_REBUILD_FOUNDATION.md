@@ -17,7 +17,7 @@ TaskHarbor should evolve from the local MVP into a **modular monolith** with a s
 | Application | Modular monolith with explicit domain modules | Strong boundaries without distributed-system overhead |
 | HTTP/API | Server-side Node application, versioned JSON API | Evolves existing server-owned model |
 | Web UI | Retain accessible HTML/CSS/JS initially | Avoid unnecessary framework rewrite |
-| Database | Managed PostgreSQL; Neon is a candidate, not yet approved | Transactions, constraints, concurrency, migrations and reporting |
+| Database | Managed PostgreSQL; existing TaskHarbor Neon PostgreSQL project in Frankfurt is the provisional current arrangement; live-app connection and production approval remain unverified | Transactions, constraints, concurrency, migrations and reporting |
 | Evidence/files | Private S3-compatible object storage; R2 is a candidate | Keep binary evidence out of relational rows |
 | Jobs/events | Transactional outbox and PostgreSQL-backed leases initially | Durable retries/idempotency without premature broker |
 | Identity | Opaque server-side sessions and scoped permissions | Enforce Phase Five/Nine security model |
