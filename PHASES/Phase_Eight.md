@@ -80,3 +80,15 @@ Do not implement invasive fingerprinting or automatic punitive scoring. Align da
 
 ### Next phase
 Phase Nine — Security Architecture, Audit Logs, Emergency Controls and Reliability — is the next unclaimed phase in sequence, but it must coordinate with the active Phase Five through Phase Eight work and satisfy its own dependency checks. Phase Eight remains active pending review; retain its ownership marker until the Owner/phase coordinator clears it.
+
+## Owner decision incorporation — 17 December 2026
+
+This supplement incorporates O-14, O-15 and O-19 into Trust & Safety and investigations. The existing ownership marker and prior in-progress record remain.
+
+- Task categories may include suitable categories already described by Phase Four, subject to law, safety, rights, privacy, campaign disclosures and feasible payment. Phase Eight must define prohibited/restricted categories and escalation rules before launch; “all suitable categories” does not mean unrestricted acceptance.
+- Client-reviewed/intermediary campaigns are a distinct review mode. Clients assess only pseudonymous submissions/evidence necessary for the rubric. Record decision, timestamp, rubric/reason, evidence version and reviewer identity/role; exclude member contact, identity and payout details.
+- Rejections require a reason tied to pre-disclosed criteria, correction/appeal path, review deadline, client inactivity/default handling and escalation for late/disputed review. Client inactivity must not silently erase an otherwise earned reward; preserve obligations and route contested outcomes to human review.
+- Member work belongs to the member by default. Client ownership transfer requires campaign-specific conditions disclosed before acceptance, member agreement and legal review. Otherwise use a defined limited licence. Respect third-party rights/attribution.
+- Investigations use proportionate, purpose-limited evidence access. Risk signals are not proof; no automatic punitive scoring, arbitrary reward confiscation, invasive fingerprinting or covert surveillance.
+
+**Acceptance evidence:** update Trust & Safety deliverable with prohibited/restricted categories, client-review evidence/dispute flow, member privacy, IP and reward-protection scenarios. Legal/privacy review remains open; this is not a finding every category is lawful.
