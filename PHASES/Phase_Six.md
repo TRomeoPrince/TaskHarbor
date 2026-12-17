@@ -31,7 +31,7 @@ Do not call accounting buckets escrow or claim separate bank accounts without ev
 Define funded, reserved, committed, submitted-pending-review, approved-unpaid, paid, refunded and remaining amounts. Reserve capacity atomically before claim. Unpaid future installments are not funds. Stop new claims when capacity is insufficient. Define treatment of chargebacks, reversals, provider failures and campaign closeout.
 
 ### 4 — Client payment and installment rules
-Specify payment methods, verification evidence, reconciliation, deposits, installment schedule, due dates, reminder rules, extension, late fees and funding holds. Preserve the current unresolved status of 2% surcharge and 24/48/72 stages until legal and Owner sign-off. Do not invent percentages or automatically resume without verified settlement.
+Specify payment methods, verification evidence, reconciliation, deposits, installment schedule, due dates, reminder rules, extension, late fees and funding holds. Apply the 17 December 2026 Owner decision overlay below for the 2%/2.5%/3% per-installment sequence and third-default pause; legal review remains mandatory before contractual use or charging. Do not invent other values or automatically resume without verified settlement.
 
 ### 5 — Member earnings and withdrawal
 Define approval-to-ledger posting, hold policy, available balance, minimums/fees, request reservation, destination verification, maker-checker, payout batches, dispatch, uncertain result, failed/reversed payment, member notification and support appeal.
