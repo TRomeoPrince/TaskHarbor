@@ -230,7 +230,7 @@ This consolidation is documentation-only. The following active phase owners shou
 - [x] Recorded all 20 decision areas and explicitly marked unresolved items.
 - [x] Identified outdated 2% proposal / 2.5%–3% contradiction, hybrid funding ambiguity, commission-base ambiguity, single review-mode assumption, global worker eligibility mismatch, data-hosting candidate mismatch and client-visibility limitations.
 - [x] Checked current official PDPO, BoU/National Payment Systems and URA tax materials for issue-spotting.
-- [ ] Update each active phase deliverable after its owner/coordination review; this addendum does not silently change active phase-owned files.
+- [x] Coordinator-directed dated supplements added to Phase Four–Ten briefs and primary deliverables on branch docs/phase-owner-decision-incorporation-20261217; phase ownership markers/history preserved. Final cross-document audit remains pending.
 - [ ] Obtain Ugandan advocate written approval and qualified accountant confirmation.
 - [ ] Verify current app-to-Neon connection and all other data locations.
 - [ ] Complete mailbox creation and end-to-end tests.
