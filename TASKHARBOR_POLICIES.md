@@ -222,3 +222,23 @@ This section supplements and, where a later legal source or clarification differ
 ### 24.3 Draft status and release gate
 
 The Phase Two agreement pack is a drafting aid only. Legal entity details, TIN/VAT status, PDPO registration, DPO status, processor countries, payment-services classification, provider contracts, exact commercial prices, cancellation/late-payment enforceability, member classification and final dispute clauses remain unverified or unresolved. No draft may be published or signed and no real-money operation may be activated until the Owner records the required approvals and a qualified Ugandan advocate has reviewed the final documents.
+
+
+## Owner decision consolidation addendum — 17 December 2026
+
+The current Owner decisions and cross-phase reconciliation are recorded in [Owner Decision Register and Cross-Phase Policy Consolidation](PHASES/DELIVERABLES/OWNER_DECISION_REGISTER_AND_CROSS_PHASE_CONSOLIDATION.md). Where this addendum conflicts with earlier working-draft wording, the later Owner decision governs the product-policy direction, subject to mandatory law and qualified Ugandan legal review.
+
+Key updates for policy interpretation:
+
+- Client campaigns may authorize work only up to that campaign's verified, cleared funding. TaskHarbor does not finance unfunded client work; local and international clients follow the same rule. Unpaid future installments are not available funds.
+- Approved installment plans use the Owner-selected one-time, non-compounded surcharge sequence of 2%, 2.5% and 3% on the relevant overdue installment amount only, with one pre-due-date extension of up to 72 hours only after express approval. A third serious default can trigger a pause of up to 14 calendar days; resumption requires verified payment of the full remaining unpaid campaign funding balance. All surcharge/default terms remain subject to advocate review and are not authorized for charging until approved.
+- TaskHarbor's hybrid setup/management fee plus commission model calculates commission on completed and approved member work, not merely deposits. Rates and exact calculation terms remain to be disclosed and approved per commercial schedule.
+- Campaigns must specify either TaskHarbor review or client review. In client-review campaigns, the client decides acceptance against pre-disclosed criteria; TaskHarbor administers the intermediary workflow and protects evidence, member privacy and approved rewards.
+- Member-created work belongs to the member by default. Client ownership requires a specific disclosed and accepted assignment before work begins and satisfaction of the agreed transfer conditions. Otherwise, use a defined licence.
+- Member eligibility starts at age 18 and may include other countries only where legal and payment/withdrawal eligibility is verified. Gmail is the primary registration, verification and communication account; passwords and OTPs must never be shared. Personal social-media account use is not required by default.
+- Members are intended to be independent platform participants; PAYE is not automatically deducted from every task reward. This does not remove withholding or other tax obligations that apply to the actual transaction. TaskHarbor must keep reward records and account for its own taxes.
+- Client portal access follows the seven-day revocable invitation, unlimited organization seats, client-admin-customized but security-bounded permissions, optional client 2FA, campaign-long access plus historical access, and permission-aware PDF/CSV exports. Worker identity remains pseudonymous to clients by default.
+- Neon PostgreSQL in Frankfurt is the current provisional database arrangement, not a verified statement that every live environment or data category is hosted there. Cross-border compliance and full data mapping remain open.
+- Client support aims for seven-day availability without a guaranteed response time. Official contact addresses must be created and tested before publication.
+
+This addendum records policy direction only. It does not make unresolved O-01/O-02/O-03/O-04/O-05/O-08/O-09/O-12 details legally or commercially complete, and does not authorize code changes, payment operations or production release.
