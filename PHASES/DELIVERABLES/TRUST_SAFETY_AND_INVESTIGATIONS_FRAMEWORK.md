@@ -453,3 +453,13 @@ This is a policy and operating specification. It does not implement detection, c
 **Phase status:** specification prepared; Owner, legal/privacy and cross-phase reviews remain. Keep the Phase Eight ownership marker until the Owner/phase coordinator reviews and clears it.
 
 **Next prerequisites:** align role/permission details with Phase Five; financial restrictions and reconciliation with Phase Six; client reporting/support isolation with Phase Seven; audit, security, evidence integrity and incident response with Phase Nine. Do not begin technical implementation or production enforcement from this document alone.
+
+## Owner decision alignment — 17 December 2026 (O-14, O-15, O-19)
+
+- Define allowed, restricted and prohibited task categories. Category acceptance is conditional on law, safety, rights, privacy, campaign disclosure and payment feasibility; broad product scope is not unrestricted permission.
+- Model client-reviewed/intermediary campaigns separately from TaskHarbor-reviewed campaigns. Store client reviewer role, decision timestamp, rubric/reason, submission/evidence version and status. Client sees only pseudonymous evidence necessary to assess work; exclude member contact, direct identity and payout details.
+- Require rejection reasons tied to pre-disclosed criteria, correction/appeal route, review deadline, client inactivity/default handling and escalation. Client inactivity or a dispute must not silently extinguish an otherwise earned reward; preserve liabilities and provide human review.
+- Member work remains member-owned by default. Any client ownership assignment must be campaign-specific, disclosed before acceptance, accepted by member and legally reviewed; otherwise use a limited licence. Respect third-party rights and attribution.
+- Investigations are proportionate and purpose-limited. Signals are not proof. No automatic punitive scoring, arbitrary reward confiscation, invasive fingerprinting or covert surveillance.
+
+Add explicit scenarios for category restrictions, client review delays, false rejection, appeal, evidence access, pseudonymity, IP and reward protection. Legal/privacy review remains open.
