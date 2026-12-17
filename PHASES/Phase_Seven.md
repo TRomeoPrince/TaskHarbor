@@ -84,3 +84,16 @@ Phase Seven's specification is ready for integration into Phase Ten technical di
 
 **Claim commit:** `50ece6a773c69826f046c502f9a3b7f3348c6331`  
 **Deliverable commit:** `02f06c67262f7ca4e5389860045c534039a29565`
+
+## Owner decision incorporation — 17 December 2026
+
+This supplement incorporates O-10–O-12 and O-20 into the client portal/support specification. The ownership marker and prior execution record remain.
+
+- **Support (O-10):** intended seven days/week, with no guaranteed response time or SLA. Approved wording: “TaskHarbor aims to provide client support seven days a week. Response times are not currently guaranteed and may vary depending on support capacity and the nature of the enquiry. We will, however, make every reasonable effort to respond as promptly as possible.” Do not publish an SLA or 24/7 promise.
+- **Seats/invites (O-11):** unlimited client organization seats, separate logins. Invitations expire after seven days and can be revoked immediately. Dashboard access continues during campaigns and historical access persists after completion, subject to lawful retention/deletion.
+- **Permissions/authentication:** client admins customize team permissions and campaign visibility from safe role templates; server-enforced tenant/campaign boundaries are non-overridable. Optional client 2FA is a user choice, not mandatory.
+- **Reports/rights:** permission-aware PDF/CSV export. Clients retain access to campaign history and own campaign reports/deliverables as agreed. No blanket ownership of TaskHarbor platform/internal tools or unrelated member data. Client-reviewed tasks may expose pseudonymous submissions/evidence needed for review, never worker direct identifiers or payout/contact details.
+- **Hosting/retention (O-12):** current Neon PostgreSQL project in Frankfurt is provisional only. Do not call it permanent, approved production hosting or proof all application data is there. Verify actual app connection, object/file storage, logs, backups, subprocessors and onward-transfer locations. Retention periods by data class and deletion exceptions remain open; deletion must preserve lawful financial/audit records where required.
+- **Contact channels (O-20):** proposed support@taskharbor.cc.cd, privacy@taskharbor.cc.cd and complaints@taskharbor.cc.cd are not publishable until created and end-to-end tested for delivery, access, routing and escalation.
+
+**Acceptance evidence:** update client portal deliverable, permission matrix, invite/session/export tests, persistent-history/deletion model, support wording, provisional hosting/data map and mailbox checklist. No mailbox is claimed created and no hosting compliance approval is implied.
