@@ -80,7 +80,8 @@ Roles are permission bundles, not proof of legal signatory authority. Apply deny
 | Configure report subscriptions | Yes | Assigned non-financial by default | Financial within scope | No by default |
 | Support cases | Yes | Assigned campaigns | Billing cases | View/reply only if granted |
 | View member identity, individual payout, unrelated/private evidence | Never | Never | Never | Never |
-| Review submissions in a designated client-reviewed campaign (separate scoped grant only) | Not by default | Not by default | Never | Never |\n| Edit internal ledger, initiate/approve payouts | Never | Never | Never | Never |
+| Review submissions in a designated client-reviewed campaign (separate scoped grant only) | Not by default | Not by default | Never | Never |
+| Edit internal ledger, initiate/approve payouts | Never | Never | Never | Never |
 | View staff notes, risk signals, other clients | Never | Never | Never | Never |
 
 Owner approval is required for the final role ceiling, team-size limit, signatory workflow and whether Campaign Manager can create draft campaigns. Editing a draft is not itself legal contract acceptance.
