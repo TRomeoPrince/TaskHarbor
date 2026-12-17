@@ -230,7 +230,7 @@ This consolidation is documentation-only. The coordinator has added dated decisi
 - [x] Recorded all 20 decision areas and explicitly marked unresolved items.
 - [x] Identified outdated 2% proposal / 2.5%–3% contradiction, hybrid funding ambiguity, commission-base ambiguity, single review-mode assumption, global worker eligibility mismatch, data-hosting candidate mismatch and client-visibility limitations.
 - [x] Checked current official PDPO, BoU/National Payment Systems and URA tax materials for issue-spotting.
-- [x] Coordinator-directed dated supplements added to Phase Four–Ten briefs and primary deliverables on branch docs/phase-owner-decision-incorporation-20261217; phase ownership markers/history preserved. Final cross-document audit remains pending.
+- [x] Coordinator-directed dated supplements added to Phase Four–Ten briefs and primary deliverables on branch docs/phase-owner-decision-incorporation-20261217; phase ownership markers/history preserved. Specification-level cross-document policy audit recorded in Section 10; original phase-owner acknowledgement and external release gates remain open.
 - [ ] Obtain Ugandan advocate written approval and qualified accountant confirmation.
 - [ ] Verify current app-to-Neon connection and all other data locations.
 - [ ] Complete mailbox creation and end-to-end tests.
@@ -246,12 +246,12 @@ This consolidation is documentation-only. The coordinator has added dated decisi
 | Phase | Decisions incorporated | Phase brief | Primary deliverable | Status |
 |---|---|---|---|---|
 | Four | O-13–O-15 and O-19 member-facing interfaces | Phase_Four.md | MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md | Updated and cross-checked |
-| Five | O-16 and O-19 staff investigation/financial separation | Phase_Five.md | STAFF_ORGANIZATION_AND_OPERATIONS.md | Updated; verify |
-| Six | O-03–O-09 and O-18 | Phase_Six.md | FINANCIAL_MODEL_AND_TREASURY_SPEC.md | Updated; verify |
-| Seven | O-10–O-12 and O-20 | Phase_Seven.md | CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md | Updated; verify |
-| Eight | O-14, O-15 and O-19 | Phase_Eight.md | TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md | Updated; verify |
-| Nine | O-11, O-12, O-16 and O-20 | Phase_Nine.md | SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md | Updated; verify |
-| Ten | O-12 | Phase_Ten.md | TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md | Updated; verify |
+| Five | O-16 and O-19 staff investigation/financial separation | Phase_Five.md | STAFF_ORGANIZATION_AND_OPERATIONS.md | Updated and cross-checked |
+| Six | O-03–O-09 and O-18 | Phase_Six.md | FINANCIAL_MODEL_AND_TREASURY_SPEC.md | Updated and cross-checked |
+| Seven | O-10–O-12 and O-20 | Phase_Seven.md | CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md | Updated and cross-checked |
+| Eight | O-14, O-15 and O-19 | Phase_Eight.md | TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md | Updated and cross-checked |
+| Nine | O-11, O-12, O-16 and O-20 | Phase_Nine.md | SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md | Updated and cross-checked |
+| Ten | O-12 | Phase_Ten.md | TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md | Updated and cross-checked |
 
 The additions are dated overlays. They do not erase historic execution records or convert in-progress phases to complete. The exact unresolved values and legal/financial/PDPO gates remain open. Phase Eleven remains downstream and must not be claimed or started for integration until upstream specifications, Owner approvals and implementation evidence are ready.
 
