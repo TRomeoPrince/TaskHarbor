@@ -60,3 +60,16 @@ This is the security architecture specification. Coordinate with Phase Five staf
 - No automated application, penetration, browser, restore or load tests were run. The 35 security scenarios are proposed acceptance tests, not executed tests.
 - Phase Five–Eight interface review, Owner security decisions, Ugandan advocate/PDPO review, Phase Ten technology mapping and implementation-level security tests remain open.
 - Phase Nine is not complete. Keep the ownership marker until the Owner/phase coordinator clears it after review.
+
+## Owner decision incorporation — 17 December 2026
+
+This supplement incorporates security interfaces from O-11, O-12, O-16 and O-20. The ownership marker and prior in-progress record remain.
+
+- Enforce client tenant/campaign boundaries server-side for unlimited seats, separate logins, customizable permission grants, persistent history and permission-aware PDF/CSV exports. Seven-day invitations are single-use, scoped, revocable, expiring and auditable. Support optional client 2FA without weakening baseline authentication/session controls.
+- Client views remain pseudonymous: submissions/evidence needed for client review may be visible, but worker direct identifiers, contact details and payout data remain excluded. Apply least privilege to staff/service identities.
+- Data location is provisional: Neon PostgreSQL in Frankfurt is the identified project, not proof of live app connection or all data locations. Inventory app host, database, file/object storage, email, logs, monitoring, backups, replicas, processors and onward transfers. Record lawful transfer basis and processor agreements; Owner infrastructure preference is not data-subject consent.
+- Define retention/deletion by data class, including financial/audit preservation, account requests, backups, evidence and legal holds. No blanket deletion of financial obligations or immutable audit evidence; document lawful minimization/anonymization.
+- Enforce deny-by-default staff authorization, maker-checker, independent approval, delegation ceilings, emergency pause/resume and append-only audit. Emergency actions require reason, alerting and post-incident review; must not reverse accepted external payments or erase liabilities.
+- Create/test support, privacy and complaints mailboxes before publishing. Audit mailbox access and case routing; none is represented as verified.
+
+**Acceptance evidence:** update security deliverable trust boundaries, authorization matrix, invitation/session/export controls, data classification/location/retention map, audit catalogue, emergency matrix and tests. Cross-border legality and PDPO status remain release gates.
