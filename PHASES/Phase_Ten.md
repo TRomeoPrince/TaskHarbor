@@ -93,3 +93,15 @@ Do not deploy. Do not reset or migrate live databases. Present architecture and 
 
 ### Next phase
 Phase Eleven — Integration, Full QA, Hosting/Rehosting, Migration and Consolidated Release. It is not ready for production deployment or data cutover until the Phase Ten gates above are resolved and the Owner explicitly approves the exact release artifact, host, domain, database, migration and cutover plan.
+
+## Owner decision incorporation — 17 December 2026
+
+This supplement incorporates O-12 into technical discovery. It does not change the in-progress status, claim marker, ADRs or deployment/migration prohibitions.
+
+- The identified Neon PostgreSQL project is TaskHarbor in Frankfurt (aws-eu-central-1), PostgreSQL 18, Free plan. This is a provisional infrastructure fact, not approval of permanent/production hosting and not proof the running app connects to it.
+- Verify the actual deployed/local app DATABASE_URL target through secret-safe configuration inspection; never print credentials. Confirm project/branch identity, connection host metadata, schema and a read-only connectivity check without exposing personal records or mutating data. Do not change connection or migrate data during verification.
+- Inventory data locations: application hosting, primary database, replicas/PITR/backups, object/file storage, email, analytics, logs, monitoring, support tools, processors and onward transfers. Record country/region, processor, data categories, contract/DPA status and retention.
+- Flag Frankfurt cross-border processing and onward transfers for qualified Ugandan legal/PDPO review. Owner infrastructure selection is not blanket consent or proof of adequate protection.
+- Keep hosting, storage, backup, retention, budget, RPO/RTO and processor choices explicit in ADRs. Do not mark provider production-approved until legal, security, reliability and Owner gates pass.
+
+**Acceptance evidence:** update technical discovery deliverable with verified/unverified matrix for app-to-Neon connection and each data location, evidence timestamp, safe verification method and outstanding DPA/transfer gate. No deployment, paid-resource activation, data migration or destructive action is authorized.
