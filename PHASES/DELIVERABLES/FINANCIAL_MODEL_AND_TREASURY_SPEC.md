@@ -190,7 +190,7 @@ Reservation and claim allocation must be one atomic database transaction. Concur
 - Every installment agreement must state total amount, deposit amount/percentage, each installment amount, fixed due date or objective milestone, time zone, payment window, fees, and consequences.
 - Unpaid future installments are not campaign funds and do not authorize new claims.
 - A one-time extension up to 72 hours was proposed for a request made before the original due date; it requires express approval and does not happen automatically.
-- The 24/48/72-hour overdue stages and proposed one-time 2% first-stage surcharge remain unresolved pending Owner and Ugandan advocate approval. Do not revive older 2.5%/3% escalations as settled policy.
+- SUPERSEDED 17 December 2026: the Owner selected one-time, non-compounded surcharges of 2%, 2.5% and 3% on the first, second and third overdue installment amounts respectively, not the total campaign balance. The separate pre-due-date extension is up to 72 hours and requires express approval. These terms remain blocked from contractual publication/charging pending Ugandan advocate review. See the dated Owner decision alignment addendum below.
 - At 72 hours overdue, assess campaign funding capacity. Do not automatically pause already-funded work if capacity remains sufficient; stop new claims whenever capacity is insufficient.
 - The third-serious-default / 14-day prolonged pause wording and its interaction with the overdue stages require clarification before publication.
 - Exact prices, minimum deposits, caps, taxes and provider fees remain Owner/accountant decisions.
