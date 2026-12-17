@@ -330,3 +330,14 @@ Select actual implementation mechanisms only after inspecting the current reposi
 - No claim is made that current Catalyst, Neon, Railway preview or legacy SQLite environments implement these requirements. Phase Ten must inspect actual source and environments before architecture decisions.
 - The Phase Nine design does not authorize production security changes, secret rotation, live audit backfill, migration or emergency-control operation.
 - Next: reconcile with Phase Five through Eight owners; obtain Owner and legal/privacy decisions; carry architecture requirements into Phase Ten technical discovery and map every control to implementation and verification evidence.
+
+## Owner decision alignment — 17 December 2026 (O-11, O-12, O-16, O-20)
+
+- Enforce tenant/campaign isolation server-side for unlimited client seats, separate logins, customizable grants, persistent history and permission-aware PDF/CSV exports. Seven-day invites are single-use, scoped, revocable, expiring and audited. Client 2FA is optional; baseline authentication/session protections remain mandatory.
+- Client review exposes only pseudonymous submission/evidence needed for rubric assessment; never direct worker identifiers, contact or payout details. Staff/service identities follow least privilege and separation of duties.
+- Treat Neon PostgreSQL in Frankfurt as provisional project context only. Inventory app host, DB, object/file storage, email, logs, monitoring, backups, replicas, subprocessors and onward transfers; record region, data classes, contracts and lawful transfer basis. Owner infrastructure preference is not data-subject consent.
+- Define retention/deletion by data class, preserving legally required financial/audit records and obligations while supporting lawful minimization/anonymization, requests, backup expiry and legal holds.
+- Staff authorization includes deny-by-default scope, maker-checker, independent approval, delegation ceilings, emergency pause/resume and append-only audit. Emergency actions need reason, alert and post-event review; cannot reverse accepted provider payments or erase liabilities.
+- Proposed support/privacy/complaints mailboxes must be created and tested before publication; audit access and case routing.
+
+Update threat model, authz matrix, invite/session/export tests, data-location and retention matrix, audit catalogue and emergency-control tests. PDPO/cross-border legal gates remain open.
