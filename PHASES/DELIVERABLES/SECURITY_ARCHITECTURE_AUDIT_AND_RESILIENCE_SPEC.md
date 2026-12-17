@@ -282,7 +282,7 @@ Consume the Phase Five role catalogue, department boundaries, delegation ceiling
 Consume the Phase Six financial state model and maker-checker rules. Security audit references link to ledger/withdrawal records without copying sensitive financial details into logs. Payment-unknown handling, idempotency and dispatch pause must align with Finance workflow. Phase Six is active; this specification records interfaces and awaits its final approval/reconciliation.
 
 ### Phase Seven — client portal
-Enforce organization and campaign scope on every query, mutation, export and background job. Client reports remain aggregate-only and must not expose member identity, individual payouts, risk signals, evidence or internal notes. Phase Seven specification is marked complete; implementation remains deferred.
+Enforce organization and campaign scope on every query, mutation, export and background job. Standard financial/reporting views expose aggregate participant spend and never direct member identity or individual payout data. For expressly client-reviewed campaigns, expose only pseudonymous submission/evidence necessary for the rubric; exclude contact details, payout data, risk signals and internal notes. Phase Seven specification is marked complete; implementation remains deferred.
 
 ### Phase Eight — Trust & Safety
 Use case-scoped access, evidence integrity, human review, appeal and proportionality requirements. Risk signals are not proof; no automatic permanent ban or punitive standing score. Phase Eight is active; align exact case schema, evidence references, retention and hold authority with its final handover.
