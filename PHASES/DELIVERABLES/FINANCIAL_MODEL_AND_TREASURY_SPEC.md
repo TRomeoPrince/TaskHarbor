@@ -189,10 +189,10 @@ Reservation and claim allocation must be one atomic database transaction. Concur
 - Installments require explicit TaskHarbor approval and a verified upfront deposit.
 - Every installment agreement must state total amount, deposit amount/percentage, each installment amount, fixed due date or objective milestone, time zone, payment window, fees, and consequences.
 - Unpaid future installments are not campaign funds and do not authorize new claims.
-- A one-time extension up to 72 hours was proposed for a request made before the original due date; it requires express approval and does not happen automatically.
+- Owner-selected extension: one request per installment, up to 72 hours, submitted before the due date and effective only after express TaskHarbor approval; it is not automatic.
 - SUPERSEDED 17 December 2026: the Owner selected one-time, non-compounded surcharges of 2%, 2.5% and 3% on the first, second and third overdue installment amounts respectively, not the total campaign balance. The separate pre-due-date extension is up to 72 hours and requires express approval. These terms remain blocked from contractual publication/charging pending Ugandan advocate review. See the dated Owner decision alignment addendum below.
 - At 72 hours overdue, assess campaign funding capacity. Do not automatically pause already-funded work if capacity remains sufficient; stop new claims whenever capacity is insufficient.
-- The third-serious-default / 14-day prolonged pause wording and its interaction with the overdue stages require clarification before publication.
+- Owner-selected third serious installment default: pause up to 14 calendar days; resumption requires verified/reconciled payment of the full remaining unpaid campaign funding balance. If unpaid after 14 days, end by settlement; restart requires a new application/review/agreement/funding. Advocate review must define serious default, notice/cure and active-task treatment before publication.
 - Exact prices, minimum deposits, caps, taxes and provider fees remain Owner/accountant decisions.
 
 ### 5.2 Receipt verification
@@ -423,7 +423,7 @@ The following scenarios are acceptance requirements for future implementation. T
 | F-04 | Confirm bank/provider contracts, settlement finality, fees, chargeback and refund behavior | Finance + Owner | Before accepting or paying real funds |
 | F-05 | Approve supported payout methods, countries, minimums, fees, FX source, rate-age limit and member disclosure | Owner + Finance + counsel | Before member terms/withdrawals |
 | F-06 | Approve campaign deposit formula, installment eligibility and due-date/time-zone rules | Owner + Finance | Before client contracting |
-| F-07 | Resolve proposed 2% first-stage surcharge, 24/48/72-hour stages, one 72-hour extension and third-default/14-day pause interaction | Owner + Ugandan advocate | Before client agreement |
+| F-07 | Obtain Ugandan advocate review of Owner-selected 2%/2.5%/3% non-compounded per-overdue-installment surcharges, approved pre-due-date 72-hour extension, third-serious-default 14-day pause, notice/cure and active-task settlement | Owner + Ugandan advocate | Before client agreement or charging |
 | F-08 | Confirm UGX 5,000 cancellation fee enforceability, tax treatment and insufficient-funds waiver/shortfall handling | Owner + Ugandan advocate | Before cancellation charges |
 | F-09 | Set fee schedule, commission base, currency, minimum/cap, tax and timing | Owner + accountant | Before client quotes |
 | F-10 | Approve payout approval thresholds, cumulative/daily/batch limits, maker-checker and emergency authority | Owner | Before staff payout operations |
