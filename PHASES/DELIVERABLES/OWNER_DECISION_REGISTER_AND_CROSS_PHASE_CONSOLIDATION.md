@@ -238,3 +238,25 @@ This consolidation is documentation-only. The following active phase owners shou
 - [ ] Do not mark public launch or financial release complete until every applicable gate passes.
 
 **Final status:** All 20 Owner decision areas have been discussed. This addendum records them and reconciles their implications against the current repository baseline. Legal approval, several commercial values, the exact funds-flow classification, PDPO registration, retention/data-location mapping, mailbox setup and implementation-level verification remain outstanding. No application feature or real-money operation is represented as implemented.
+
+## 9. Phase-owner decision incorporation — 17 December 2026
+
+**Incorporation status: documentation updates committed on branch docs/phase-owner-decision-incorporation-20261217; final cross-document verification is pending.** The phase ownership markers and existing execution histories were preserved. The updates are coordinator-directed supplements, not claims that the original phase owners authored or reviewed them.
+
+| Phase | Decisions incorporated | Phase brief | Primary deliverable | Status |
+|---|---|---|---|---|
+| Four | O-13–O-15 and O-19 member-facing interfaces | Phase_Four.md | MEMBER_EXPERIENCE_AND_TASK_LIFECYCLE.md | Updated; verify |
+| Five | O-16 and O-19 staff investigation/financial separation | Phase_Five.md | STAFF_ORGANIZATION_AND_OPERATIONS.md | Updated; verify |
+| Six | O-03–O-09 and O-18 | Phase_Six.md | FINANCIAL_MODEL_AND_TREASURY_SPEC.md | Updated; verify |
+| Seven | O-10–O-12 and O-20 | Phase_Seven.md | CLIENT_PORTAL_REPORTING_BILLING_AND_SUPPORT.md | Updated; verify |
+| Eight | O-14, O-15 and O-19 | Phase_Eight.md | TRUST_SAFETY_AND_INVESTIGATIONS_FRAMEWORK.md | Updated; verify |
+| Nine | O-11, O-12, O-16 and O-20 | Phase_Nine.md | SECURITY_ARCHITECTURE_AUDIT_AND_RESILIENCE_SPEC.md | Updated; verify |
+| Ten | O-12 | Phase_Ten.md | TECHNICAL_DISCOVERY_ARCHITECTURE_AND_REBUILD_FOUNDATION.md | Updated; verify |
+
+The additions are dated overlays. They do not erase historic execution records or convert in-progress phases to complete. The exact unresolved values and legal/financial/PDPO gates remain open. Phase Eleven remains downstream and must not be claimed or started for integration until upstream specifications, Owner approvals and implementation evidence are ready.
+
+### Required final audit
+- Compare every phase brief and primary deliverable above against O-01–O-20 in Sections 2–5 and the canonical TASKHARBOR_POLICIES.md addendum.
+- Check for stale contradictory text elsewhere in each deliverable, not merely presence of the new overlay; identify any conflict that cannot be safely resolved without an Owner decision or legal advice.
+- Confirm all phase ownership markers and prior execution records are unchanged.
+- Record file-level results, remaining conflicts and release blockers. Do not mark the cross-document audit complete until this review is performed.
