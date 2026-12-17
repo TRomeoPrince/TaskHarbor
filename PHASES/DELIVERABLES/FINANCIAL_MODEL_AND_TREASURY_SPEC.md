@@ -467,3 +467,29 @@ The following scenarios are acceptance requirements for future implementation. T
 - [ ] Implementation, isolated tests and migration/release verification — reserved for later phases and explicit approvals.
 
 **Phase status:** Specification deliverable prepared. Phase Six is **not complete** while Owner/accountant/legal decisions remain open and final phase handover/documentation review is pending.
+
+## Owner decision alignment — 17 December 2026 (O-03–O-09, O-18)
+
+This dated overlay supersedes inconsistent earlier proposals as Owner product policy while preserving unresolved values and mandatory release gates.
+
+### Funding source and campaign solvency
+- Interim: one existing Owner personal bank account dedicated exclusively to TaskHarbor transactions, no personal spending mixed in, with full accounting. It is not a company/trust/escrow account. Confirm bank permission and obtain written Ugandan legal/accounting review before material client funds are accepted.
+- No proprietary TaskHarbor payment provider; no crypto initially. USD is standard client pricing/funding currency; UGX is local operating currency. Local mobile money is preferred; invoice USD plus recorded UGX equivalent at reference FX, valid 24 hours then recalculate. International bank transfer preferred.
+- Full pre-funding default; installments only by prior approval; no unsecured credit. Campaign work/claims are limited to that campaign's own verified, cleared funding. Future installments are not funds/capacity. No cross-client/campaign allocation absent express approval. No real-money payouts before release gates.
+- Double-entry accounting separates client campaign funds, TaskHarbor revenue/operating funds and member reward liabilities. Bookkeeping labels do not create escrow or legal custody status.
+
+### Commercial model and installment policy
+- Hybrid setup/management fee plus campaign commission, flexible by campaign size/complexity. Commission is earned on completed and approved member work, not deposits. Exact rates, minimum/cap, base, currency, tax and timing remain unresolved. No silent deductions from member rewards.
+- Risk-based deposit considers member reward obligations, complexity, expected uptake, reward rates, installment timing, initial costs and reserves; disclose schedule before acceptance.
+- One-time, non-compounded surcharge on the overdue installment only: first miss 2%, second 2.5%, third 3%. One extension per installment, up to 72 hours, requested before due date and only effective on express approval.
+- Third serious default: pause up to 14 calendar days. Resume within pause only after verified/reconciled payment of full remaining unpaid campaign funding. If unpaid after 14 days, settle/end campaign; restart requires new application/review/agreement/funding. Serious-default definition, notice/cure and active-task handling require advocate review. No automatic charging.
+
+### Cancellation and refund
+- UGX 5,000 cancellation fee and seven-day request window are not confirmed for charging; evidence/base, insufficient-funds waiver and enforceability remain open. Member obligations settled/reserved first; never deduct fees from member earnings.
+- Target refund/credit: up to three business days after final settlement, reconciliation and approvals. Client chooses refund or credit for unused funds. Provider/bank delay stays pending with client notice and reason. Clock start, provider fees, credit currency/expiry and chargeback treatment remain unresolved.
+
+### Tax
+- Members are intended independent participants, not automatically employees; legal classification depends on facts. Do not automatically apply PAYE to every reward. Record gross rewards and apply withholding only where the law, payment category and TaskHarbor's withholding-agent status require it. Members retain applicable personal tax responsibility; TaskHarbor separately accounts for its own taxes.
+- Accountant/URA must confirm PAYE vs withholding categories, designated agent status, resident/non-resident treatment, VAT, EFRIS, thresholds and tax treatment of deposits/fees/refunds. Mobile-money withdrawal excise is distinct from income tax.
+
+No funds movement, payout, provider integration or live-ledger change is authorized by this specification. Legal, bank, accounting and Owner release gates remain mandatory.
