@@ -14,8 +14,8 @@ It is not an admin console, task-review tool, member directory, payout system or
 
 1. Every read, mutation, notification, attachment, report and export is authorized server-side against user, active organization membership, role, campaign scope and resource state.
 2. Organization isolation is mandatory. Guessed IDs, URLs, browser state, cache entries or export jobs never grant access.
-3. Clients may see aggregate participant spend. They never see member names, usernames, emails, contact details, individual earnings, payout destinations, wallets, private evidence, staff notes, risk signals or another client's records.
-4. Client roles cannot approve/reject submissions, change rewards, edit the internal ledger, initiate/approve payouts, grant staff permissions, alter risk decisions or access staff queues.
+3. Clients may see aggregate participant spend. In a campaign explicitly configured for client review, an authorized client reviewer may also see only the pseudonymous submission and the minimum evidence necessary to assess it against the pre-disclosed rubric. Clients never see member names, usernames, emails, contact details, individual earnings, payout destinations, wallets, unrelated/private evidence, staff notes, risk signals or another client's records.
+4. Client roles cannot approve/reject submissions by default. A separately granted, campaign-scoped reviewer permission may record a decision only for a campaign declared client-reviewed before member acceptance. Client reviewers cannot change reward amounts, edit the internal ledger, initiate/approve payouts, grant staff permissions, alter risk decisions or access staff queues.
 5. Quoted, contracted, invoiced, received, verified/funded, budgeted, reserved, committed, approved, paid, fees, refunds, credits and remaining are distinct measures.
 6. An invoice, uploaded receipt, screenshot or client assertion is not proof of settled/reconciled funding.
 7. No mock, seeded, estimated or stale metric is presented as live fact. Each metric has a definition, source, period/cut-off and last-updated timestamp.
@@ -79,8 +79,9 @@ Roles are permission bundles, not proof of legal signatory authority. Apply deny
 | Download financial statements | Yes | No by default | Yes | No |
 | Configure report subscriptions | Yes | Assigned non-financial by default | Financial within scope | No by default |
 | Support cases | Yes | Assigned campaigns | Billing cases | View/reply only if granted |
-| View member identity, individual payout, private evidence | Never | Never | Never | Never |
-| Review submissions, edit ledger, process payouts | Never | Never | Never | Never |
+| View member identity, individual payout, unrelated/private evidence | Never | Never | Never | Never |
+| Review submissions in a designated client-reviewed campaign (separate scoped grant only) | Not by default | Not by default | Never | Never |
+| Edit internal ledger, initiate/approve payouts | Never | Never | Never | Never |
 | View staff notes, risk signals, other clients | Never | Never | Never | Never |
 
 Owner approval is required for the final role ceiling, team-size limit, signatory workflow and whether Campaign Manager can create draft campaigns. Editing a draft is not itself legal contract acceptance.
@@ -111,7 +112,7 @@ A client upload is not Finance verification. A client pause/cancellation request
 
 Sections: summary (reference, scope, status, dates, timezone, last update); delivery (published units, active claims, submissions, review, approved/rejected/completed); budget (agreed scope and approved aggregate Finance measures); documents (proposal/order versions, invoices, receipts, closeout); activity (client-visible events only); requests (amendment, pause/closeout and support).
 
-Do not expose internal reviewer identities, private evidence, staff workflow IDs, moderation notes or risk investigations. Client-facing reasons explain the action without exposing internal controls or third-party personal data.
+Do not expose internal reviewer identities, unrelated/private evidence, staff workflow IDs, moderation notes or risk investigations. In a designated client-reviewed campaign, show only the pseudonymous submission and minimum evidence required by the disclosed rubric in a secured, campaign-scoped review workspace. Client-facing reasons explain decisions without exposing internal controls or third-party personal data.
 
 ### 4.4 Client status labels
 
@@ -204,7 +205,7 @@ Small-cohort suppression/re-identification thresholds require Phase Two/Phase Ei
 - PDF for human-readable reports/closeout; CSV and/or XLSX for spreadsheet-compatible data, final implementation choice deferred to Phase Ten.
 - Include organization/campaign reference, report type, generated time, period, timezone, currency, metric definitions, source/cut-off and page/row count.
 - Stable columns and explicit currency/unit fields; never silently sum currencies.
-- Export only data authorized for the requesting role. Exclude member IDs, private evidence URLs, staff notes and risk metadata.
+- Export only data authorized for the requesting role. Exclude member direct identifiers, private evidence URLs, staff notes and risk metadata; client-review evidence is accessed only through the separately authorized review workspace, not bulk exports.
 - Escape formula-leading text in CSV/XLSX; sanitize filenames and reject path traversal.
 - Large exports use asynchronous jobs with organization, user, scope, filters, authorization snapshot, status, expiry and download audit.
 - Recheck membership and scope at generation and download. Revocation/restriction blocks outstanding jobs.
@@ -332,3 +333,14 @@ These are future implementation tests, not tests already run.
 | Date | Change | Evidence |
 |---|---|---|
 | 2026-12-11 | Initial client portal, roles, reporting, billing, notifications, support, privacy and test specification | Phase Seven handover |
+
+## Owner decision alignment — 17 December 2026 (O-10–O-12, O-20)
+
+- Support target: seven days/week, best effort, no guaranteed response time/SLA. Approved wording: “TaskHarbor aims to provide client support seven days a week. Response times are not currently guaranteed and may vary depending on support capacity and the nature of the enquiry. We will, however, make every reasonable effort to respond as promptly as possible.”
+- Unlimited client organization seats, each separate login. Invitations expire after seven days and are immediately revocable. Campaign dashboard/history persists after completion, subject to lawful retention/deletion.
+- Client admins may customize permission grants and campaign visibility using safe role templates; tenant/campaign security boundaries remain mandatory and non-overridable. Client 2FA is optional. PDF/CSV exports are permission-aware and audited.
+- Client reports/deliverables belong to client as agreed; this does not transfer TaskHarbor platform/internal tools or expose unrelated member data. Client-review submissions are pseudonymous; no worker direct identifiers, contact or payout data.
+- Neon PostgreSQL in Frankfurt is a provisional current arrangement, not permanent/production approval and not proof all data resides there. Verify app connection, file/object storage, logs, backups, processors and onward transfers. Retention/deletion periods remain to be set by data class and legal review.
+- support@taskharbor.cc.cd, privacy@taskharbor.cc.cd and complaints@taskharbor.cc.cd remain proposed only; create and test inbound/outbound delivery, access control, routing and escalation before publication.
+
+Do not represent seven-day support as an SLA, mailboxes as operational, or Frankfurt as a fully verified data-location statement.

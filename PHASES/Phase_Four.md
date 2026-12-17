@@ -81,3 +81,16 @@ The member experience and task lifecycle specification is available at `PHASES/D
 
 **Deliverable commit:** `c252231c2f2b3ea7ac8c01ec7a602f4f39053dd0`  
 **Phase progress record commit:** recorded in the repository execution history.
+
+## Owner decision incorporation — 17 December 2026
+
+This dated supplement incorporates central Owner Decision Register O-13–O-15 into Phase Four. It supplements the 11 December execution record; the existing ownership marker remains.
+
+- **Eligibility (O-13):** minimum age 18. Workers may be based in Uganda or other countries, subject to destination-country law, sanctions/KYC where applicable, task eligibility and a verified feasible withdrawal route. “Global” is not a promise that every country or payment route is supported.
+- **Account safety (O-14):** Gmail is the primary registration, verification and communication account. Members use their own Gmail and never share passwords or one-time codes. Do not require personal social-media credentials. Campaign-specific social-account use requires advance disclosure, member agreement and platform-policy review.
+- **Review modes (O-19 interface):** every task declares one of two modes before acceptance: TaskHarbor-reviewed against a disclosed rubric, or client-reviewed/intermediary. In the latter, clients see only pseudonymous submissions/evidence necessary for assessment. Require rejection reasons, correction/appeal, review deadline and client-inactivity/default handling. TaskHarbor retains workflow, evidence, privacy and approved-reward administration duties.
+- **Identity/privacy:** use pseudonymous client-facing member IDs. Never expose phone, email, address, payout destination or unrelated private records. Future professional/hiring profiles are optional and member-controlled.
+- **Work ownership (O-15):** member-created work belongs to the member by default. Client ownership requires campaign-specific conditions disclosed before acceptance and member agreement; otherwise use a defined limited licence for hosting, display, evaluation, administration and delivery. TaskHarbor retains platform/software/templates/internal tools.
+- No client-review rejection or dispute may silently erase an already earned/approved reward.
+
+**Acceptance evidence:** update member lifecycle requirements/tests for age/country/payment eligibility, Gmail credential safety, both review modes, pseudonymous client views, rejection/appeal/inactivity and pre-acceptance IP terms. Legal/country review remains a release gate.

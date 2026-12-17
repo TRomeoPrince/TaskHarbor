@@ -72,7 +72,7 @@ Use deny-by-default RBAC with resource attributes (ABAC) and explicit scope. Eac
 | Moderation / Trust & Safety | submission.review, appeal.review, risk.case.read, risk.case.assign, risk.hold.recommend | Assigned cases; sensitive signals purpose-bound; no payout execution |
 | Finance & Treasury | withdrawal.review, payout.prepare, payout.approve, payout.dispatch, ledger.adjust.propose, reconciliation.close | Amount ceilings, dual control, no task-evidence approval; initiator cannot approve own action |
 | Support | ticket.read, ticket.reply, account.recovery.initiate | Case-linked, minimum necessary context; no balance or moderation mutation |
-| Client Success | client.read, campaign.brief.manage, client.support | Organization/campaign scope; aggregate-only reporting |
+| Client Success | client.read, campaign.brief.manage, client.support | Organization/campaign scope; pseudonymous submission/evidence for client-reviewed campaigns, with no direct identifiers or payout/contact details |
 | Engineering / Security | deployment.prepare, secret.rotate, audit.security.read, incident.contain | Environment scope, change approval, no routine earnings or payout authority |
 | Owner governance | permission.template.manage, emergency.control.activate, policy.approve | High-assurance authentication and immutable attribution |
 
@@ -282,7 +282,7 @@ Consume the Phase Five role catalogue, department boundaries, delegation ceiling
 Consume the Phase Six financial state model and maker-checker rules. Security audit references link to ledger/withdrawal records without copying sensitive financial details into logs. Payment-unknown handling, idempotency and dispatch pause must align with Finance workflow. Phase Six is active; this specification records interfaces and awaits its final approval/reconciliation.
 
 ### Phase Seven — client portal
-Enforce organization and campaign scope on every query, mutation, export and background job. Client reports remain aggregate-only and must not expose member identity, individual payouts, risk signals, evidence or internal notes. Phase Seven specification is marked complete; implementation remains deferred.
+Enforce organization and campaign scope on every query, mutation, export and background job. Standard financial/reporting views expose aggregate participant spend and never direct member identity or individual payout data. For expressly client-reviewed campaigns, expose only pseudonymous submission/evidence necessary for the rubric; exclude contact details, payout data, risk signals and internal notes. Phase Seven specification is marked complete; implementation remains deferred.
 
 ### Phase Eight — Trust & Safety
 Use case-scoped access, evidence integrity, human review, appeal and proportionality requirements. Risk signals are not proof; no automatic permanent ban or punitive standing score. Phase Eight is active; align exact case schema, evidence references, retention and hold authority with its final handover.
@@ -330,3 +330,14 @@ Select actual implementation mechanisms only after inspecting the current reposi
 - No claim is made that current Catalyst, Neon, Railway preview or legacy SQLite environments implement these requirements. Phase Ten must inspect actual source and environments before architecture decisions.
 - The Phase Nine design does not authorize production security changes, secret rotation, live audit backfill, migration or emergency-control operation.
 - Next: reconcile with Phase Five through Eight owners; obtain Owner and legal/privacy decisions; carry architecture requirements into Phase Ten technical discovery and map every control to implementation and verification evidence.
+
+## Owner decision alignment — 17 December 2026 (O-11, O-12, O-16, O-20)
+
+- Enforce tenant/campaign isolation server-side for unlimited client seats, separate logins, customizable grants, persistent history and permission-aware PDF/CSV exports. Seven-day invites are single-use, scoped, revocable, expiring and audited. Client 2FA is optional; baseline authentication/session protections remain mandatory.
+- Client review exposes only pseudonymous submission/evidence needed for rubric assessment; never direct worker identifiers, contact or payout details. Staff/service identities follow least privilege and separation of duties.
+- Treat Neon PostgreSQL in Frankfurt as provisional project context only. Inventory app host, DB, object/file storage, email, logs, monitoring, backups, replicas, subprocessors and onward transfers; record region, data classes, contracts and lawful transfer basis. Owner infrastructure preference is not data-subject consent.
+- Define retention/deletion by data class, preserving legally required financial/audit records and obligations while supporting lawful minimization/anonymization, requests, backup expiry and legal holds.
+- Staff authorization includes deny-by-default scope, maker-checker, independent approval, delegation ceilings, emergency pause/resume and append-only audit. Emergency actions need reason, alert and post-event review; cannot reverse accepted provider payments or erase liabilities.
+- Proposed support/privacy/complaints mailboxes must be created and tested before publication; audit access and case routing.
+
+Update threat model, authz matrix, invite/session/export tests, data-location and retention matrix, audit catalogue and emergency-control tests. PDPO/cross-border legal gates remain open.

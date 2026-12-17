@@ -69,7 +69,7 @@ Controls should be implemented at the point where risk is created. Use the exist
 | Task-specific eligibility | Apply the disclosed campaign/client prerequisites before claim | Eligibility rule version, decision outcome and reason category | Do not expose internal risk signals; do not create a rigid universal eligibility matrix |
 | Claim capacity and concurrency | Enforce server-side capacity and Operations-configured restrictions atomically | Claim event, task/campaign version, capacity reservation, actor and timestamp | Numeric limits and expiry are task/campaign decisions, not invented global defaults |
 | Accepted terms snapshot | Store the exact task terms, reward, unit, rubric, expiry and version accepted by the member | Immutable acceptance event and timestamp | Later changes are prospective; do not silently alter accepted work |
-| Submission integrity | Preserve original evidence versions, metadata, receipt and reviewer history | Evidence reference, hash/integrity metadata where justified, timestamps and access history | Do not expose private evidence through public/client views |
+| Submission integrity | Preserve original evidence versions, metadata, receipt and reviewer history | Evidence reference, hash/integrity metadata where justified, timestamps and access history | Do not expose evidence publicly; client-reviewed campaigns may expose only the pseudonymous submission and minimum evidence required by the disclosed rubric through a scoped reviewer workspace |
 | Review quality | Use a disclosed rubric, reviewer calibration, reason codes and second review for defined consequential cases | Rubric version, reviewer, reason and decision | Reviewer cannot approve own work or bypass delegated authority |
 | Funding reservation | Publish only verified capacity-backed work and reserve the correct campaign capacity | Finance verification and reservation reference | No unpaid installment or unverified receipt is available funding |
 | Referral controls | Validate qualifying event once; use idempotent award records and human review of suspicious loops | Referrer/referee linkage, qualifying task, approval and award event | The approved flat USD 0.01 reward remains governed by the handoff; historical awards remain unchanged |
@@ -228,7 +228,7 @@ Appeals are a core control, not an optional customer-service feature. Members, c
 **Clients**
 - May challenge campaign due diligence, publication pause, delivery-quality findings, billing/report inaccuracies or service decisions.
 - Receive the campaign-specific reason and a route to supply missing documents or correct a factual error.
-- Cannot use an appeal to obtain member identities, individual payouts, private evidence, internal risk signals or staff notes.
+- Cannot use an appeal to obtain another member's identity, individual payouts, unrelated/private evidence, internal risk signals or staff notes. The member may access evidence relating to their own submission through the authenticated appeal process, subject to third-party privacy and safety redactions.
 - Must not unilaterally reverse an accepted member reward or rewrite acceptance criteria after delivery.
 
 **Partners/providers**
@@ -453,3 +453,13 @@ This is a policy and operating specification. It does not implement detection, c
 **Phase status:** specification prepared; Owner, legal/privacy and cross-phase reviews remain. Keep the Phase Eight ownership marker until the Owner/phase coordinator reviews and clears it.
 
 **Next prerequisites:** align role/permission details with Phase Five; financial restrictions and reconciliation with Phase Six; client reporting/support isolation with Phase Seven; audit, security, evidence integrity and incident response with Phase Nine. Do not begin technical implementation or production enforcement from this document alone.
+
+## Owner decision alignment — 17 December 2026 (O-14, O-15, O-19)
+
+- Define allowed, restricted and prohibited task categories. Category acceptance is conditional on law, safety, rights, privacy, campaign disclosure and payment feasibility; broad product scope is not unrestricted permission.
+- Model client-reviewed/intermediary campaigns separately from TaskHarbor-reviewed campaigns. Store client reviewer role, decision timestamp, rubric/reason, submission/evidence version and status. Client sees only pseudonymous evidence necessary to assess work; exclude member contact, direct identity and payout details.
+- Require rejection reasons tied to pre-disclosed criteria, correction/appeal route, review deadline, client inactivity/default handling and escalation. Client inactivity or a dispute must not silently extinguish an otherwise earned reward; preserve liabilities and provide human review.
+- Member work remains member-owned by default. Any client ownership assignment must be campaign-specific, disclosed before acceptance, accepted by member and legally reviewed; otherwise use a limited licence. Respect third-party rights and attribution.
+- Investigations are proportionate and purpose-limited. Signals are not proof. No automatic punitive scoring, arbitrary reward confiscation, invasive fingerprinting or covert surveillance.
+
+Add explicit scenarios for category restrictions, client review delays, false rejection, appeal, evidence access, pseudonymity, IP and reward protection. Legal/privacy review remains open.

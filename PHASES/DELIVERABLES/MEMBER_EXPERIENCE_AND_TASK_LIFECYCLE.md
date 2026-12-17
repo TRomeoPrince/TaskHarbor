@@ -407,3 +407,15 @@ This deliverable is a product specification. It was checked for coverage against
 **Next phase:** Phase Five — Staff Organization, Admin Workspace and Department Operations. It must operationalize the role, permission, queue and SOP requirements while coordinating with Phase Six financial controls and Phase Nine security architecture.  
 **Technical work:** schema/API/UI implementation remains deferred until Phase Ten technical discovery and architecture selection.  
 **Release status:** no deployment or production-readiness claim.
+
+## Owner decision alignment — 17 December 2026 (O-13–O-15, O-19)
+
+This addendum is the controlling Owner-policy overlay where earlier text is broader or inconsistent.
+
+1. **Age and geography:** member minimum age is 18. International participation is intended, but country eligibility is conditional on local law, sanctions/KYC where applicable, task eligibility and a verified feasible withdrawal route. Do not advertise universal country/payment coverage.
+2. **Account security:** Gmail is the primary registration, verification and communication account. Members use their own account; never request passwords or OTPs. Personal social-media account use is not a default requirement. Any campaign exception must be disclosed and accepted before work, and reviewed against platform terms.
+3. **Two review modes:** every campaign/task declares TaskHarbor-reviewed or client-reviewed/intermediary mode before claim. Client review exposes only pseudonymous submission/evidence required by the rubric. Require reasoned rejection, correction/appeal, review deadlines and client-inactivity/default handling. Preserve approved/earned reward obligations during disputes.
+4. **Pseudonymity:** clients do not receive member phone, email, address, payout destination or unrelated private data. Optional future hiring profiles are member-controlled and opt-in.
+5. **IP:** member work remains member-owned by default. Any client ownership transfer must be specific, disclosed before acceptance, accepted by the member and legally reviewed. Otherwise specify the limited licence required for campaign operation. TaskHarbor platform/software/templates/internal tools remain TaskHarbor property.
+
+Update acceptance scenarios accordingly. Country, age-verification, employment and IP legal treatment remain external review gates; this addendum is not legal clearance.

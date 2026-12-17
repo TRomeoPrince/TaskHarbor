@@ -583,3 +583,12 @@ All metrics must have an owner, formula, denominator, time window, data source, 
 
 **Next phase dependencies:** Phase Six must set finance controls/limits; Phase Eight must refine risk operations; Phase Nine must convert these requirements into enforceable security/RBAC/audit controls; Phase Ten owns technical discovery and architecture selection.
 
+## Owner decision alignment — 17 December 2026 (O-16, O-19)
+
+- Make staff access deny-by-default and scope it to resource, client/tenant, campaign, action, ceiling and expiry. Role names alone do not grant unrestricted access to member/client private or financial data.
+- Enforce maker-checker and incompatible-role rules for payouts, refunds, ledger corrections, funding verification, staff grants, sensitive exports and evidence decisions. Initiator cannot approve own action; separate initiation, approval, execution and reconciliation.
+- Emergency authority is limited to pausing/containing operations (new claims, campaign publication, queued-not-dispatched payouts, integrations). It does not permit reversal of accepted provider payments, deletion of obligations or unreviewed ledger edits. Require reason, alert, immutable audit and independent post-event review.
+- Reward complaints must use submission/evidence/rubric/review/approval/ledger history. Trust & Safety/Support investigate within scope; Finance controls ledger correction/reconciliation with independent approval. Keep worker payout/contact information out of client-facing case views.
+- Exact numeric limits, role appointments and delegation ceilings remain Owner decisions; do not invent them.
+
+Add these to the permission matrix, SOPs, RACI and acceptance checklist. This remains a specification; no RBAC implementation is claimed.
