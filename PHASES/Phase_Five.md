@@ -98,3 +98,16 @@ Phase Five's operating requirements are ready for Owner review and downstream us
 - Staff operating specification: `18b60348922e5d15e6f7727e7b26e19662bebadc`.
 - Master TODO completion entry: `a8fecbf78bb7ea2438616a8e3607aca2449c034d`.
 - Initial phase completion/handover record: `54cdc7356f68f7230c94b38ef2eba63cd752158f`.
+
+## Owner decision incorporation — 17 December 2026
+
+This supplement incorporates O-16 and staff-facing O-19 dispute routing. The existing ownership marker and prior execution record remain.
+
+- Apply deny-by-default role permissions scoped by resource, tenant/client, campaign, action, value/volume ceiling and expiry. Access is limited to assigned responsibilities; staff queue access does not imply unrestricted member/client data access.
+- Sensitive actions require independent maker-checker approval. No person approves their own request, ledger correction, refund, payout, access grant or controlled evidence decision. Separate initiation, approval, execution and reconciliation; define incompatible role combinations.
+- Owner/Super Admin retains governance/emergency authority. Other roles act only within delegated ceilings; no staff member may self-elevate or grant beyond their delegation.
+- Emergency powers are narrow pause/containment controls (e.g. new claims, campaign publication, queued-not-dispatched payouts). They do not authorize reversal of provider-accepted payments, deletion of member obligations or unilateral ledger rewriting. Require reason, timestamp, alert, audit event and independent post-event review.
+- Member reward complaints use evidence-led investigation: submission versions, rubric, reviewer/client decision, approval history and ledger events. Trust & Safety/Support investigate within scope; Finance handles financial reconciliation/correction through independent approval. Do not expose member payout/contact details to clients.
+- Numerical thresholds, staffing appointments and delegation limits remain Owner decisions; do not invent values.
+
+**Acceptance evidence:** staff deliverable must include explicit permission/approval matrix and RACI for reward disputes, emergency pause/resume, client data access and financial corrections. Operating specification only; RBAC implementation remains Phase Nine/Eleven.
