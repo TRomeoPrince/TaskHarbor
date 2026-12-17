@@ -214,14 +214,14 @@ This is issue-spotting, not a legal opinion. The repository's earlier 11 Decembe
 
 This consolidation is documentation-only. The following active phase owners should incorporate the relevant decisions into their own deliverables without overwriting their claim markers or unrelated work:
 
-- **Phase Six:** O-03–O-09 and O-18 financial/tax interfaces: verified-funding-only client campaigns; exact surcharge/default sequence; commission on approved completed member work; risk-based deposits; refund target; interim account legal constraints; tax ledger.
-- **Phase Seven:** O-10–O-12 and O-20 client support, portal access, invitation, seats, role grants, exports, client data/report rights, mailbox publication gate.
-- **Phase Four:** O-13–O-15 member eligibility, Gmail, account safety, campaign review mode, pseudonymous identity, IP default.
-- **Phase Five:** O-16 staff authority, investigations and support routing.
-- **Phase Eight:** O-14 prohibited/safe task categories, client/member disputes, appeals, evidence and member privacy.
-- **Phase Nine:** O-11/O-12/O-16/O-20 access control, optional client 2FA, retention/deletion, cross-border data, mailboxes, audit and emergency permissions.
-- **Phase Ten:** O-12 current Neon project/region verification and data-location/backup map; preserve architecture separation and do not claim a provider is production-approved until verified.
-- **Phase Eleven:** integration, tests, migration/restore rehearsal and release gates.
+- **Phase Six (claimed):** O-03–O-09 and O-18 financial/tax interfaces: verified-funding-only client campaigns; exact surcharge/default sequence; commission on approved completed member work; risk-based deposits; refund target; interim account legal constraints; tax ledger.
+- **Phase Seven (claimed):** O-10–O-12 and O-20 client support, portal access, invitation, seats, role grants, exports, client data/report rights, mailbox publication gate.
+- **Phase Four (claimed):** O-13–O-15 member eligibility, Gmail, account safety, campaign review mode, pseudonymous identity, IP default.
+- **Phase Five (claimed):** O-16 staff authority, investigations and support routing.
+- **Phase Eight (claimed):** O-14 prohibited/safe task categories, client/member disputes, appeals, evidence and member privacy.
+- **Phase Nine (claimed):** O-11/O-12/O-16/O-20 access control, optional client 2FA, retention/deletion, cross-border data, mailboxes, audit and emergency permissions.
+- **Phase Ten (claimed):** O-12 current Neon project/region verification and data-location/backup map; preserve architecture separation and do not claim a provider is production-approved until verified.
+- **Phase Eleven (not yet claimed in the inspected main-branch snapshot):** integration, tests, migration/restore rehearsal and release gates; do not start integration until upstream specifications and implementation are ready.
 
 ## 8. Verification checklist
 
