@@ -332,3 +332,14 @@ These are future implementation tests, not tests already run.
 | Date | Change | Evidence |
 |---|---|---|
 | 2026-12-11 | Initial client portal, roles, reporting, billing, notifications, support, privacy and test specification | Phase Seven handover |
+
+## Owner decision alignment — 17 December 2026 (O-10–O-12, O-20)
+
+- Support target: seven days/week, best effort, no guaranteed response time/SLA. Approved wording: “TaskHarbor aims to provide client support seven days a week. Response times are not currently guaranteed and may vary depending on support capacity and the nature of the enquiry. We will, however, make every reasonable effort to respond as promptly as possible.”
+- Unlimited client organization seats, each separate login. Invitations expire after seven days and are immediately revocable. Campaign dashboard/history persists after completion, subject to lawful retention/deletion.
+- Client admins may customize permission grants and campaign visibility using safe role templates; tenant/campaign security boundaries remain mandatory and non-overridable. Client 2FA is optional. PDF/CSV exports are permission-aware and audited.
+- Client reports/deliverables belong to client as agreed; this does not transfer TaskHarbor platform/internal tools or expose unrelated member data. Client-review submissions are pseudonymous; no worker direct identifiers, contact or payout data.
+- Neon PostgreSQL in Frankfurt is a provisional current arrangement, not permanent/production approval and not proof all data resides there. Verify app connection, file/object storage, logs, backups, processors and onward transfers. Retention/deletion periods remain to be set by data class and legal review.
+- support@taskharbor.cc.cd, privacy@taskharbor.cc.cd and complaints@taskharbor.cc.cd remain proposed only; create and test inbound/outbound delivery, access control, routing and escalation before publication.
+
+Do not represent seven-day support as an SLA, mailboxes as operational, or Frankfurt as a fully verified data-location statement.
