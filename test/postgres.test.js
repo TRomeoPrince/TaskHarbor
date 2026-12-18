@@ -97,7 +97,7 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  assert.equal((await post('withdraw',{quoteId:quote.data.id,destination:'test@example.test'},worker.cookie)).status,200);
  const withdrawalAudit=await db.get("SELECT action,actor_id,resource_type,reason,outcome,after_summary FROM security_audit_events WHERE action='withdrawal.requested'");
  assert.ok(withdrawalAudit,'successful withdrawal must have an audit event in its transaction');
- assert.equal(withdrawalAudit.actor_id,workerId);
+ assert.equal(withdrawalAudit.actor_id,(await db.get("SELECT id FROM users WHERE email='worker@test.local'")).id);
  assert.equal(withdrawalAudit.resource_type,'withdrawal');
  assert.equal(withdrawalAudit.outcome,'completed');
  assert.equal(JSON.parse(withdrawalAudit.after_summary).status,'requested');
