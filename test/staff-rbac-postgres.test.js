@@ -46,7 +46,7 @@ test('PostgreSQL staff RBAC: trusted identities, scoped grants, denial, expiry, 
 
     await postgresAtomic(tx => grantStaffPermissionPostgres(tx,{
       grantorUserId:'owner',staffUserId:'head',permissionKey:'staff.permissions.grant',
-      resourceType:'department',resourceId:'support',delegationCeiling:['support.tickets.reply'],
+      resourceType:'ticket',resourceId:'t-1',delegationCeiling:['support.tickets.reply'],
       reason:'Limited support delegation',idempotencyKey:'grant-delegate-1',expiresAt:now+1000,now
     }));
     const delegated = await postgresAtomic(tx => grantStaffPermissionPostgres(tx,{
