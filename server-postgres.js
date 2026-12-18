@@ -17,6 +17,7 @@ import {
 } from './store-postgres.js';
 
 import { postgresDb, postgresAtomic } from './db-postgres.js';
+import { telegramTestRoute } from './telegram-terminal/postgres-store.js';
 
 import {
   enrich,
@@ -637,6 +638,16 @@ const server = http.createServer(
           const financeData = await adminFinanceSnapshot(db, user, params);
           res.setHeader('Content-Type','application/json');
           return res.end(JSON.stringify(financeData));
+        }
+
+        const telegramResult = await telegramTestRoute(
+          db, postgresAtomic, user, path, body, req.method,
+          new URL(req.url, 'http://localhost').searchParams
+        );
+        if (telegramResult !== null) {
+          if (req.method === 'POST') broadcast();
+          res.setHeader('Content-Type', 'application/json');
+          return res.end(JSON.stringify(telegramResult));
         }
 
         const qualificationResult = await qualificationsRoute(db,user,path,body,req.method);
