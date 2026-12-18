@@ -16,11 +16,13 @@ test('HTTP authentication, origin checks, live admin notifications and submissio
  const worker=await post('register',{email:'worker@test.local',password:'WorkerPassword123',referralCode});assert.equal(worker.status,200);
  const stream=await fetch(base+'/api/events',{headers:{Cookie:admin.cookie}});assert.match(stream.headers.get('content-type'),/text\/event-stream/);reader=stream.body.getReader();assert.match(new TextDecoder().decode((await reader.read()).value),/event: change/);
  const event=reader.read();
- const created=await post('tasks',{title:'HTTP test',description:'Instructions',rewardAmount:'2.50',provider:'manual-telegram',externalId:'referral-http-test',fields:[{label:'Password',value:'NeverExposeThisCredential123',copy:true}]},admin.cookie);assert.equal(created.status,200);
+ const created=await post('tasks',{title:'HTTP test',description:'Instructions',rewardAmount:'2.50',provider:'manual-telegram',externalId:'referral-http-test'},admin.cookie);assert.equal(created.status,200);
  const change=await Promise.race([event,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Live notification timed out')),3000);timer.unref();})]);assert.match(new TextDecoder().decode(change.value),/event: change/);
  const state=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();assert.equal(state.tasks[0].reward,250);const id=state.tasks[0].id;
+ assert.equal((await post('tasks',{title:'Reject secret field',description:'Test only',rewardAmount:'1.00',fields:[{label:'Password',value:'NeverStoreThisCredential123'}]},admin.cookie)).status,400);
+ db.prepare('UPDATE task_details SET fields=? WHERE task_id=?').run(JSON.stringify([{label:'Password',value:'LegacySensitiveValue123',copy:true}]),id);
  assert.equal((await post('claim',{taskId:id},worker.cookie)).status,200);
- const workerSensitiveState=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();const sensitiveField=workerSensitiveState.tasks.find(t=>t.id===id).fields[0];assert.doesNotMatch(sensitiveField.value,/NeverExposeThisCredential123/);assert.match(sensitiveField.value,/REDACTED/);assert.equal(sensitiveField.copy,false);
+ const workerSensitiveState=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();const sensitiveField=workerSensitiveState.tasks.find(t=>t.id===id).fields[0];assert.doesNotMatch(sensitiveField.value,/LegacySensitiveValue123/);assert.match(sensitiveField.value,/REDACTED/);assert.equal(sensitiveField.copy,false);
  const adminSensitiveState=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.doesNotMatch(JSON.stringify(adminSensitiveState.tasks.find(t=>t.id===id).fields),/NeverExposeThisCredential123/);
  assert.equal((await post('quick-task',{firstName:'Test',email:'test@gmail.com',password:'NeverStoreThis123'},admin.cookie)).status,400);
  assert.equal((await post('submit',{taskId:id,content:'Evidence'},worker.cookie)).status,200);
