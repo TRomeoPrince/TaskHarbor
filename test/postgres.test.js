@@ -14,6 +14,8 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  const {server,db}=await import('../server-postgres.js');
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const base='http://127.0.0.1:'+server.address().port;
+ process.env.PUBLIC_ORIGIN=base;
+ process.env.PUBLIC_ORIGIN_ALIASES='https://taskharbor.cc.cd,https://www.taskharbor.cc.cd';
  for(const page of ['/','/dashboard','/dashboard/','/login','/signup','/payouts','/payouts/','/profile','/profile/','/contact']){const response=await fetch(base+page);assert.equal(response.status,200,page);assert.match(response.headers.get('content-type'),/text\/html/);assert.equal(response.headers.get('set-cookie'),null,'navigation must not replace session cookies');}
  assert.deepEqual(await (await fetch(base+'/api/session')).json(),{user:null});
  let reader;
