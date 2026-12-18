@@ -32,15 +32,16 @@ test('PostgreSQL import: dry run, exact data preservation and nonempty-target re
   const {fileURLToPath}=await import('node:url');
   const options={env:{...process.env,DATABASE_URL:process.env.TEST_DATABASE_URL,PGOPTIONS:'-c search_path='+schema},timeout:180000};
   const args=[fileURLToPath(script),'--source='+path];
-  const dry=await run(process.execPath,args,options);assert.match(dry.stdout,/Dry run only/);
+  const dry=await run(process.execPath,args,options);assert.match(dry.stdout,/Read-only dry run complete/);
   assert.equal(Number((await pool.query('SELECT COUNT(*) n FROM users')).rows[0].n),0);
-  const applied=await run(process.execPath,[...args,'--apply'],options);assert.match(applied.stdout,/Imported and verified/);
+  await assert.rejects(run(process.execPath,[...args,'--apply'],options),/confirm-empty-destination/);
+  const applied=await run(process.execPath,[...args,'--apply','--confirm-empty-destination'],options);assert.match(applied.stdout,/Imported and verified/);
   const user=(await pool.query('SELECT * FROM users')).rows[0];
   assert.equal(user.password_hash,'fixture-hash');assert.equal(user.created_at.toISOString(),created.replace(' ','T')+'.000Z');
   assert.equal(Number((await pool.query('SELECT SUM(amount) n FROM ledger')).rows[0].n),12);
   assert.deepEqual((await pool.query('SELECT data FROM images')).rows[0].data,png);
   assert.equal(Number((await pool.query('SELECT rate FROM rates')).rows[0].rate),3700000000);
-  await assert.rejects(run(process.execPath,[...args,'--apply'],options),/not empty/);
+  await assert.rejects(run(process.execPath,[...args,'--apply','--confirm-empty-destination'],options),/not empty/);
   assert.equal(Number((await pool.query('SELECT COUNT(*) n FROM ledger')).rows[0].n),1);
  }finally{
   await pool.query('DROP SCHEMA IF EXISTS '+schema+' CASCADE');await pool.end();
