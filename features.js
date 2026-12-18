@@ -95,7 +95,7 @@ export function route(db,user,path,body,req,res){
  for(const t of tasks){const id=randomUUID();const reward=t.rewardAmount!==undefined?minor(t.rewardAmount):t.reward;if(!Number.isSafeInteger(reward)||reward<=0||reward>100000000)error('Invalid reward');
  db.prepare('INSERT INTO tasks(id,title,description,reward,provider,external_id) VALUES(?,?,?,?,?,?)').run(id,text(t.title,200),text(t.description),reward,t.provider?text(t.provider,100):'manual',t.externalId?text(t.externalId,200):null);
  const fields=t.fields||[];if(!Array.isArray(fields)||fields.length>30)error('Use up to 30 fields');
- const clean=fields.map(f=>{text(f.value);return {label:text(f.label,100),value:f.value,copy:!!f.copy};});db.prepare('INSERT INTO task_details VALUES(?,?)').run(id,JSON.stringify(clean));
+ const clean=fields.map(f=>{const label=text(f.label,100);if(/password|passphrase|secret|token/i.test(label))error('Sensitive credentials and tokens cannot be stored in task fields');text(f.value);return {label,value:f.value,copy:!!f.copy};});db.prepare('INSERT INTO task_details VALUES(?,?)').run(id,JSON.stringify(clean));
  const steps=t.steps||[];if(!Array.isArray(steps)||steps.length>20)error('Use up to 20 follow-up steps');steps.forEach((s,i)=>{const stepId=randomUUID();db.prepare('INSERT INTO task_steps(id,task_id,position,title,instruction) VALUES(?,?,?,?,?)').run(stepId,id,i,text(s.title,200),s.instruction?.trim()?text(s.instruction):'');upload(db,user,id,'instruction:'+stepId,s.images);});
  upload(db,user,id,'instruction',t.images);
  }return {ok:true};});
