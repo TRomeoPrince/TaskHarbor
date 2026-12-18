@@ -41,7 +41,10 @@ export class TelegramTestSessionPool {
     return [...this.accounts.values()].map(account => this.#copy(account));
   }
 
-  allocate({ taskId, workerId }) {
+  allocate({ taskId, workerId, taskPhase }) {
+    if (taskPhase !== 'testing') {
+      throw new Error('Telegram test accounts are available only to testing-phase tasks');
+    }
     if (typeof taskId !== 'string' || !taskId.trim() ||
         typeof workerId !== 'string' || !workerId.trim()) {
       throw new Error('A test task and authenticated worker are required');
@@ -60,7 +63,7 @@ export class TelegramTestSessionPool {
     account.assignedWorkerId = workerId;
     account.assignedAt = this.clock();
     account.lastSeenAt = this.clock();
-    this.assignments.set(taskId, { accountId: account.accountId, workerId });
+    this.assignments.set(taskId, { accountId: account.accountId, workerId, taskPhase });
     return this.#copy(account);
   }
 
