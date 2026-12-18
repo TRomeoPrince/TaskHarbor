@@ -1,15 +1,20 @@
-# TaskHarbor local MVP
+# TaskHarbor
 
-See [UPDATES.md](UPDATES.md) for the October 18 feature update, restart instructions, automatic currency estimates, images, copy fields, follow-up steps, and live updates. Rewards and new payments stay in USD; workers select their preferred estimated display currency. That document supersedes the original workflow details below where they differ.
+## Development setup
 
-Run with Node.js 24 or newer:
+Use Node.js 24 or newer and run commands from the repository root:
 
 ```powershell
-cd microtasks
+npm ci
+npm test
 npm start
 ```
 
-Open http://127.0.0.1:3000. On first start the terminal prints the generated admin password for `admin@local.test`. Optionally set ADMIN_EMAIL and ADMIN_PASSWORD before the first start. Register a worker through the app. Use separate browser profiles for worker and administrator. Run `npm test` for accounting and assignment checks. Data persists in `data/app.sqlite`.
+The default `npm start` command runs the local SQLite application at http://127.0.0.1:3000. For the separate PostgreSQL/Catalyst staging runtime, configure `DATABASE_URL`, `PUBLIC_ORIGIN`, `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 16 characters through the local environment or host secret manager, then run `npm run start:postgres`. Do not point tests or local development at a production database.
+
+The application never generates or prints an administrator password. If no administrator exists, startup fails closed until a valid bootstrap secret is configured. Existing accounts are not changed by this bootstrap check.
+
+For a safe SQLite-to-PostgreSQL migration preflight and cutover checklist, see [POSTGRES_MIGRATION_PREFLIGHT.md](PHASES/DELIVERABLES/POSTGRES_MIGRATION_PREFLIGHT.md). The preflight command is read-only; actual import requires explicit write-mode flags and separate Owner authorization.
 
 ## Stack and structure
 
