@@ -32,13 +32,6 @@ $('signup-referral').value=new URLSearchParams(location.search).get('ref')||'';
 $('register').onclick=()=>act(async()=>{const form=$('login');if(!form.reportValidity())return;await authenticate(form);});
 $('logout').onclick=()=>act(async()=>{await api('logout',{});events?.close();history.replaceState(null,'',location.pathname+location.search);location.reload();});
 $('refresh').onclick=()=>act(load);
-$('quick-create').onsubmit=async e=>{
- e.preventDefault();const form=e.target;if(!form.reportValidity())return;
- $('quick-publish').disabled=true;$('quick-result').textContent='Publishing…';
- try{const response=await api('quick-task',fields(form));form.reset();$('quick-result').textContent='Published successfully. Reference: '+response.externalId;await load();}
- catch(error){$('quick-result').textContent=error.message;}
- finally{$('quick-publish').disabled=false;}
-};
 function editor(kind){const row=document.createElement('div');row.className='editor-row';row.innerHTML=kind==='field'?'<label>Label<input class="field-label" required maxlength="100"></label><label>Exact value<textarea class="field-value" required></textarea></label><label><input type="checkbox" class="field-copy" checked> Show Copy button</label>':'<label>Step title (visible before claiming)<input class="step-title" required maxlength="200"></label><label>Instructions after submission (optional now; supply later)<textarea class="step-instruction" placeholder="Leave blank if the value arrives after submission"></textarea></label><label>Images for this step only<input class="step-images" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>';const remove=document.createElement('button');remove.type='button';remove.className='secondary';remove.textContent='Remove';remove.onclick=()=>row.remove();row.append(remove);$(kind==='field'?'field-editor':'step-editor').append(row);}
 $('add-field').onclick=()=>editor('field');$('add-step').onclick=()=>editor('step');
 $('create').onsubmit=e=>{e.preventDefault();act(async()=>{const b=fields(e.target);b.fields=[...$('field-editor').children].map(r=>({label:r.querySelector('.field-label').value,value:r.querySelector('.field-value').value,copy:r.querySelector('.field-copy').checked}));b.steps=await Promise.all([...$('step-editor').children].map(async r=>({title:r.querySelector('.step-title').value,instruction:r.querySelector('.step-instruction').value,images:await readImages(r.querySelector('.step-images'))}))); b.images=await readImages($('task-images'));await api('tasks',b);e.target.reset();$('field-editor').replaceChildren();$('step-editor').replaceChildren();await load();});};
