@@ -250,7 +250,8 @@ const server = http.createServer(
           '/notifications-sw.js':'notifications-sw.js',
           '/telegram-terminal':'telegram-terminal.html',
           '/telegram-terminal/':'telegram-terminal.html',
-          '/telegram-terminal.css':'telegram-terminal.css'
+          '/telegram-terminal.css':'telegram-terminal.css',
+          '/telegram-terminal.js':'telegram-terminal.js'
         }[path];
 
         if (!file) {
