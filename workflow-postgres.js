@@ -14,6 +14,8 @@ import {
   awardReferral
 } from './community-postgres.js';
 
+import { appendSecurityAuditEventPostgres } from './security-audit-postgres.js';
+
 const fail = message => {
   throw Error(message);
 };
@@ -149,6 +151,7 @@ export async function workflow(
         await tx.run('DELETE FROM leases WHERE task_id=?',task.id);
         await tx.run('INSERT INTO messages(id,task_id,sender_id,content) VALUES(?,?,?,?)',randomUUID(),task.id,user.id,message);
         await history(tx,task.id,user.id,'provider_expired_compensation',message);
+        await appendSecurityAuditEventPostgres(tx, { actorId:user.id, actorRole:user.role, action:'task.provider_expired_compensation', resourceType:'task', resourceId:task.id, requestId:randomUUID(), reason:'Staff recorded provider-expiry compensation', outcome:'completed', beforeSummary:{status:'submitted'}, afterSummary:{status:'rejected',compensation_minor:amount,funding_source:'taskharbor'} });
         return {ok:true,amount};
       }
       if (
@@ -233,6 +236,7 @@ export async function workflow(
           'resubmit',
           content
         );
+        await appendSecurityAuditEventPostgres(tx, { actorId:user.id, actorRole:user.role, action:'task.evidence_resubmitted', resourceType:'task', resourceId:task.id, requestId:randomUUID(), reason:'Member resubmitted task evidence', outcome:'completed', beforeSummary:{correction_pending:true}, afterSummary:{correction_pending:false,submission_status:'pending'} });
 
         return {
           ok: true
@@ -393,6 +397,7 @@ export async function workflow(
           content,
           step?.id || null
         );
+        await appendSecurityAuditEventPostgres(tx, { actorId:user.id, actorRole:user.role, action:'task.correction_requested', resourceType:'task', resourceId:task.id, requestId:randomUUID(), reason:'Staff requested a task correction', outcome:'completed', beforeSummary:{correction_pending:false}, afterSummary:{correction_pending:true,step_id:step?.id || null} });
 
         return {
           ok: true
@@ -477,6 +482,7 @@ export async function workflow(
             'reject',
             content
           );
+          await appendSecurityAuditEventPostgres(tx, { actorId:user.id, actorRole:user.role, action:'task.submission_rejected', resourceType:'task', resourceId:task.id, requestId:randomUUID(), reason:'Staff rejected a task submission', outcome:'completed', beforeSummary:{submission_status:'pending'}, afterSummary:{submission_status:'rejected',task_status:'rejected'} });
 
           return {
             ok: true
@@ -563,6 +569,7 @@ export async function workflow(
           'start_hold',
           content
         );
+        await appendSecurityAuditEventPostgres(tx, { actorId:user.id, actorRole:user.role, action:'task.submission_held', resourceType:'task', resourceId:task.id, requestId:randomUUID(), reason:'Staff placed a reviewed submission into the moderation hold', outcome:'completed', beforeSummary:{submission_status:'pending'}, afterSummary:{submission_status:'pending',moderation_status:'hold'} });
 
         return {
           ok: true
@@ -673,6 +680,7 @@ export async function workflow(
           : 'deny_held',
         content
       );
+      await appendSecurityAuditEventPostgres(tx, { actorId:user.id, actorRole:user.role, action:'task.moderation_decision', resourceType:'task', resourceId:task.id, requestId:randomUUID(), reason:approved?'Staff approved a held submission':'Staff rejected a held submission', outcome:'completed', beforeSummary:{moderation_status:'hold'}, afterSummary:{moderation_status:approved?'released':'denied',submission_status:body.decision,reward_credited_minor:approved?Number(task.reward):0} });
 
       return {
         ok: true
