@@ -18,7 +18,7 @@ For a safe SQLite-to-PostgreSQL migration preflight and cutover checklist, see [
 
 ## Stack and structure
 
-This MVP uses a Node.js HTTP server, built-in SQLite, and a plain HTML/CSS/JavaScript interface. No dependency installation is needed. `server.js` contains authentication and role-checked API handlers; `store.js` contains transaction and accounting helpers; `schema.sql` defines the database; `public/` holds the UI; `providers.js` defines the future provider boundary; `test/` holds invariant tests. For a hosted multi-instance service, migrate SQLite to PostgreSQL and introduce migrations and a durable background job queue. React/Next.js is an optional UI evolution rather than a requirement for the local workflow.
+This application uses a Node.js 24 HTTP server and a plain HTML/CSS/JavaScript interface. The local runtime uses built-in SQLite; the separate Catalyst/Neon staging runtime uses PostgreSQL through `pg`. Run `npm ci` to install the locked runtime dependencies. `server.js` contains the local authentication and API handlers; `server-postgres.js` is the PostgreSQL entrypoint; `store.js` and `store-postgres.js` contain persistence/accounting helpers; `schema.sql` and `neon-schema.sql` define the respective schemas; `public/` holds the UI; `test/` holds invariant and integration tests. The PostgreSQL branch is a staging implementation, not proof of production readiness or completed data cutover. React/Next.js is an optional UI evolution rather than a requirement for the local workflow.
 
 ## Database and workflow
 
