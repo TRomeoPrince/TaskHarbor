@@ -246,7 +246,10 @@ const server = http.createServer(
           '/preview.png': 'preview.png',
           '/contact':'contact.html',
           '/contact.js':'contact.js',
-          '/notifications-sw.js':'notifications-sw.js'
+          '/notifications-sw.js':'notifications-sw.js',
+          '/telegram-terminal':'telegram-terminal.html',
+          '/telegram-terminal/':'telegram-terminal.html',
+          '/telegram-terminal.css':'telegram-terminal.css'
         }[path];
 
         if (!file) {
