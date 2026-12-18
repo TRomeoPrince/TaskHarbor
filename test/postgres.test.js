@@ -81,10 +81,14 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  assert.equal((await post('submit',{taskId:id,content:'Evidence'},worker.cookie)).status,200);
  const reviewed=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.equal(reviewed.submissions[0].content,'Evidence');
  assert.equal((await post('review',{id:reviewed.submissions[0].id,decision:'approved',note:'Checked'},admin.cookie)).status,200);
+ const heldAudit=await db.get("SELECT resource_id,after_summary FROM security_audit_events WHERE action='task.submission_held'");
+ assert.ok(heldAudit,'submission hold must be audited');assert.equal(heldAudit.resource_id,id);assert.equal(JSON.parse(heldAudit.after_summary).moderation_status,'hold');assert.equal(heldAudit.after_summary.includes('Checked'),false,'review notes must not enter audit summaries');
  assert.equal((await referrerState()).wallet.available,0);
  assert.equal((await post('moderation',{taskId:id,decision:'approved',note:'Too early'},admin.cookie)).status,400);
  assert.equal((await referrerState()).wallet.available,0);
  await db.run('UPDATE moderation SET hold_until=0 WHERE task_id=?',id);assert.equal((await post('moderation',{taskId:id,decision:'approved',note:'Upstream approved'},admin.cookie)).status,200);
+ const finalAudit=await db.get("SELECT resource_id,after_summary FROM security_audit_events WHERE action='task.moderation_decision'");
+ assert.ok(finalAudit,'final moderation decision must be audited');assert.equal(finalAudit.resource_id,id);assert.equal(JSON.parse(finalAudit.after_summary).submission_status,'approved');assert.equal(JSON.parse(finalAudit.after_summary).reward_credited_minor,250);assert.equal(finalAudit.after_summary.includes('Upstream approved'),false,'moderation notes must not enter audit summaries');
  assert.equal((await referrerState()).wallet.available,1);
  assert.notEqual((await post('moderation',{taskId:id,decision:'approved',note:'Duplicate'},admin.cookie)).status,200);
  assert.equal((await referrerState()).wallet.available,1);
