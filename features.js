@@ -62,6 +62,7 @@ export function route(db,user,path,body,req,res){
  }
  if(req.method!=='POST')return null;
  if(path==='/api/quick-task'){
+ if(user.role!=='admin')error('Admin access required');
  error('Gmail account-creation tasks are disabled until a compliant workflow can be designed. Do not submit passwords, recovery codes or other account credentials.');
  }
  const workflowResult=workflow(db,user,path,body,upload);if(workflowResult!==null)return workflowResult;
