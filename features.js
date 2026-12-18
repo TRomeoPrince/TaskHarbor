@@ -1,7 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {atomic,wallet,entry} from './store.js';
 import {workflow,history} from './workflow.js';
-import {quickTask} from './quick-task.js';
 import {communityState} from './community.js';
 export const currencies={USD:2,UGX:0,KES:2,TZS:2,NGN:2,GHS:2,EUR:2,GBP:2};
 const error=m=>{throw new Error(m);};
@@ -47,7 +46,7 @@ export function enrich(db,user,state){
  const shown=steps.find(s=>!s.completed)?.position;
  const visible=s=>allowed&&(user.role==='admin'||t.status!=='claimed'&&(s.completed||s.position===shown));
  const attachments=allowed?db.prepare('SELECT id,kind FROM images WHERE task_id=?').all(t.id).filter(img=>!img.kind.startsWith('instruction:')||steps.some(s=>img.kind==='instruction:'+s.id&&visible(s))):[];
- return {...t,followup_overdue:allowed&&t.status==='submitted'&&shown!==undefined&&(db.prepare('SELECT expires FROM leases WHERE task_id=?').get(t.id)?.expires||Infinity)<=Date.now(),claim_expires:allowed?db.prepare('SELECT expires FROM leases WHERE task_id=?').get(t.id)?.expires:null,moderation:allowed?db.prepare('SELECT * FROM moderation WHERE task_id=?').get(t.id):null,correction:allowed?db.prepare('SELECT * FROM corrections WHERE task_id=? AND pending=1').get(t.id):null,history:allowed?db.prepare('SELECT * FROM evidence_history WHERE task_id=? ORDER BY rowid').all(t.id):[],...(!allowed?{description:'Claim this task to view its private instructions.'}:{}),fields:allowed?JSON.parse(db.prepare('SELECT fields FROM task_details WHERE task_id=?').get(t.id)?.fields||'[]'):[],steps:steps.map(s=>({...s,instruction:visible(s)?s.instruction:'',evidence:allowed?s.evidence:null})),images:attachments,messages:allowed?db.prepare('SELECT m.*,u.role FROM messages m JOIN users u ON u.id=m.sender_id WHERE task_id=? ORDER BY m.created_at,m.rowid').all(t.id):[]};
+ return {...t,followup_overdue:allowed&&t.status==='submitted'&&shown!==undefined&&(db.prepare('SELECT expires FROM leases WHERE task_id=?').get(t.id)?.expires||Infinity)<=Date.now(),claim_expires:allowed?db.prepare('SELECT expires FROM leases WHERE task_id=?').get(t.id)?.expires:null,moderation:allowed?db.prepare('SELECT * FROM moderation WHERE task_id=?').get(t.id):null,correction:allowed?db.prepare('SELECT * FROM corrections WHERE task_id=? AND pending=1').get(t.id):null,history:allowed?db.prepare('SELECT * FROM evidence_history WHERE task_id=? ORDER BY rowid').all(t.id):[],...(!allowed?{description:'Claim this task to view its private instructions.'}:{}),fields:allowed?JSON.parse(db.prepare('SELECT fields FROM task_details WHERE task_id=?').get(t.id)?.fields||'[]').map(field=>/password|passphrase|secret|token/i.test(String(field.label||''))?{...field,value:'[REDACTED — sensitive task fields are disabled]',copy:false}:field):[],steps:steps.map(s=>({...s,instruction:visible(s)?s.instruction:'',evidence:allowed?s.evidence:null})),images:attachments,messages:allowed?db.prepare('SELECT m.*,u.role FROM messages m JOIN users u ON u.id=m.sender_id WHERE task_id=? ORDER BY m.created_at,m.rowid').all(t.id):[]};
  });
  state.withdrawals=state.withdrawals.map(w=>({...w,...db.prepare('SELECT currency,local_minor,rate,rate_time,fee_minor,settlement FROM withdrawal_details WHERE withdrawal_id=?').get(w.id)}));return state;
 }
@@ -64,8 +63,7 @@ export function route(db,user,path,body,req,res){
  if(req.method!=='POST')return null;
  if(path==='/api/quick-task'){
  if(user.role!=='admin')error('Admin access required');
- const task=quickTask(body);
- const result=route(db,user,'/api/tasks',task,req,res);return {...result,externalId:task.externalId};
+ error('Gmail account-creation tasks are disabled until a compliant workflow can be designed. Do not submit passwords, recovery codes or other account credentials.');
  }
  const workflowResult=workflow(db,user,path,body,upload);if(workflowResult!==null)return workflowResult;
  if(path==='/api/rates'){
@@ -97,7 +95,7 @@ export function route(db,user,path,body,req,res){
  for(const t of tasks){const id=randomUUID();const reward=t.rewardAmount!==undefined?minor(t.rewardAmount):t.reward;if(!Number.isSafeInteger(reward)||reward<=0||reward>100000000)error('Invalid reward');
  db.prepare('INSERT INTO tasks(id,title,description,reward,provider,external_id) VALUES(?,?,?,?,?,?)').run(id,text(t.title,200),text(t.description),reward,t.provider?text(t.provider,100):'manual',t.externalId?text(t.externalId,200):null);
  const fields=t.fields||[];if(!Array.isArray(fields)||fields.length>30)error('Use up to 30 fields');
- const clean=fields.map(f=>{text(f.value);return {label:text(f.label,100),value:f.value,copy:!!f.copy};});db.prepare('INSERT INTO task_details VALUES(?,?)').run(id,JSON.stringify(clean));
+ const clean=fields.map(f=>{const label=text(f.label,100);if(/password|passphrase|secret|token/i.test(label))error('Sensitive credentials and tokens cannot be stored in task fields');text(f.value);return {label,value:f.value,copy:!!f.copy};});db.prepare('INSERT INTO task_details VALUES(?,?)').run(id,JSON.stringify(clean));
  const steps=t.steps||[];if(!Array.isArray(steps)||steps.length>20)error('Use up to 20 follow-up steps');steps.forEach((s,i)=>{const stepId=randomUUID();db.prepare('INSERT INTO task_steps(id,task_id,position,title,instruction) VALUES(?,?,?,?,?)').run(stepId,id,i,text(s.title,200),s.instruction?.trim()?text(s.instruction):'');upload(db,user,id,'instruction:'+stepId,s.images);});
  upload(db,user,id,'instruction',t.images);
  }return {ok:true};});

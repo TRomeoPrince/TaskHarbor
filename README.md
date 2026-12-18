@@ -10,7 +10,9 @@ npm test
 npm start
 ```
 
-Open http://127.0.0.1:3000. On first start the terminal prints the generated admin password for `admin@local.test`. Optionally set ADMIN_EMAIL and ADMIN_PASSWORD before the first start. Register a worker through the app. Use separate browser profiles for worker and administrator. Run `npm test` for the isolated test suite. GitHub Actions runs the same suite on pushes and pull requests. Data persists in `data/app.sqlite`.
+Before the first start, configure `ADMIN_EMAIL` and a unique `ADMIN_PASSWORD` of at least 16 characters in your local environment or deployment secret manager. The application fails closed if no administrator exists and no valid bootstrap secret is configured; it never generates or logs an administrator password. Never commit `.env` files or place secrets in task fields. Register a worker through the app. Use separate browser profiles for worker and administrator. Run `npm test` for the isolated test suite. GitHub Actions runs the same suite on pushes and pull requests. Data persists in `data/app.sqlite`.
+
+Gmail account-creation tasks are disabled. Task fields labeled password, passphrase, secret or token are redacted from API state responses. Existing stored values are not automatically deleted or migrated; review and remediate them through an approved, access-controlled data procedure. Do not use real credentials in TaskHarbor tasks.
 
 ## Stack and structure
 
