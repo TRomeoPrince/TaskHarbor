@@ -23,7 +23,7 @@ test('HTTP authentication, origin checks, live admin notifications and submissio
  db.prepare('UPDATE task_details SET fields=? WHERE task_id=?').run(JSON.stringify([{label:'Password',value:'LegacySensitiveValue123',copy:true}]),id);
  assert.equal((await post('claim',{taskId:id},worker.cookie)).status,200);
  const workerSensitiveState=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();const sensitiveField=workerSensitiveState.tasks.find(t=>t.id===id).fields[0];assert.doesNotMatch(sensitiveField.value,/LegacySensitiveValue123/);assert.match(sensitiveField.value,/REDACTED/);assert.equal(sensitiveField.copy,false);
- const adminSensitiveState=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.doesNotMatch(JSON.stringify(adminSensitiveState.tasks.find(t=>t.id===id).fields),/NeverExposeThisCredential123/);
+ const adminSensitiveState=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.doesNotMatch(JSON.stringify(adminSensitiveState.tasks.find(t=>t.id===id).fields),/LegacySensitiveValue123/);
  assert.equal((await post('quick-task',{firstName:'Test',email:'test@gmail.com',password:'NeverStoreThis123'},admin.cookie)).status,400);
  assert.equal((await post('submit',{taskId:id,content:'Evidence'},worker.cookie)).status,200);
  const reviewed=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.equal(reviewed.submissions[0].content,'Evidence');
