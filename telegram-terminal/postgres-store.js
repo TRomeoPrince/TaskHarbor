@@ -75,7 +75,7 @@ export async function telegramTestRoute(db, atomic, user, path, body, method, se
         'SELECT a.id,a.label FROM telegram_test_accounts a ' +
         'WHERE a.status=\'active\' AND NOT EXISTS (' +
         'SELECT 1 FROM telegram_test_assignments x WHERE x.account_id=a.id AND x.released_at IS NULL) ' +
-        'ORDER BY a.created_at FOR UPDATE SKIP LOCKED LIMIT 1'
+        'ORDER BY a.created_at LIMIT 1 FOR UPDATE SKIP LOCKED'
       );
       if (!account) fail('No available Telegram test accounts', 409);
       await tx.run(
