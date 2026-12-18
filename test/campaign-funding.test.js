@@ -63,6 +63,10 @@ test('pending review and approved unpaid remain reserved until terminal evidence
     actorId:'reviewer-1',actionKey:'stage-1',reason:'Submission received'});
   updateCampaignReservationKind(db,{reservationId:r.id,reservationKind:'approved_unpaid',
     actorId:'reviewer-1',actionKey:'stage-2',reason:'Reward approved'});
+  assert.throws(()=>updateCampaignReservationKind(db,{reservationId:r.id,reservationKind:'active_claim',
+    actorId:'reviewer-1',actionKey:'stage-back',reason:'Invalid backwards move'}),/advance one stage/);
+  assert.throws(()=>updateCampaignReservationKind(db,{reservationId:r.id,reservationKind:'approved_unpaid',
+    actorId:'reviewer-1',actionKey:'stage-1',reason:'Conflicting replay'}),/different action/);
   assert.equal(getCampaignFundingSnapshot(db,'camp-1').reservedMinor,20000);
   consumeCampaignReservation(db,{reservationId:r.id,actorId:'finance-1',actionKey:'consume-1',
     reason:'Member earning posted in the approved accounting workflow',evidenceRef:'earning-decision-9'});
