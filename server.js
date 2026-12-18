@@ -42,13 +42,17 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&path.startsWith('/r/')){const code=path.slice(3);if(!db.prepare('SELECT code FROM referral_links WHERE code=?').get(code))fail('Referral link not found',404);res.writeHead(302,{Location:'/?ref='+encodeURIComponent(code)});return res.end();}
  if(req.method==='GET'&&!path.startsWith('/api/')){const file={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/payouts':'payouts.html','/payouts/':'payouts.html','/profile':'profile.html','/profile/':'profile.html','/profile.js':'profile.js','/clipboard.js':'clipboard.js','/payouts.js':'payouts.js'}[path];if(!file)fail('Not found',404);res.setHeader('Content-Type',file.endsWith('js')?'text/javascript':file.endsWith('css')?'text/css':'text/html');return res.end(readFileSync(new URL('./public/'+file,import.meta.url)));}
  const publicOrigin=process.env.PUBLIC_ORIGIN ? new URL(process.env.PUBLIC_ORIGIN).origin : null;
+ const publicOriginAliases=(process.env.PUBLIC_ORIGIN_ALIASES||'').split(',').map(value=>value.trim()).filter(Boolean).map(value=>new URL(value).origin);
+ const requestHost=(req.headers.host||'').split(':')[0].toLowerCase();
+ const isLoopback=requestHost==='localhost'||requestHost==='127.0.0.1'||requestHost==='[::1]';
  if(req.method==='POST'){
-  const requestOrigin=req.headers.host ? `http://${req.headers.host}` : null;
+  const localOrigin=isLoopback&&req.headers.host ? `http://${req.headers.host}` : null;
   const check=validateMutationOrigin({
    origin:req.headers.origin,
    fetchSite:req.headers['sec-fetch-site'],
    configuredOrigin:publicOrigin,
-   requestOrigin
+   configuredOrigins:publicOriginAliases,
+   requestOrigin:localOrigin
   });
   if(!check.ok)fail('Request origin could not be verified',403);
  }
