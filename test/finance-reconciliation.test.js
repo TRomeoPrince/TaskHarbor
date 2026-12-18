@@ -82,7 +82,7 @@ test('requires exact signed amount/currency and prevents double matching',()=>{
   matchFinanceReconciliationLines(db,{sessionId:id,statementLineId:a.line.id,ledgerLineId:c.line.id,
     actionKey:'match-2',actorId:'finance-preparer',reason:'Correct match',evidenceRef:'evidence'});
   assert.throws(()=>matchFinanceReconciliationLines(db,{sessionId:id,statementLineId:a.line.id,
-    ledgerLineId:b.line.id,actionKey:'match-3',actorId:'finance-preparer',reason:'Duplicate',evidenceRef:'evidence'}),/only be matched once/);
+    ledgerLineId:c.line.id,actionKey:'match-3',actorId:'finance-preparer',reason:'Duplicate',evidenceRef:'evidence'}),/only be matched once/);
  }finally{db.close();}
 });
 
