@@ -25,8 +25,8 @@ function line(db,id,side,key,amount,ref) {
 
 test('matches statement and ledger lines and signs off independently',()=>{
  const {db,id}=fixture();try{
-  const a=line(db,id,'statement','stmt-1',50000,'bank-ref-1');
-  const b=line(db,id,'ledger','ledger-1',50000,'journal-ref-1');
+  const a=line(db,id,'statement','stmt-1',75000,'bank-ref-1');
+  const b=line(db,id,'ledger','ledger-1',75000,'journal-ref-1');
   matchFinanceReconciliationLines(db,{sessionId:id,statementLineId:a.line.id,ledgerLineId:b.line.id,
     actionKey:'match-1',actorId:'finance-preparer',reason:'Amount and date verified',evidenceRef:'statement-page-2'});
   const signed=signOffFinanceReconciliation(db,{sessionId:id,actorId:'finance-reviewer',
