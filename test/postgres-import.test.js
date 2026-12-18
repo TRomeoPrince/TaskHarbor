@@ -32,6 +32,11 @@ test('PostgreSQL import: dry run, exact data preservation and nonempty-target re
   const {fileURLToPath}=await import('node:url');
   const options={env:{...process.env,DATABASE_URL:process.env.TEST_DATABASE_URL,PGOPTIONS:'-c search_path='+schema},timeout:180000};
   const args=[fileURLToPath(script),'--source='+path];
+  const inspectScript=fileURLToPath(new URL('../scripts/inspect-sqlite.js',import.meta.url));
+  const preflight=await run(process.execPath,[inspectScript,'--source='+path],options);
+  assert.match(preflight.stdout,/"integrity": "ok"/);
+  assert.match(preflight.stdout,/"table": "users",\s*"rows": 1/);
+  assert.doesNotMatch(preflight.stdout,/fixture@example.test|Private instructions|fixture-hash/);
   const dry=await run(process.execPath,args,options);assert.match(dry.stdout,/Read-only dry run complete/);
   assert.equal(Number((await pool.query('SELECT COUNT(*) n FROM users')).rows[0].n),0);
   await assert.rejects(run(process.execPath,[...args,'--apply'],options),/confirm-empty-destination/);
