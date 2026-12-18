@@ -33,8 +33,9 @@ test('PostgreSQL: credential collection is disabled and task access remains scop
     }
     async function state(cookie) {
       const response = await fetch(base + '/api/state', { headers: { Cookie: cookie } });
-      assert.equal(response.status, 200);
-      return response.json();
+      const data = await response.json();
+      assert.equal(response.status, 200, JSON.stringify(data));
+      return data;
     }
     const admin = await post('login', { email: 'admin@local.test', password: 'TestingOnlyAdminPassword123' });
     assert.equal(admin.status, 200, JSON.stringify(admin.data));
