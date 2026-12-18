@@ -4,6 +4,7 @@ import {qualificationsRoute,enrichQualifications} from './qualifications-postgre
 import {adminFinanceSnapshot} from './admin-finances-postgres.js';
 import './config.js';
 import { validateMutationOrigin } from './csrf.js';
+import { initializeSecurityAuditPostgres, appendSecurityAuditEventPostgres } from './security-audit-postgres.js';
 import { hash, verify } from './auth.js';
 import { profileRoute } from './profile-postgres.js';
 import http from 'node:http';
@@ -39,6 +40,7 @@ const db = postgresDb;
 const notificationTimer = setInterval(()=>notificationTick(db),30000);
 notificationTimer.unref();
 
+await initializeSecurityAuditPostgres(db);
 await provisionProfiles(db);
 await restoreCurrencies(db);
 
@@ -912,6 +914,19 @@ const server = http.createServer(
                       withdrawal.id
                     );
                   }
+
+                  await appendSecurityAuditEventPostgres(tx, {
+                    actorId: user.id,
+                    actorRole: user.role,
+                    action: 'withdrawal.payout_decision',
+                    resourceType: 'withdrawal',
+                    resourceId: withdrawal.id,
+                    requestId: randomUUID(),
+                    reason: 'Staff recorded a payout decision',
+                    outcome: 'completed',
+                    beforeSummary: { status: 'requested' },
+                    afterSummary: { status: body.decision, amount_minor: Number(withdrawal.amount) }
+                  });
                 }
               );
             } else {
