@@ -76,7 +76,7 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  const event=reader.read();
  const created=await post('tasks',{title:'HTTP test',description:'Instructions',rewardAmount:'2.50',provider:'manual-telegram',externalId:'referral-http-test'},admin.cookie);assert.equal(created.status,200);
  const change=await Promise.race([event,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Live notification timed out')),3000);timer.unref();})]);assert.match(new TextDecoder().decode(change.value),/event: change/);
- const state=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();assert.equal(state.tasks[0].reward,250);const id=state.tasks[0].id;
+ const stateResponse=await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}});const state=await stateResponse.json();assert.equal(stateResponse.status,200,JSON.stringify(state));assert.equal(state.tasks[0].reward,250);const id=state.tasks[0].id;
  assert.equal((await post('claim',{taskId:id},worker.cookie)).status,200);
  assert.equal((await post('submit',{taskId:id,content:'Evidence'},worker.cookie)).status,200);
  const reviewed=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.equal(reviewed.submissions[0].content,'Evidence');
