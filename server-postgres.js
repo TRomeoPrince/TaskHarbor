@@ -276,9 +276,14 @@ const server = http.createServer(
       }
 
       const publicOrigin = process.env.PUBLIC_ORIGIN ? new URL(process.env.PUBLIC_ORIGIN).origin : null;
-      // One cookie for the canonical site and its www hostname, without sending
-      // production cookies to Catalyst's preview hostname or unrelated domains.
+      const publicOriginAliases = (process.env.PUBLIC_ORIGIN_ALIASES || '')
+        .split(',')
+        .map(value => value.trim())
+        .filter(Boolean)
+        .map(value => new URL(value).origin);
+      // Only explicitly configured public origins and loopback test origins are trusted.
       const requestHost = (req.headers.host || '').split(':')[0].toLowerCase();
+      const isLoopback = requestHost === 'localhost' || requestHost === '127.0.0.1' || requestHost === '[::1]';
       const sharedSite = requestHost === 'taskharbor.cc.cd' || requestHost === 'www.taskharbor.cc.cd';
       // A host-only session cookie always survives navigation within the
       // current hostname, even if a browser rejects a Domain attribute.
@@ -288,12 +293,13 @@ const server = http.createServer(
       const sharedCookieOptions = sharedSite ? cookieOptions + '; Domain=taskharbor.cc.cd' : null;
 
       if (req.method === 'POST') {
-        const requestOrigin = req.headers.host ? `http://${req.headers.host}` : null;
+        const localOrigin = isLoopback && req.headers.host ? `http://${req.headers.host}` : null;
         const originCheck = validateMutationOrigin({
           origin: req.headers.origin,
           fetchSite: req.headers['sec-fetch-site'],
           configuredOrigin: publicOrigin,
-          requestOrigin
+          configuredOrigins: publicOriginAliases,
+          requestOrigin: localOrigin
         });
         if (!originCheck.ok) fail('Request origin could not be verified', 403);
       }
