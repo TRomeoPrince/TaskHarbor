@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TaskHarbor — Telegram Terminal Test Lab</title>
+<link rel="stylesheet" href="/telegram-terminal.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/dashboard">TaskHarbor<span>.</span></a>
+  <div class="top-meta"><span class="test-pill">TEST LAB</span><a href="/dashboard">Back to dashboard</a></div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <p class="eyebrow">TASKHARBOR / EXPERIMENTAL WORKSPACE</p>
+    <h1>Telegram <em>Terminal</em></h1>
+    <p>This isolated workspace is for testing the terminal experience. It is not connected to Telegram accounts or live conversations.</p>
+  </section>
+  <section class="terminal-card" aria-label="Terminal test workspace">
+    <aside class="rail">
+      <div class="rail-heading"><span>SESSION POOL</span><span class="count">0 / 0</span></div>
+      <div class="empty-pool"><span class="empty-icon">⌁</span><strong>No test sessions connected</strong><small>Account sessions will appear here after the server-side test connector is configured.</small></div>
+      <div class="rail-note"><span class="status-dot"></span> Live Telegram transport disabled</div>
+    </aside>
+    <section class="console">
+      <div class="console-head"><div><span class="status-dot muted-dot"></span><strong>Terminal preview</strong><small>LOCAL MOCK MODE</small></div><span class="lock">SESSION ISOLATED</span></div>
+      <div class="output" id="output" aria-live="polite">
+        <p class="system-line">TaskHarbor terminal preview [test environment]</p>
+        <p class="system-line">No Telegram connection has been established.</p>
+        <p class="system-line">Try <code>/help</code> to inspect the local preview commands.</p>
+      </div>
+      <form id="composer" class="composer">
+        <label class="sr-only" for="command">Enter a preview command</label>
+        <span class="prompt" aria-hidden="true">›</span>
+        <input id="command" autocomplete="off" maxlength="4096" placeholder="Enter a preview command…" disabled>
+        <button type="submit" disabled>Send</button>
+      </form>
+      <p class="composer-note">Input is disabled until a test-only mock session is explicitly enabled.</p>
+    </section>
+  </section>
+  <p class="disclaimer">Testing interface only. No Telegram login, messages, account credentials or production tasks are handled by this page.</p>
+</main>
+</body>
+</html>
