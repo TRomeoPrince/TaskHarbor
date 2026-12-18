@@ -100,8 +100,8 @@ test('line imports are idempotent and historical lines cannot be edited',()=>{
 
 test('signed-off reconciliation is read-only',()=>{
  const {db,id}=fixture();try{
-  const a=line(db,id,'statement','stmt-1',50000,'bank-ref-1');
-  const b=line(db,id,'ledger','ledger-1',50000,'journal-ref-1');
+  const a=line(db,id,'statement','stmt-1',75000,'bank-ref-1');
+  const b=line(db,id,'ledger','ledger-1',75000,'journal-ref-1');
   matchFinanceReconciliationLines(db,{sessionId:id,statementLineId:a.line.id,ledgerLineId:b.line.id,
     actionKey:'match-1',actorId:'finance-preparer',reason:'Matched',evidenceRef:'evidence'});
   signOffFinanceReconciliation(db,{sessionId:id,actorId:'finance-reviewer',
