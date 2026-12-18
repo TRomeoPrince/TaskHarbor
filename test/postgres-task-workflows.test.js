@@ -61,6 +61,7 @@ test('PostgreSQL: credential collection is disabled and task access remains scop
       { label: 'Supplied password', value: 'synthetic-legacy-secret', copy: true },
       { label: 'Recovery code', value: 'synthetic-recovery-code', copy: true }
     ]), task.id);
+    assert.equal((await post('claim', { taskId: task.id }, worker.cookie)).status, 200);
 
     for (const cookie of [admin.cookie, worker.cookie]) {
       const view = (await state(cookie)).tasks.find(item => item.id === task.id);
