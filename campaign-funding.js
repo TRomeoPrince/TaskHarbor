@@ -222,12 +222,18 @@ export function updateCampaignReservationKind(db, input) {
     const r=db.prepare('SELECT * FROM campaign_funding_reservations WHERE id=?').get(reservationId);
     if(!r) throw new Error('Reservation not found');
     if(r.status!=='reserved') throw new Error('Only active reservations can change lifecycle stage');
-    if(r.reservation_kind===nextKind) {
-      const prior=db.prepare('SELECT * FROM campaign_funding_audit_events WHERE action_key=?').get(actionKey);
-      if(prior) { db.exec('COMMIT'); return {reservation:r,duplicate:true}; }
-    }
     const prior=db.prepare('SELECT * FROM campaign_funding_audit_events WHERE action_key=?').get(actionKey);
-    if(prior) throw new Error('Action idempotency key already used');
+    if(prior) {
+      if(prior.entity_id!==reservationId || prior.event_type!==`reservation_moved_to_${nextKind}`) {
+        throw new Error('Action idempotency key already used for a different action');
+      }
+      db.exec('COMMIT');
+      return {reservation:r,duplicate:true};
+    }
+    const stages=['active_claim','pending_review','approved_unpaid'];
+    if(stages.indexOf(nextKind)!==stages.indexOf(r.reservation_kind)+1) {
+      throw new Error('Reservation lifecycle can only advance one stage at a time');
+    }
     db.prepare(`UPDATE campaign_funding_reservations SET reservation_kind=?,updated_at=CURRENT_TIMESTAMP
       WHERE id=? AND status='reserved'`).run(nextKind,reservationId);
     audit(db,{campaignId:r.campaign_id,actionKey,entityType:'reservation',entityId:reservationId,
