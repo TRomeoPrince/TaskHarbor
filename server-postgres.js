@@ -3,6 +3,7 @@ import {catalogRoute,catalogState} from './task-catalog.js';
 import {qualificationsRoute,enrichQualifications} from './qualifications-postgres.js';
 import {adminFinanceSnapshot} from './admin-finances-postgres.js';
 import './config.js';
+import { validateMutationOrigin } from './csrf.js';
 import { hash, verify } from './auth.js';
 import { profileRoute } from './profile-postgres.js';
 import http from 'node:http';
@@ -116,8 +117,8 @@ const existingAdmin = await db.get(
 
 if (!existingAdmin) {
   const password = process.env.ADMIN_PASSWORD;
-  if (!password || password.length < 10) {
-    throw Error('Set ADMIN_PASSWORD (at least 10 characters) before initializing a new PostgreSQL admin');
+  if (typeof password !== 'string' || password.length < 16) {
+    throw Error('Set a unique ADMIN_PASSWORD of at least 16 characters before initializing a new PostgreSQL admin');
   }
 
   await db.run(
@@ -286,22 +287,15 @@ const server = http.createServer(
       const cookieOptions = '; HttpOnly; SameSite=Lax; Path=/' + cookieSecure;
       const sharedCookieOptions = sharedSite ? cookieOptions + '; Domain=taskharbor.cc.cd' : null;
 
-      const allowedOrigins = new Set([
-        `http://${req.headers.host}`,
-        `https://${req.headers.host}`,
-        ...(publicOrigin
-          ? [publicOrigin]
-          : [])
-      ]);
-
-      if (
-        req.method === 'POST' &&
-        req.headers.origin &&
-        !allowedOrigins.has(
-          req.headers.origin
-        )
-      ) {
-        fail('Invalid origin', 403);
+      if (req.method === 'POST') {
+        const requestOrigin = req.headers.host ? `http://${req.headers.host}` : null;
+        const originCheck = validateMutationOrigin({
+          origin: req.headers.origin,
+          fetchSite: req.headers['sec-fetch-site'],
+          configuredOrigin: publicOrigin,
+          requestOrigin
+        });
+        if (!originCheck.ok) fail('Request origin could not be verified', 403);
       }
 
       let body = {};
