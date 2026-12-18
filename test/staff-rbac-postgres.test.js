@@ -11,12 +11,14 @@ test('PostgreSQL staff RBAC: trusted identities, scoped grants, denial, expiry, 
   process.env.PGOPTIONS = '-c search_path=' + schema;
   const { pool } = await import('../postgres.js');
   const { postgresDb, postgresAtomic } = await import('../db-postgres.js');
+  const { initializeSecurityAuditPostgres, verifySecurityAuditChainPostgres } = await import('../security-audit-postgres.js');
   const { initializeStaffAuthorizationPostgres, resolveStaffPrincipalPostgres,
     authorizeStaffPermissionPostgres, grantStaffPermissionPostgres,
     revokeStaffPermissionPostgres, listEffectiveStaffPermissionsPostgres
   } = await import('../staff-rbac-postgres.js');
   try {
     await pool.query(await (await import('node:fs/promises')).readFile(new URL('../neon-schema.sql', import.meta.url), 'utf8'));
+    await initializeSecurityAuditPostgres(postgresDb);
     await initializeStaffAuthorizationPostgres(postgresDb);
     for (const [id,email] of [['owner','owner@test.local'],['head','head@test.local'],['specialist','specialist@test.local']]) {
       await postgresDb.run('INSERT INTO users(id,email,password_hash,role) VALUES(?,?,?,?)',id,email,'synthetic-test-hash','admin');
@@ -34,6 +36,11 @@ test('PostgreSQL staff RBAC: trusted identities, scoped grants, denial, expiry, 
       idempotencyKey:'grant-view-1',now
     }));
     assert.equal(await authorizeStaffPermissionPostgres(postgresDb,{userId:'specialist',permissionKey:'support.tickets.view',resourceType:'ticket',resourceId:'t-1',now:now+1}),true);
+    const grantAudit=await postgresDb.get("SELECT reason,after_summary FROM security_audit_events WHERE action='staff.permission.granted' AND resource_id=?",view.id);
+    assert.ok(grantAudit,'permission grant must be audited in the grant transaction');
+    assert.equal(grantAudit.reason,'Authorized staff permission grant recorded');
+    assert.equal(JSON.parse(grantAudit.after_summary).permission_key,'support.tickets.view');
+    assert.equal(grantAudit.after_summary.includes('Assigned ticket access'),false,'free-text grant reason must not enter audit summary');
     await assert.rejects(authorizeStaffPermissionPostgres(postgresDb,{userId:'specialist',permissionKey:'support.tickets.view',resourceType:'ticket',resourceId:'t-2',now:now+1}),/Permission not granted/);
 
     await postgresAtomic(tx => grantStaffPermissionPostgres(tx,{
@@ -82,6 +89,11 @@ test('PostgreSQL staff RBAC: trusted identities, scoped grants, denial, expiry, 
       idempotencyKey:'revoke-view-1',now:now+31
     }));
     assert.equal(repeated.id,revoked.id);
+    const revokeAudit=await postgresDb.get("SELECT action,reason,after_summary FROM security_audit_events WHERE action='staff.permission.revoked' AND resource_id=?",view.id);
+    assert.ok(revokeAudit,'permission revocation must be audited');
+    assert.equal(revokeAudit.reason,'Authorized staff permission revocation recorded');
+    assert.equal(JSON.parse(revokeAudit.after_summary).revoked,true);
+    assert.equal((await verifySecurityAuditChainPostgres(postgresDb)).valid,true,'staff grant and revocation events must preserve the audit hash chain');
     await assert.rejects(authorizeStaffPermissionPostgres(postgresDb,{
       userId:'specialist',permissionKey:'support.tickets.view',resourceType:'ticket',resourceId:'t-1',now:now+40
     }),/explicitly denied/);
