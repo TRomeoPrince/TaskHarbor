@@ -35,8 +35,8 @@ function fakeAtomic({ task = { id: 'task-1', status: 'claimed', worker_id: 'work
     get: async sql => {
       if (sql.includes('FROM tasks')) return task;
       if (sql.includes('telegram_test_tasks')) return enabled;
-      if (sql.includes('telegram_test_assignments x')) return current;
       if (sql.includes('FROM telegram_test_accounts')) return account;
+      if (sql.includes('JOIN telegram_test_accounts a')) return current;
       return null;
     },
     run: async (sql, ...params) => { writes.push({ sql, params }); return { changes: 1 }; }
