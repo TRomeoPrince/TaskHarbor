@@ -1,4 +1,5 @@
 import './config.js';
+import {validateMutationOrigin} from './csrf.js';
 import {hash,verify} from './auth.js';
 import {profileRoute} from './profile.js';
 import http from 'node:http';
@@ -41,8 +42,16 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&path.startsWith('/r/')){const code=path.slice(3);if(!db.prepare('SELECT code FROM referral_links WHERE code=?').get(code))fail('Referral link not found',404);res.writeHead(302,{Location:'/?ref='+encodeURIComponent(code)});return res.end();}
  if(req.method==='GET'&&!path.startsWith('/api/')){const file={'/':'index.html','/app.js':'app.js','/style.css':'style.css','/payouts':'payouts.html','/payouts/':'payouts.html','/profile':'profile.html','/profile/':'profile.html','/profile.js':'profile.js','/clipboard.js':'clipboard.js','/payouts.js':'payouts.js'}[path];if(!file)fail('Not found',404);res.setHeader('Content-Type',file.endsWith('js')?'text/javascript':file.endsWith('css')?'text/css':'text/html');return res.end(readFileSync(new URL('./public/'+file,import.meta.url)));}
  const publicOrigin=process.env.PUBLIC_ORIGIN ? new URL(process.env.PUBLIC_ORIGIN).origin : null;
- const allowedOrigins=new Set([`http://${req.headers.host}`,...(publicOrigin?[publicOrigin]:[])]);
- if(req.method==='POST'&&req.headers.origin&&!allowedOrigins.has(req.headers.origin))fail('Invalid origin',403);
+ if(req.method==='POST'){
+  const requestOrigin=req.headers.host ? `http://${req.headers.host}` : null;
+  const check=validateMutationOrigin({
+   origin:req.headers.origin,
+   fetchSite:req.headers['sec-fetch-site'],
+   configuredOrigin:publicOrigin,
+   requestOrigin
+  });
+  if(!check.ok)fail('Request origin could not be verified',403);
+ }
  let body={};if(req.method==='POST'){let raw='';for await(const chunk of req){raw+=chunk;if(raw.length>14000000)fail('Request too large',413);}body=JSON.parse(raw||'{}');}
  const token=(req.headers.cookie||'').match(/(?:^|;\s*)session=([^;]+)/)?.[1];
  const user=db.prepare('SELECT u.id,u.email,u.role FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token=? AND s.expires>?').get(token||'',Date.now());
