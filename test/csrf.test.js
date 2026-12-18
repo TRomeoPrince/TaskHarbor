@@ -23,3 +23,16 @@ test('rejects malformed or unestablished origins', () => {
 test('normalizes default ports', () => {
   assert.deepEqual(validateMutationOrigin({ ...base, origin: 'https://taskharbor.example:443' }), { ok: true });
 });
+
+test('accepts only explicitly configured origin aliases', () => {
+  assert.deepEqual(validateMutationOrigin({
+    origin: 'https://www.taskharbor.example',
+    configuredOrigin: 'https://taskharbor.example',
+    configuredOrigins: ['https://www.taskharbor.example']
+  }), { ok: true });
+  assert.equal(validateMutationOrigin({
+    origin: 'https://attacker.example',
+    configuredOrigin: 'https://taskharbor.example',
+    configuredOrigins: ['https://www.taskharbor.example']
+  }).ok, false);
+});
