@@ -1,7 +1,7 @@
 name: TaskHarbor Catalyst PostgreSQL workflow tests
 on:
   push:
-    branches: [catalyst-neon-staging, feature/catalyst-task-workflows, feature/contact-notifications, design/taskharbor-professional-v2, release/taskharbor-professional-20261031, fix/dashboard-route-support-email-20261031, feature/taskharbor-marketplace-20261116, feature/port-pr1-pr5-to-current-staging]
+    branches: [catalyst-neon-staging, 'security/*', feature/catalyst-task-workflows, feature/contact-notifications, design/taskharbor-professional-v2, release/taskharbor-professional-20261031, fix/dashboard-route-support-email-20261031, feature/taskharbor-marketplace-20261116, feature/port-pr1-pr5-to-current-staging]
   pull_request:
     branches: [catalyst-neon-staging, feature/catalyst-task-workflows, feature/contact-notifications]
   workflow_dispatch:
