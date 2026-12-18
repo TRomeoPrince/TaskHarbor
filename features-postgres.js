@@ -19,6 +19,8 @@ import {
   communityState
 } from './community-postgres.js';
 
+import { isSensitiveTaskFieldLabel, redactTaskFields } from './sensitive-fields.js';
+
 export const currencies = {
   USD: 2,
   UGX: 0,
