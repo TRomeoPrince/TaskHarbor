@@ -23,9 +23,11 @@ if(process.env.NO_LISTEN!=='1'){
 }
 const heartbeat=setInterval(()=>{for(const client of clients){if(client.expires<Date.now()||!db.prepare('SELECT token FROM sessions WHERE token=?').get(client.token)){client.res.end();clients.delete(client);}else client.res.write(': heartbeat\n\n');}},15000);heartbeat.unref();
 if(!db.prepare("SELECT id FROM users WHERE role='admin'").get()) {
- const password=process.env.ADMIN_PASSWORD||randomBytes(15).toString('base64url');
+ const password=process.env.ADMIN_PASSWORD;
+ if(typeof password!=='string'||password.length<16) {
+  throw new Error('No administrator exists. Set ADMIN_EMAIL and a unique ADMIN_PASSWORD of at least 16 characters through the host secret manager before starting TaskHarbor. The password is never generated or logged by the application.');
+ }
  db.prepare('INSERT INTO users(id,email,password_hash,role) VALUES(?,?,?,?)').run(randomUUID(),process.env.ADMIN_EMAIL||'admin@local.test',hash(password),'admin');
- console.log('Initial admin:',process.env.ADMIN_EMAIL||'admin@local.test','Password:',password);
 }
 const fail=(message,status=400)=>{throw Object.assign(new Error(message),{status});};
 const str=(v,max=10000)=>{if(typeof v!=='string'||!v.trim()||v.length>max)fail('Invalid or missing text field');return v.trim();};
