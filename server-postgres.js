@@ -640,10 +640,19 @@ const server = http.createServer(
           return res.end(JSON.stringify(financeData));
         }
 
-        const telegramResult = await telegramTestRoute(
-          db, postgresAtomic, user, path, body, req.method,
-          new URL(req.url, 'http://localhost').searchParams
-        );
+        let telegramResult;
+        try {
+          telegramResult = await telegramTestRoute(
+            db, postgresAtomic, user, path, body, req.method,
+            new URL(req.url, 'http://localhost').searchParams
+          );
+        } catch (error) {
+          if (error.code === '42P01') {
+            error.status = 503;
+            error.message = 'Telegram testing schema is not installed; apply the additive staging migration first';
+          }
+          throw error;
+        }
         if (telegramResult !== null) {
           if (req.method === 'POST') broadcast();
           res.setHeader('Content-Type', 'application/json');
