@@ -14,6 +14,8 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  const {server,db}=await import('../server-postgres.js');
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const base='http://127.0.0.1:'+server.address().port;
+ process.env.PUBLIC_ORIGIN=base;
+ process.env.PUBLIC_ORIGIN_ALIASES='https://taskharbor.cc.cd,https://www.taskharbor.cc.cd';
  for(const page of ['/','/dashboard','/dashboard/','/login','/signup','/payouts','/payouts/','/profile','/profile/','/contact']){const response=await fetch(base+page);assert.equal(response.status,200,page);assert.match(response.headers.get('content-type'),/text\/html/);assert.equal(response.headers.get('set-cookie'),null,'navigation must not replace session cookies');}
  assert.deepEqual(await (await fetch(base+'/api/session')).json(),{user:null});
  let reader;
@@ -74,7 +76,7 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  const event=reader.read();
  const created=await post('tasks',{title:'HTTP test',description:'Instructions',rewardAmount:'2.50',provider:'manual-telegram',externalId:'referral-http-test'},admin.cookie);assert.equal(created.status,200);
  const change=await Promise.race([event,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Live notification timed out')),3000);timer.unref();})]);assert.match(new TextDecoder().decode(change.value),/event: change/);
- const state=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();assert.equal(state.tasks[0].reward,250);const id=state.tasks[0].id;
+ const stateResponse=await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}});const state=await stateResponse.json();assert.equal(stateResponse.status,200,JSON.stringify(state));assert.equal(state.tasks[0].reward,250);const id=state.tasks[0].id;
  assert.equal((await post('claim',{taskId:id},worker.cookie)).status,200);
  assert.equal((await post('submit',{taskId:id,content:'Evidence'},worker.cookie)).status,200);
  const reviewed=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.equal(reviewed.submissions[0].content,'Evidence');
