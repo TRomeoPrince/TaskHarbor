@@ -24,6 +24,7 @@ jobs:
           --health-retries 10
     env:
       TEST_DATABASE_URL: postgresql://taskharbor_test:synthetic_only_ci_password@127.0.0.1:5432/taskharbor_ci
+      DATABASE_URL: postgresql://taskharbor_test:synthetic_only_ci_password@127.0.0.1:5432/taskharbor_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,3 +33,4 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - run: npm run test:telegram
