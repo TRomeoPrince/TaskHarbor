@@ -46,8 +46,18 @@
     if (Number(task.reward || 0) < filters.minimumCents) return false;
     const term = (filters.search || '').toLocaleLowerCase();
     if (!term) return true;
-    return [task.title, task.provider, task.status, LABELS[category(task)]]
-      .some(value => String(value || '').toLocaleLowerCase().includes(term));
+    // Search the information workers actually use to decide whether a task fits:
+    // title, public summary, full instructions, provider, category and skill level.
+    return [
+      task.title,
+      task.public_summary,
+      task.description,
+      task.instructions,
+      task.provider,
+      task.status,
+      task.skill_level,
+      LABELS[category(task)]
+    ].some(value => String(value || '').toLocaleLowerCase().includes(term));
   }
   function filterTasks(tasks, filters) {
     return tasks.filter(task => matches(task, filters));
@@ -150,6 +160,14 @@
       if (sort === 'reward-high') return Number(b.reward || 0) - Number(a.reward || 0);
       if (sort === 'reward-low') return Number(a.reward || 0) - Number(b.reward || 0);
       if (sort === 'title') return String(a.title).localeCompare(String(b.title));
+      if (sort === 'newest') {
+        const dateValue = value => {
+          const raw = value?.created_at ?? value?.createdAt ?? 0;
+          const parsed = typeof raw === 'number' ? raw : Date.parse(raw);
+          return Number.isFinite(parsed) ? parsed : 0;
+        };
+        return dateValue(b) - dateValue(a);
+      }
       return 0;
     });
     const positions = new Map(ranked.map((t, i) => [String(t.id), i]));
