@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { appendSecurityAuditEventPostgres } from './security-audit-postgres.js';
 
 const fail = (message, status = 403) => {
   throw Object.assign(new Error(message), { status });
@@ -190,7 +191,15 @@ export async function grantStaffPermissionPostgres(db, {
     VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
   `, id, targetId, permissionKey, resourceType, resourceId, effect,
      JSON.stringify(delegationCeiling), grantor.id, cleanReason, now, expiresAt, key);
-  return await db.get('SELECT * FROM staff_permission_grants WHERE id=?', id);
+  const created = await db.get('SELECT * FROM staff_permission_grants WHERE id=?', id);
+  await appendSecurityAuditEventPostgres(db, {
+    actorId: grantor.id, actorRole: grantor.authorityTier,
+    action: 'staff.permission.granted', resourceType: 'staff_permission_grant', resourceId: id,
+    requestId: randomUUID(), reason: 'Authorized staff permission grant recorded', outcome: 'completed',
+    beforeSummary: {},
+    afterSummary: { staff_user_id: targetId, permission_key: permissionKey, resource_type: resourceType, resource_id: resourceId, effect, expires_at: expiresAt, delegation_ceiling: delegationCeiling }
+  });
+  return created;
 }
 
 export async function revokeStaffPermissionPostgres(db, {
@@ -219,7 +228,15 @@ export async function revokeStaffPermissionPostgres(db, {
     INSERT INTO staff_permission_revocations(id,grant_id,revoked_by,reason,created_at,idempotency_key)
     VALUES(?,?,?,?,?,?)
   `, revocationId, id, principal.id, cleanReason, now, key);
-  return await db.get('SELECT * FROM staff_permission_revocations WHERE id=?', revocationId);
+  const created = await db.get('SELECT * FROM staff_permission_revocations WHERE id=?', revocationId);
+  await appendSecurityAuditEventPostgres(db, {
+    actorId: principal.id, actorRole: principal.authorityTier,
+    action: 'staff.permission.revoked', resourceType: 'staff_permission_grant', resourceId: id,
+    requestId: randomUUID(), reason: 'Authorized staff permission revocation recorded', outcome: 'completed',
+    beforeSummary: { permission_key: grant.permission_key, resource_type: grant.resource_type, resource_id: grant.resource_id, effect: grant.effect },
+    afterSummary: { revoked: true, revocation_id: revocationId }
+  });
+  return created;
 }
 
 export async function listEffectiveStaffPermissionsPostgres(db, {
