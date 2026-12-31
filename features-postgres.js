@@ -20,6 +20,7 @@ import {
 } from './community-postgres.js';
 
 import { isSensitiveTaskFieldLabel, redactTaskFields } from './sensitive-fields.js';
+import { appendSecurityAuditEventPostgres } from './security-audit-postgres.js';
 
 export const currencies = {
   USD: 2,
@@ -1567,6 +1568,19 @@ export async function route(
           `,
           quote.id
         );
+
+        await appendSecurityAuditEventPostgres(tx, {
+          actorId: user.id,
+          actorRole: user.role,
+          action: 'withdrawal.requested',
+          resourceType: 'withdrawal',
+          resourceId: id,
+          requestId: randomUUID(),
+          reason: 'Member initiated a withdrawal request',
+          outcome: 'completed',
+          beforeSummary: { status: 'not_created' },
+          afterSummary: { status: 'requested', amount_minor: Number(quote.usd_cents), currency: 'USD' }
+        });
 
         return {
           ok: true

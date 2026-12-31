@@ -95,7 +95,23 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  assert.equal(quote.status,200,JSON.stringify(quote.data));assert.equal(quote.data.usd_cents,200);
  await db.run("UPDATE rates SET rate=4000000000 WHERE currency='UGX'");
  assert.equal((await post('withdraw',{quoteId:quote.data.id,destination:'test@example.test'},worker.cookie)).status,200);
+ // The audit row must commit atomically with the wallet reservation and withdrawal.
+ const withdrawalAudit=await db.get("SELECT action,actor_id,resource_type,resource_id,reason,outcome,after_summary FROM security_audit_events WHERE action='withdrawal.requested'");
+ assert.ok(withdrawalAudit,'successful withdrawal must have an audit event in its transaction');
+ assert.equal(withdrawalAudit.actor_id,(await db.get("SELECT id FROM users WHERE email='worker@test.local'")).id);
+ assert.equal(withdrawalAudit.resource_type,'withdrawal');
+ assert.equal(withdrawalAudit.outcome,'completed');
+ assert.equal(JSON.parse(withdrawalAudit.after_summary).status,'requested');
+ assert.equal(withdrawalAudit.after_summary.includes('test@example.test'),false,'destination must never be written to audit summaries');
  assert.equal((await post('withdraw',{quoteId:quote.data.id,destination:'duplicate'},worker.cookie)).status,400);
+ assert.equal((await db.get("SELECT COUNT(*)::int AS count FROM security_audit_events WHERE action='withdrawal.requested'")).count,1,'failed duplicate withdrawal must not append a success event');
+ assert.equal((await post('payout',{id:withdrawalAudit.resource_id,decision:'paid',reference:'test-provider-reference'},admin.cookie)).status,200);
+ const payoutAudit=await db.get("SELECT action,actor_id,resource_type,resource_id,outcome,after_summary FROM security_audit_events WHERE action='withdrawal.payout_decision'");
+ assert.ok(payoutAudit,'staff payout decision must have an audit event');
+ assert.equal(payoutAudit.actor_id,(await db.get("SELECT id FROM users WHERE email='admin@local.test'")).id);
+ assert.equal(payoutAudit.resource_id,withdrawalAudit.resource_id);
+ assert.equal(JSON.parse(payoutAudit.after_summary).status,'paid');
+ assert.equal(payoutAudit.after_summary.includes('test-provider-reference'),false,'provider reference must not enter audit summaries');
  const after=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();
  assert.equal(after.wallet.available,50);assert.equal(after.withdrawals[0].rate,3700000000);
  assert.equal((await post('quote',{currency:'USD',amount:'1.00'},worker.cookie)).status,400);
