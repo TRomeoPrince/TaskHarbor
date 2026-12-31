@@ -5,6 +5,7 @@ import {adminFinanceSnapshot} from './admin-finances-postgres.js';
 import './config.js';
 import { validateMutationOrigin } from './csrf.js';
 import { initializeSecurityAuditPostgres, appendSecurityAuditEventPostgres } from './security-audit-postgres.js';
+import { initializeStaffAuthorizationPostgres } from './staff-rbac-postgres.js';
 import { hash, verify } from './auth.js';
 import { profileRoute } from './profile-postgres.js';
 import http from 'node:http';
@@ -41,6 +42,9 @@ const notificationTimer = setInterval(()=>notificationTick(db),30000);
 notificationTimer.unref();
 
 await initializeSecurityAuditPostgres(db);
+// Create the RBAC schema at startup, but never promote legacy admins or grant permissions.
+// Staff identities and scoped grants require a separately authorized provisioning workflow.
+await initializeStaffAuthorizationPostgres(db);
 await provisionProfiles(db);
 await restoreCurrencies(db);
 
