@@ -1,1 +1,26 @@
-{"name":"microtasks-mvp","version":"1.0.0","private":true,"type":"module","scripts":{"start":"node server.js","start:postgres":"node server-postgres.js","db:check":"node scripts/check-postgres.js","db:schema":"node scripts/init-postgres.js","db:import":"node scripts/import-sqlite.js","test":"node --test test/*.test.js","db:inspect-sqlite":"node scripts/inspect-sqlite.js"},"engines":{"node":">=24"},"dependencies":{"nodemailer":"^10.3.1","pg":"^8.23.1","web-push":"^3.6.7"}}
+{
+  "name": "microtasks-mvp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "start:postgres": "node server-postgres.js",
+    "db:check": "node scripts/check-postgres.js",
+    "db:schema": "node scripts/init-postgres.js",
+    "db:import": "node scripts/import-sqlite.js",
+    "test": "node --test test/*.test.js",
+    "db:inspect-sqlite": "node scripts/inspect-sqlite.js",
+    "test:telegram": "node --test telegram-terminal/*.test.js",
+    "db:telegram-test": "node scripts/apply-telegram-test-schema.js --apply",
+    "test:telegram:postgres": "node scripts/test-telegram-postgres.js"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "nodemailer": "^10.3.1",
+    "pg": "^8.23.1",
+    "web-push": "^3.6.7"
+  }
+}

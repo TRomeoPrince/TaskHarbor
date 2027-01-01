@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TaskHarbor — Telegram Terminal Test Lab</title>
+<link rel="stylesheet" href="/telegram-terminal.css">
+<script src="/telegram-terminal.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/dashboard">TaskHarbor<span>.</span></a>
+  <div class="top-meta"><span class="test-pill">TEST LAB</span><a href="/dashboard">Back to dashboard</a></div>
+</header>
+<main class="shell">
+  <section class="intro">
+    <p class="eyebrow">TASKHARBOR / EXPERIMENTAL WORKSPACE</p>
+    <h1>Telegram <em>Terminal</em></h1>
+    <p>A controlled workspace for testing tasks. The account registry and reservations are active only after the staging database migration. Live Telegram login and messaging are not enabled.</p>
+  </section>
+
+  <section id="auth-notice" class="notice" aria-live="polite">Checking your TaskHarbor session…</section>
+
+  <section id="admin-panel" class="management" hidden>
+    <div class="panel-heading"><div><p class="eyebrow">ADMIN CONTROL</p><h2>Testing account registry</h2></div><span class="test-pill">LABELS ONLY</span></div>
+    <p class="muted">Register an operator-authorized Telegram account by its internal label. This does not log in to Telegram or store account credentials.</p>
+    <form id="account-form" class="management-form">
+      <label for="account-label">Account label</label>
+      <div class="form-row"><input id="account-label" name="label" maxlength="80" placeholder="e.g. Test account 01" required><button type="submit">Add account</button></div>
+    </form>
+    <p id="account-status" class="form-status" aria-live="polite"></p>
+    <div id="account-list" class="account-list"><p class="muted">Loading accounts…</p></div>
+    <div class="divider"></div>
+    <form id="enable-form" class="management-form">
+      <label for="enable-task-id">Enable an available task for the testing lab</label>
+      <div class="form-row"><input id="enable-task-id" name="taskId" maxlength="90" placeholder="Task ID" required><button type="submit">Mark testing task</button></div>
+      <small>Only an available task can be marked. Normal marketplace tasks remain ineligible until an admin explicitly enables them here.</small>
+    </form>
+    <p id="enable-status" class="form-status" aria-live="polite"></p>
+  </section>
+
+  <section id="worker-panel" class="management" hidden>
+    <div class="panel-heading"><div><p class="eyebrow">WORKER ACCESS</p><h2>Reserve a testing account</h2></div><span class="test-pill">ONE TASK / ONE ACCOUNT</span></div>
+    <p class="muted">Enter the ID of a testing task you have already claimed. The server verifies task ownership before reserving an available account.</p>
+    <form id="reserve-form" class="management-form">
+      <label for="reserve-task-id">Claimed testing task ID</label>
+      <div class="form-row"><input id="reserve-task-id" name="taskId" maxlength="90" placeholder="Task ID" required><button type="submit">Reserve account</button></div>
+    </form>
+    <p id="reserve-status" class="form-status" aria-live="polite"></p>
+    <div id="assignment" class="assignment" hidden></div>
+  </section>
+
+  <section class="terminal-card" aria-label="Terminal test workspace">
+    <aside class="rail">
+      <div class="rail-heading"><span>SESSION POOL</span><span class="count">0 / 0</span></div>
+      <div class="empty-pool"><span class="empty-icon">⌁</span><strong>No Telegram sessions connected</strong><small>Account reservations do not establish a Telegram connection.</small></div>
+      <div class="rail-note"><span class="status-dot"></span> Live Telegram transport disabled</div>
+    </aside>
+    <section class="console">
+      <div class="console-head"><div><span class="status-dot muted-dot"></span><strong>Terminal preview</strong><small>DISCONNECTED MODE</small></div><span class="lock">NO LIVE SESSION</span></div>
+      <div class="output" id="output" aria-live="polite">
+        <p class="system-line">TaskHarbor terminal preview [test environment]</p>
+        <p class="system-line">The testing account registry does not connect to Telegram.</p>
+        <p class="system-line">Live messaging remains disabled pending the separate MTProto security and policy review.</p>
+      </div>
+      <form id="composer" class="composer">
+        <label class="sr-only" for="command">Enter a message</label>
+        <span class="prompt" aria-hidden="true">›</span>
+        <input id="command" autocomplete="off" maxlength="4096" placeholder="Live messaging is not enabled…" disabled>
+        <button type="submit" disabled>Send</button>
+      </form>
+      <p class="composer-note">Messaging is disabled. Reservations only identify which testing account is held for a claimed task.</p>
+    </section>
+  </section>
+  <p class="disclaimer">Testing interface only. No Telegram login, messages, account credentials or production tasks are handled by this page.</p>
+</main>
+</body>
+</html>

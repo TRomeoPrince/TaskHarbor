@@ -37,3 +37,21 @@ Admins can create tasks manually or import an array of task objects using the UI
 The app binds to loopback only. Passwords use salted scrypt; sessions use HttpOnly SameSite cookies; the server checks mutation origins, enforces roles, and escapes rendered task content. Auth attempts have a basic per-address rate limit. Payout tracking records manual payments; it does not send funds. Administrators must verify payment externally before marking a request paid.
 
 Before public deployment: add TLS and Secure cookies, durable rate limiting, email verification/password recovery, audit logs for admin actions, encryption/access controls for payout details, database backups, operational monitoring, pagination, policy checks for imported work, and integration tests for deployment. The local MVP does not provide those operational features.
+
+## Telegram testing terminal (PostgreSQL branch)
+
+The optional /telegram-terminal preview is a disconnected UI. The PostgreSQL branch also includes an admin-controlled testing-lab registry and authenticated assignment API. An admin first registers an account label and explicitly marks an available task as a testing task; only the worker who has claimed that task can request its account assignment.
+
+The additive schema is in telegram-test-schema.sql. Review it and apply it deliberately to a **non-production/staging database** with:
+
+    npm run db:telegram-test
+
+This command is explicit and is never run automatically by server startup. The tables store account labels and assignment history only—no Telegram login codes, passwords, MTProto session strings, or API credentials. PostgreSQL partial unique indexes and row locking prevent concurrent reuse of an active account. Routes are role-checked under the existing authenticated API:
+
+- GET/POST /api/telegram-test/accounts — admin list/register account labels.
+- POST /api/telegram-test/tasks/enable — admin explicitly opts an available task into the testing lab.
+- POST /api/telegram-test/allocate — the authenticated claimant reserves one account for their testing task.
+- GET /api/telegram-test/assignment?taskId=... — retrieve only an assignment visible to that worker (or an admin).
+- POST /api/telegram-test/release — release the worker's own assignment (or an admin may release it).
+
+This is reservation infrastructure, not a Telegram client. No live Telegram login or messaging is enabled. Do not apply the migration to production or connect real accounts until the shared-account arrangement has been reviewed, session encryption and operational controls are designed, and the user explicitly approves that stage.

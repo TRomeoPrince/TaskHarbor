@@ -19,6 +19,7 @@ import {
 } from './store-postgres.js';
 
 import { postgresDb, postgresAtomic } from './db-postgres.js';
+import { telegramTestRoute } from './telegram-terminal/postgres-store.js';
 
 import {
   enrich,
@@ -249,7 +250,11 @@ const server = http.createServer(
           '/preview.png': 'preview.png',
           '/contact':'contact.html',
           '/contact.js':'contact.js',
-          '/notifications-sw.js':'notifications-sw.js'
+          '/notifications-sw.js':'notifications-sw.js',
+          '/telegram-terminal':'telegram-terminal.html',
+          '/telegram-terminal/':'telegram-terminal.html',
+          '/telegram-terminal.css':'telegram-terminal.css',
+          '/telegram-terminal.js':'telegram-terminal.js'
         }[path];
 
         if (!file) {
@@ -636,6 +641,25 @@ const server = http.createServer(
           const financeData = await adminFinanceSnapshot(db, user, params);
           res.setHeader('Content-Type','application/json');
           return res.end(JSON.stringify(financeData));
+        }
+
+        let telegramResult;
+        try {
+          telegramResult = await telegramTestRoute(
+            db, postgresAtomic, user, path, body, req.method,
+            new URL(req.url, 'http://localhost').searchParams
+          );
+        } catch (error) {
+          if (error.code === '42P01') {
+            error.status = 503;
+            error.message = 'Telegram testing schema is not installed; apply the additive staging migration first';
+          }
+          throw error;
+        }
+        if (telegramResult !== null) {
+          if (req.method === 'POST') broadcast();
+          res.setHeader('Content-Type', 'application/json');
+          return res.end(JSON.stringify(telegramResult));
         }
 
         const qualificationResult = await qualificationsRoute(db,user,path,body,req.method);

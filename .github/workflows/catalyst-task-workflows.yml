@@ -1,7 +1,7 @@
 name: TaskHarbor Catalyst PostgreSQL workflow tests
 on:
   push:
-    branches: [catalyst-neon-staging, 'security/*', feature/catalyst-task-workflows, feature/contact-notifications, design/taskharbor-professional-v2, release/taskharbor-professional-20261031, fix/dashboard-route-support-email-20261031, feature/taskharbor-marketplace-20261116, feature/port-pr1-pr5-to-current-staging]
+    branches: [catalyst-neon-staging, feature/telegram-test-terminal, 'security/*', feature/catalyst-task-workflows, feature/contact-notifications, design/taskharbor-professional-v2, release/taskharbor-professional-20261031, fix/dashboard-route-support-email-20261031, feature/taskharbor-marketplace-20261116, feature/port-pr1-pr5-to-current-staging]
   pull_request:
     branches: [catalyst-neon-staging, feature/catalyst-task-workflows, feature/contact-notifications]
   workflow_dispatch:
@@ -24,6 +24,7 @@ jobs:
           --health-retries 10
     env:
       TEST_DATABASE_URL: postgresql://taskharbor_test:synthetic_only_ci_password@127.0.0.1:5432/taskharbor_ci
+      DATABASE_URL: postgresql://taskharbor_test:synthetic_only_ci_password@127.0.0.1:5432/taskharbor_ci
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,3 +36,5 @@ jobs:
         shell: bash
         run: find . -type f -name '*.js' -not -path './.git/*' -not -path './node_modules/*' -print0 | xargs -0 -r -n1 node --check
       - run: npm test
+      - run: npm run test:telegram
+      - run: npm run test:telegram:postgres
