@@ -3,6 +3,8 @@ import {catalogRoute,catalogState} from './task-catalog.js';
 import {qualificationsRoute,enrichQualifications} from './qualifications-postgres.js';
 import {adminFinanceSnapshot} from './admin-finances-postgres.js';
 import './config.js';
+import { validateMutationOrigin } from './csrf.js';
+import { initializeSecurityAuditPostgres, appendSecurityAuditEventPostgres } from './security-audit-postgres.js';
 import { hash, verify } from './auth.js';
 import { profileRoute } from './profile-postgres.js';
 import http from 'node:http';
@@ -39,6 +41,7 @@ const db = postgresDb;
 const notificationTimer = setInterval(()=>notificationTick(db),30000);
 notificationTimer.unref();
 
+await initializeSecurityAuditPostgres(db);
 await provisionProfiles(db);
 await restoreCurrencies(db);
 
@@ -117,8 +120,8 @@ const existingAdmin = await db.get(
 
 if (!existingAdmin) {
   const password = process.env.ADMIN_PASSWORD;
-  if (!password || password.length < 10) {
-    throw Error('Set ADMIN_PASSWORD (at least 10 characters) before initializing a new PostgreSQL admin');
+  if (typeof password !== 'string' || password.length < 16) {
+    throw Error('Set a unique ADMIN_PASSWORD of at least 16 characters before initializing a new PostgreSQL admin');
   }
 
   await db.run(
@@ -280,9 +283,14 @@ const server = http.createServer(
       }
 
       const publicOrigin = process.env.PUBLIC_ORIGIN ? new URL(process.env.PUBLIC_ORIGIN).origin : null;
-      // One cookie for the canonical site and its www hostname, without sending
-      // production cookies to Catalyst's preview hostname or unrelated domains.
+      const publicOriginAliases = (process.env.PUBLIC_ORIGIN_ALIASES || '')
+        .split(',')
+        .map(value => value.trim())
+        .filter(Boolean)
+        .map(value => new URL(value).origin);
+      // Only explicitly configured public origins and loopback test origins are trusted.
       const requestHost = (req.headers.host || '').split(':')[0].toLowerCase();
+      const isLoopback = requestHost === 'localhost' || requestHost === '127.0.0.1' || requestHost === '[::1]';
       const sharedSite = requestHost === 'taskharbor.cc.cd' || requestHost === 'www.taskharbor.cc.cd';
       // A host-only session cookie always survives navigation within the
       // current hostname, even if a browser rejects a Domain attribute.
@@ -291,22 +299,16 @@ const server = http.createServer(
       const cookieOptions = '; HttpOnly; SameSite=Lax; Path=/' + cookieSecure;
       const sharedCookieOptions = sharedSite ? cookieOptions + '; Domain=taskharbor.cc.cd' : null;
 
-      const allowedOrigins = new Set([
-        `http://${req.headers.host}`,
-        `https://${req.headers.host}`,
-        ...(publicOrigin
-          ? [publicOrigin]
-          : [])
-      ]);
-
-      if (
-        req.method === 'POST' &&
-        req.headers.origin &&
-        !allowedOrigins.has(
-          req.headers.origin
-        )
-      ) {
-        fail('Invalid origin', 403);
+      if (req.method === 'POST') {
+        const localOrigin = isLoopback && req.headers.host ? `http://${req.headers.host}` : null;
+        const originCheck = validateMutationOrigin({
+          origin: req.headers.origin,
+          fetchSite: req.headers['sec-fetch-site'],
+          configuredOrigin: publicOrigin,
+          configuredOrigins: publicOriginAliases,
+          requestOrigin: localOrigin
+        });
+        if (!originCheck.ok) fail('Request origin could not be verified', 403);
       }
 
       let body = {};
@@ -936,6 +938,19 @@ const server = http.createServer(
                       withdrawal.id
                     );
                   }
+
+                  await appendSecurityAuditEventPostgres(tx, {
+                    actorId: user.id,
+                    actorRole: user.role,
+                    action: 'withdrawal.payout_decision',
+                    resourceType: 'withdrawal',
+                    resourceId: withdrawal.id,
+                    requestId: randomUUID(),
+                    reason: 'Staff recorded a payout decision',
+                    outcome: 'completed',
+                    beforeSummary: { status: 'requested' },
+                    afterSummary: { status: body.decision, amount_minor: Number(withdrawal.amount) }
+                  });
                 }
               );
             } else {

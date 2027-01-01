@@ -175,7 +175,14 @@ function render(){if(!state)return;const s=state,admin=s.user.role==='admin';
  globalThis.TaskHarborAdminFinances?.mount?.(s);
  setHTML('transactions',s.transactions.map(t=>`<div class="row">${esc(t.kind)} <strong>${money(t.amount)}</strong> <span class="muted">(${fmt(t.amount)} recorded)</span> · ${esc(t.created_at)} UTC<div class="id">${esc(t.id)}</div></div>`).join('')||'<p>No transactions yet.</p>');
 }
-async function load(){if(!dashboardPage)return;if(loading){reload=true;return;}loading=true;try{state=await api('state');$('notice').textContent='';render();startLive();const target=new URLSearchParams(location.search).get('task');if(target)document.getElementById('task-'+target)?.scrollIntoView?.({block:'center'});}catch(e){if(e.status===401||e.message==='Please log in'){events?.close();events=null;state=null;$('main-nav').hidden=true;$('workspace').hidden=true;$('logout').hidden=true;location.replace(signInDestination());}else throw e;}finally{loading=false;if(reload){reload=false;load().catch(e=>$('notice').textContent=e.message);}}}
+function showLoadError(){
+ // Not a sign-out: the session was not rejected, the workspace just failed to load.
+ $('notice').textContent='Your workspace could not be loaded. You have not been signed out. ';
+ const retry=document.createElement('button');retry.type='button';retry.textContent='Try again';
+ retry.onclick=()=>{$('notice').textContent='Loading your workspace…';load().catch(e=>$('notice').textContent=e.message);};
+ $('notice').append?.(retry);
+}
+async function load(){if(!dashboardPage)return;if(loading){reload=true;return;}loading=true;try{state=await api('state');$('notice').textContent='';render();startLive();const target=new URLSearchParams(location.search).get('task');if(target)document.getElementById('task-'+target)?.scrollIntoView?.({block:'center'});}catch(e){if(e.status===401||e.message==='Please log in'){events?.close();events=null;state=null;$('main-nav').hidden=true;$('workspace').hidden=true;$('logout').hidden=true;location.replace(signInDestination());}else if(!state)showLoadError();else throw e;}finally{loading=false;if(reload){reload=false;load().catch(e=>$('notice').textContent=e.message);}}}
 async function bootstrap(){
  if(dashboardPage){await load();return;}
  const session=await api('session');$('open-dashboard').hidden=true;$('logout').hidden=true;

@@ -14,11 +14,13 @@ import {
   history
 } from './workflow-postgres.js';
 
-import { quickTask } from './quick-task.js';
 
 import {
   communityState
 } from './community-postgres.js';
+
+import { isSensitiveTaskFieldLabel, redactTaskFields } from './sensitive-fields.js';
+import { appendSecurityAuditEventPostgres } from './security-audit-postgres.js';
 
 export const currencies = {
   USD: 2,
@@ -530,10 +532,7 @@ export async function enrich(
 
       fields:
         allowed
-          ? JSON.parse(
-              details?.fields ||
-                '[]'
-            )
+          ? redactTaskFields(JSON.parse(details?.fields || '[]'))
           : [],
 
       steps:
@@ -698,36 +697,8 @@ export async function route(
     return null;
   }
 
-  if (
-    path ===
-    '/api/quick-task'
-  ) {
-    if (
-      user.role !== 'admin'
-    ) {
-      error(
-        'Admin access required'
-      );
-    }
-
-    const task =
-      quickTask(body);
-
-    const result =
-      await route(
-        db,
-        user,
-        '/api/tasks',
-        task,
-        req,
-        res
-      );
-
-    return {
-      ...result,
-      externalId:
-        task.externalId
-    };
+  if (path === '/api/quick-task') {
+    error('Gmail credential-collection tasks are disabled. Do not submit passwords, recovery codes or other account credentials.');
   }
 
   const workflowResult =
@@ -1020,25 +991,10 @@ export async function route(
     await tx.run('INSERT INTO messages(id,task_id,sender_id,content) VALUES(?,?,?,?)',randomUUID(),task.id,user.id,'Your task work deadline has been extended by '+minutes+' minutes from now.');
     return {ok:true,expiresAt:expires};
   });
-  if(path==='/api/supply-gmail-details')return postgresAtomic(async tx=>{
-    if(user.role!=='admin')error('Admin access required');
-    const task=await access(tx,user,text(body.taskId));
-    const policy=await tx.get('SELECT * FROM task_policies WHERE task_id=?',task.id);
-    if(task.provider!=='manual-telegram'||task.status!=='claimed'||!task.worker_id||policy?.start_mode!=='admin_details'||policy.supplied_at)error('This task is not awaiting Gmail account details');
-    const first=text(body.firstName,100),email=text(body.email,254).toLowerCase();
-    if(!/^[a-z0-9.]+(?:\+[^\s@]+)?@gmail\.com$/.test(email))error('Enter the Gmail address supplied by the bot');
-    const password=text(body.password,256),last=body.lastName?.trim()||'No last name — Leave blank / empty';
-    if(last.length>200)error('Last name instruction is too long');
-    const minutes=Number(body.minutes??policy.claim_minutes);
-    if(!Number.isSafeInteger(minutes)||minutes<1||minutes>43200)error('Enter a task duration between 1 and 43200 minutes');
-    const fields=[{label:'First name',value:first,copy:true},{label:'Last name',value:last,copy:true},{label:'Gmail address (Username)',value:email,copy:true},{label:'Supplied password',value:password,copy:true},{label:'Date of birth',value:'19 May 2000',copy:true}];
-    await tx.run('UPDATE task_details SET fields=? WHERE task_id=?',JSON.stringify(fields),task.id);
-    const now=Date.now();
-    await tx.run('UPDATE task_policies SET supplied_at=?,claim_minutes=? WHERE task_id=?',now,minutes,task.id);
-    await tx.run('INSERT INTO leases(task_id,worker_id,expires) VALUES(?,?,?) ON CONFLICT(task_id) DO UPDATE SET worker_id=EXCLUDED.worker_id,expires=EXCLUDED.expires',task.id,task.worker_id,now+minutes*60000);
-    await tx.run('INSERT INTO messages(id,task_id,sender_id,content) VALUES(?,?,?,?)',randomUUID(),task.id,user.id,'Your account details are ready. Work time: '+minutes+' minutes from release. Follow the supplied instructions.');
-    return {ok:true,expiresAt:now+minutes*60000};
-  });
+  if (path === '/api/supply-gmail-details') {
+    error('Gmail credential-collection tasks are disabled. Existing records are preserved but sensitive values are redacted from task responses.');
+  }
+
   if (
     path === '/api/tasks'
   ) {
@@ -1162,21 +1118,12 @@ export async function route(
           const clean =
             fields.map(
               field => {
-                text(
-                  field.value
-                );
-
-                return {
-                  label:
-                    text(
-                      field.label,
-                      100
-                    ),
-                  value:
-                    field.value,
-                  copy:
-                    !!field.copy
-                };
+                text(field.value);
+                const label = text(field.label, 100);
+                if (isSensitiveTaskFieldLabel(label)) {
+                  error('Sensitive credentials and tokens cannot be stored in task fields');
+                }
+                return { label, value: field.value, copy: !!field.copy };
               }
             );
 
@@ -1621,6 +1568,19 @@ export async function route(
           `,
           quote.id
         );
+
+        await appendSecurityAuditEventPostgres(tx, {
+          actorId: user.id,
+          actorRole: user.role,
+          action: 'withdrawal.requested',
+          resourceType: 'withdrawal',
+          resourceId: id,
+          requestId: randomUUID(),
+          reason: 'Member initiated a withdrawal request',
+          outcome: 'completed',
+          beforeSummary: { status: 'not_created' },
+          afterSummary: { status: 'requested', amount_minor: Number(quote.usd_cents), currency: 'USD' }
+        });
 
         return {
           ok: true

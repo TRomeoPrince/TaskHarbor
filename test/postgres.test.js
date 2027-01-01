@@ -14,6 +14,8 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  const {server,db}=await import('../server-postgres.js');
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
  const base='http://127.0.0.1:'+server.address().port;
+ process.env.PUBLIC_ORIGIN=base;
+ process.env.PUBLIC_ORIGIN_ALIASES='https://taskharbor.cc.cd,https://www.taskharbor.cc.cd';
  for(const page of ['/','/dashboard','/dashboard/','/login','/signup','/payouts','/payouts/','/profile','/profile/','/contact']){const response=await fetch(base+page);assert.equal(response.status,200,page);assert.match(response.headers.get('content-type'),/text\/html/);assert.equal(response.headers.get('set-cookie'),null,'navigation must not replace session cookies');}
  assert.deepEqual(await (await fetch(base+'/api/session')).json(),{user:null});
  let reader;
@@ -74,15 +76,19 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  const event=reader.read();
  const created=await post('tasks',{title:'HTTP test',description:'Instructions',rewardAmount:'2.50',provider:'manual-telegram',externalId:'referral-http-test'},admin.cookie);assert.equal(created.status,200);
  const change=await Promise.race([event,new Promise((_,reject)=>{const timer=setTimeout(()=>reject(Error('Live notification timed out')),3000);timer.unref();})]);assert.match(new TextDecoder().decode(change.value),/event: change/);
- const state=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();assert.equal(state.tasks[0].reward,250);const id=state.tasks[0].id;
+ const stateResponse=await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}});const state=await stateResponse.json();assert.equal(stateResponse.status,200,JSON.stringify(state));assert.equal(state.tasks[0].reward,250);const id=state.tasks[0].id;
  assert.equal((await post('claim',{taskId:id},worker.cookie)).status,200);
  assert.equal((await post('submit',{taskId:id,content:'Evidence'},worker.cookie)).status,200);
  const reviewed=await (await fetch(base+'/api/state',{headers:{Cookie:admin.cookie}})).json();assert.equal(reviewed.submissions[0].content,'Evidence');
  assert.equal((await post('review',{id:reviewed.submissions[0].id,decision:'approved',note:'Checked'},admin.cookie)).status,200);
+ const heldAudit=await db.get("SELECT resource_id,after_summary FROM security_audit_events WHERE action='task.submission_held'");
+ assert.ok(heldAudit,'submission hold must be audited');assert.equal(heldAudit.resource_id,id);assert.equal(JSON.parse(heldAudit.after_summary).moderation_status,'hold');assert.equal(heldAudit.after_summary.includes('Checked'),false,'review notes must not enter audit summaries');
  assert.equal((await referrerState()).wallet.available,0);
  assert.equal((await post('moderation',{taskId:id,decision:'approved',note:'Too early'},admin.cookie)).status,400);
  assert.equal((await referrerState()).wallet.available,0);
  await db.run('UPDATE moderation SET hold_until=0 WHERE task_id=?',id);assert.equal((await post('moderation',{taskId:id,decision:'approved',note:'Upstream approved'},admin.cookie)).status,200);
+ const finalAudit=await db.get("SELECT resource_id,after_summary FROM security_audit_events WHERE action='task.moderation_decision'");
+ assert.ok(finalAudit,'final moderation decision must be audited');assert.equal(finalAudit.resource_id,id);assert.equal(JSON.parse(finalAudit.after_summary).submission_status,'approved');assert.equal(JSON.parse(finalAudit.after_summary).reward_credited_minor,250);assert.equal(finalAudit.after_summary.includes('Upstream approved'),false,'moderation notes must not enter audit summaries');
  assert.equal((await referrerState()).wallet.available,1);
  assert.notEqual((await post('moderation',{taskId:id,decision:'approved',note:'Duplicate'},admin.cookie)).status,200);
  assert.equal((await referrerState()).wallet.available,1);
@@ -93,7 +99,23 @@ test('PostgreSQL: authentication, referrals, hold and final moderation', {skip: 
  assert.equal(quote.status,200,JSON.stringify(quote.data));assert.equal(quote.data.usd_cents,200);
  await db.run("UPDATE rates SET rate=4000000000 WHERE currency='UGX'");
  assert.equal((await post('withdraw',{quoteId:quote.data.id,destination:'test@example.test'},worker.cookie)).status,200);
+ // The audit row must commit atomically with the wallet reservation and withdrawal.
+ const withdrawalAudit=await db.get("SELECT action,actor_id,resource_type,resource_id,reason,outcome,after_summary FROM security_audit_events WHERE action='withdrawal.requested'");
+ assert.ok(withdrawalAudit,'successful withdrawal must have an audit event in its transaction');
+ assert.equal(withdrawalAudit.actor_id,(await db.get("SELECT id FROM users WHERE email='worker@test.local'")).id);
+ assert.equal(withdrawalAudit.resource_type,'withdrawal');
+ assert.equal(withdrawalAudit.outcome,'completed');
+ assert.equal(JSON.parse(withdrawalAudit.after_summary).status,'requested');
+ assert.equal(withdrawalAudit.after_summary.includes('test@example.test'),false,'destination must never be written to audit summaries');
  assert.equal((await post('withdraw',{quoteId:quote.data.id,destination:'duplicate'},worker.cookie)).status,400);
+ assert.equal((await db.get("SELECT COUNT(*)::int AS count FROM security_audit_events WHERE action='withdrawal.requested'")).count,1,'failed duplicate withdrawal must not append a success event');
+ assert.equal((await post('payout',{id:withdrawalAudit.resource_id,decision:'paid',reference:'test-provider-reference'},admin.cookie)).status,200);
+ const payoutAudit=await db.get("SELECT action,actor_id,resource_type,resource_id,outcome,after_summary FROM security_audit_events WHERE action='withdrawal.payout_decision'");
+ assert.ok(payoutAudit,'staff payout decision must have an audit event');
+ assert.equal(payoutAudit.actor_id,(await db.get("SELECT id FROM users WHERE email='admin@local.test'")).id);
+ assert.equal(payoutAudit.resource_id,withdrawalAudit.resource_id);
+ assert.equal(JSON.parse(payoutAudit.after_summary).status,'paid');
+ assert.equal(payoutAudit.after_summary.includes('test-provider-reference'),false,'provider reference must not enter audit summaries');
  const after=await (await fetch(base+'/api/state',{headers:{Cookie:worker.cookie}})).json();
  assert.equal(after.wallet.available,50);assert.equal(after.withdrawals[0].rate,3700000000);
  assert.equal((await post('quote',{currency:'USD',amount:'1.00'},worker.cookie)).status,400);

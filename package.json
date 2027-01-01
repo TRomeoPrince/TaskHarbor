@@ -10,6 +10,7 @@
     "db:schema": "node scripts/init-postgres.js",
     "db:import": "node scripts/import-sqlite.js",
     "test": "node --test test/*.test.js",
+    "db:inspect-sqlite": "node scripts/inspect-sqlite.js",
     "test:telegram": "node --test telegram-terminal/*.test.js",
     "db:telegram-test": "node scripts/apply-telegram-test-schema.js --apply",
     "test:telegram:postgres": "node scripts/test-telegram-postgres.js"
